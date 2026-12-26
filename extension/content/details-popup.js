@@ -71,7 +71,7 @@ function buildRow(task, settings, handlers, signature) {
   return row;
 }
 
-export function createDetailsPopup({ onPick, onPriority, onDeadline, onClose }) {
+export function createDetailsPopup({ signal, onPick, onPriority, onDeadline, onClose }) {
   let clicked = null;
   let openCount = 0;
 
@@ -98,10 +98,10 @@ export function createDetailsPopup({ onPick, onPriority, onDeadline, onClose }) 
     return own ?? (clicked && Date.now() - clicked.at < CLICK_AGE ? clicked.key : null);
   }
 
-  document.addEventListener("click", noteClick, true);
+  document.addEventListener("click", noteClick, { capture: true, signal });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") noteClick(event);
-  }, true);
+  }, { capture: true, signal });
 
   return function update({ settings, findTask }) {
     // A dialog that lists chips is "+N more", not the details of one task.
