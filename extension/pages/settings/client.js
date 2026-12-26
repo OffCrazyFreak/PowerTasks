@@ -14,7 +14,7 @@ function field(name, label, value, type, placeholder) {
 }
 
 function useHint({ hasServer }) {
-  const hint = "Press Connect again afterwards.";
+  const hint = "After switching, reconnect Google Tasks under Lists.";
 
   return hasServer ? `${hint} Save both fields empty to use one-click sign-in.` : hint;
 }
@@ -33,7 +33,11 @@ export function clientSection({ client }, actions) {
   });
 
   return element("details", { open: isOpen ?? (!client.hasSecret && !client.hasServer), ontoggle: (event) => { isOpen = event.target.open; } },
-    element("summary", { text: "Advanced: your own Google client" }),
+    element("summary", { text: client.hasServer ? "Advanced Google sign-in (optional)" : "Set up Google sign-in" }),
+    element("p", { text: client.hasServer
+      ? "Most people can leave this alone. Use it if you manage your own Google Cloud project and want to sign in directly with Google without using the PowerTasks sign-in server."
+      : "This build needs a Google Cloud web client to sign in. Enter its ID and secret below." }),
+    element("p", { text: "This changes how you sign in. It doesn’t change your Google account or move your tasks." }),
     settingRow("Redirect address", `Add this to your Google client: ${client.redirectUri}`, copy),
     settingRow("Client ID", "From your Google Cloud web client", field("clientId", "Client ID", client.clientId, "text", "")),
     settingRow("Client secret", "Stays in this browser", field("clientSecret", "Client secret", "", "password", client.hasSecret ? "Saved" : "")),

@@ -18,6 +18,10 @@ export async function shortcutsSection() {
       element("span", { class: "field", text: shortcut || "Not set" }));
   };
 
-  return [row("toggle-colours", "Colours on or off"), row("toggle-hidden", "Show or hide what is hidden"), row("move-now", "Move now"),
+  return [
+    row("_execute_action", "Open PowerTasks"),
+    row("toggle-colours", "List colours on or off"),
+    row("toggle-hidden", "Show or hide hidden items"),
+    row("move-now", "Move unfinished tasks to today"),
     element("small", { class: "dim after", text: whereToChange(navigator.userAgent) })];
 }
