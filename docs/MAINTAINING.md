@@ -49,4 +49,6 @@ The policy pages run the home page task backdrop through `server/reading.js`. Ke
 
 The scripting permission runs the packaged loader on already open Google Calendar tabs after installation or update. It adds no site or Google account access. Use that explanation in store permission forms. The manifest still handles new pages. The loader checks the origin again after navigation and starts once per extension context.
 
+When upgrading from 0.10.0, interrupt the first worker read and check that the new controls appear after six seconds in a visible tab. The old script can leave a pair of styles before its cleanup timer starts. Leave repositioned Calendar events to the old script. If it never starts cleanup, save edits and reload that tab once. Only the old script knows the original positions.
+
 Test installation and two consecutive updates with Calendar open, including a background tab and an unsaved Google task. Check that the page stays put, one set of controls remains, and changing a colour still works after restarting the background worker. Check permission prompts on Chromium and Firefox before submission.
