@@ -28,7 +28,9 @@ export function createUnknownChips({ onSettled }) {
     const chips = batch.map((chip) => ({ key: chip.key, text: chipText(chip) }));
     const found = await matchByTitle(chips);
 
-    apply(chips, found);
+    const current = chips.filter(({ text }, index) => text === chipText(batch[index]));
+    apply(current, found);
+    return current;
   }
 
   async function readAndMatch(batch) {
@@ -40,8 +42,12 @@ export function createUnknownChips({ onSettled }) {
 
     if (wait > 0) return wait;
 
-    await match(batch);
-    for (const chip of batch) settled.set(chip.key, { key: chip.key, text: chipText(chip) });
+    const current = await match(batch);
+    for (const chip of batch) seen.delete(chip.key);
+    for (const chip of current) {
+      seen.add(chip.key);
+      settled.set(chip.key, chip);
+    }
     onSettled();
 
     return 0;
@@ -73,6 +79,14 @@ export function createUnknownChips({ onSettled }) {
 
   return {
     byTitle,
+    invalidate(chips, labels) {
+      chips.forEach(({ key }, index) => {
+        if (!settled.has(key) || settled.get(key).text === labels[index]) return;
+        byTitle.delete(key);
+        settled.delete(key);
+        seen.delete(key);
+      });
+    },
     add(unmatched) {
       const fresh = unmatched.filter(({ key }) => !seen.has(key));
 
@@ -92,7 +106,7 @@ export function createUnknownChips({ onSettled }) {
       const isSame = chips.every(({ key }) => JSON.stringify(byTitle.get(key)) === JSON.stringify(found[key]));
 
       if (isSame) return;
-      apply(chips, found);
+      apply(chips.filter(chip => settled.get(chip.key) === chip), found);
       onSettled();
     },
     // Timed blocks share their prefix with other things, so they never count as lost.

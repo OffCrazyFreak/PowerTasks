@@ -8,7 +8,7 @@ export function deadlinesSection(overview, actions) {
 
   return [
     !overview.settings.enabled && element("p", { class: "note warning", text: "Task styling is off under Task look, so Calendar shows no marks for now." }),
-    toggle("deadlineWarning", "Flag missed deadlines", "Marks unfinished tasks whose deadline has passed"),
+    toggle("deadlineWarning", "Flag missed deadlines", "Shows how many days after the deadline an unfinished task is scheduled"),
     subRows(overview.settings.deadlineWarning,
       choiceRow(overview, actions, "lateStyle", "Flag style", "What the mark looks like", CHOICES.lateStyle,
         { tag: "Badge", text: "Text", outline: "Border" })),

@@ -7,7 +7,7 @@ import { readMoves } from "./move-read.js";
 import { forgetPreview } from "./move-state.js";
 import { undo } from "./move-undo.js";
 import { paceWrite } from "./write-pace.js";
-import { readCache, readSettings } from "./store.js";
+import { readCache, readSettings, writeWithOrigins } from "./store.js";
 import { syncTasks } from "./sync.js";
 
 // This many refusals and no success means Google or the connection is down, not one odd task.
@@ -34,16 +34,13 @@ async function record(batch, task) {
   await chrome.storage.local.set({ lastMove: batch });
 }
 
-// `to` tells a later, manual change of date apart from the move.
-async function noteFirstDay(batch, task) {
-  const { firstDays = {} } = await chrome.storage.local.get("firstDays");
-
-  const noted = firstDays[task.webId];
-  // A date changed by hand since the last move starts the count again.
-  const isSameRun = noted && (!noted.to || noted.to === task.from);
-
-  firstDays[task.webId] = { from: isSameRun ? firstDayOf(noted) : task.from, to: batch.today };
-  await chrome.storage.local.set({ firstDays });
+function noteFirstDay(batch, task) {
+  return writeWithOrigins((firstDays) => {
+    const noted = firstDays[task.webId];
+    const isSameRun = noted && (!noted.to || noted.to === task.from);
+    firstDays[task.webId] = { from: isSameRun ? firstDayOf(noted) : task.from, to: batch.today };
+    return { firstDays };
+  });
 }
 
 // A refused change leaves the task where it was, so it is taken off the list again.

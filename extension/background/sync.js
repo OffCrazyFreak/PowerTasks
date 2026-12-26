@@ -1,7 +1,7 @@
 import { forgetIfRevoked, getAccessToken } from "./auth.js";
 import { carryMarks } from "./carry-marks.js";
-import { mergeReads } from "./merge-tasks.js";
-import { readCache, rememberLists } from "./store.js";
+import { changedOrigins, mergeReads } from "./merge-tasks.js";
+import { readCache, rememberLists, writeWithOrigins } from "./store.js";
 import { listAll } from "./tasks-api.js";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -21,7 +21,7 @@ async function readList(list, token, updatedMin) {
   return { list, items, isFull: !updatedMin };
 }
 
-async function readTasks({ lists, tasks, sync }, isFull) {
+async function readTasks({ lists, tasks, sync }, isFull, moves) {
   const startedAt = Date.now();
   const token = await getAccessToken();
   const current = (await listAll("/users/@me/lists", token)).map(({ id, title }) => ({ id, title }));
@@ -37,15 +37,21 @@ async function readTasks({ lists, tasks, sync }, isFull) {
   const changedAt = stamps.reduce((newest, stamp) => Math.max(newest, stamp), sync.changedAt ?? 0);
 
   await rememberLists(current);
-  await chrome.storage.local.set({
-    lists: current,
-    tasks: mergeReads(tasks, reads),
-    sync: { triedAt: startedAt, readAt: startedAt, changedAt, fullAt, format: FORMAT, error: "" },
+  const merged = mergeReads(tasks, reads);
+  await writeWithOrigins((saved) => {
+    const origins = changedOrigins(tasks, merged, saved, moves);
+
+    return {
+      lists: current,
+      tasks: merged,
+      ...(origins && { firstDays: origins }),
+      sync: { triedAt: startedAt, readAt: startedAt, changedAt, fullAt, format: FORMAT, error: "" },
+    };
   });
   await carryMarks();
 }
 
-async function runSync(wantsFull, isForced) {
+async function runSync(wantsFull, isForced, moves) {
   const cache = await readCache();
   const { triedAt = 0, fullAt = 0 } = cache.sync;
   const wait = triedAt + SHORTEST_GAP - Date.now();
@@ -53,7 +59,7 @@ async function runSync(wantsFull, isForced) {
   if (!wantsFull && !isForced && wait > 0) return wait;
 
   try {
-    await readTasks(cache, wantsFull || cache.sync.format !== FORMAT || Date.now() - fullAt > DAY);
+    await readTasks(cache, wantsFull || cache.sync.format !== FORMAT || Date.now() - fullAt > DAY, moves);
   } catch (error) {
     await chrome.storage.local.set({ sync: { ...cache.sync, triedAt: Date.now(), error: error.message } });
     throw error;
@@ -65,10 +71,10 @@ async function runSync(wantsFull, isForced) {
 }
 
 // Resolves to how many milliseconds to wait when the last read was too recent.
-export async function syncTasks({ isFull = false, isForced = false } = {}) {
+export async function syncTasks({ isFull = false, isForced = false, moves } = {}) {
   // A read already under way started before this request, so it cannot answer it.
   const previous = running;
-  const current = Promise.resolve(previous).catch(() => {}).then(() => runSync(isFull, isForced));
+  const current = Promise.resolve(previous).catch(() => {}).then(() => runSync(isFull, isForced, moves));
 
   running = current;
 

@@ -18,6 +18,17 @@ function lastDayOf(chip) {
   return keys[Math.round(left / share) + Math.max(Math.round(width / share), 1) - 1] ?? null;
 }
 
+export function scheduledDay(element) {
+  const chip = element.closest(EVENT_CHIP) ?? element;
+  const cell = chip.closest("[data-datekey]");
+  const key = cell?.getAttribute("data-datekey") ?? (
+    chip.style.left.endsWith("%") && chip.style.width.endsWith("%") && chip.closest('[role="row"]')
+      ? lastDayOf(chip) : null
+  );
+
+  return key && /^\d+$/.test(key) ? dayFromKey(key) : "";
+}
+
 function whenOf(chip) {
   const cell = chip.closest("[data-datekey]");
   const top = Number.parseFloat(chip.style.top);

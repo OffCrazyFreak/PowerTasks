@@ -19,6 +19,17 @@ function changeSettings(change) {
   return write;
 }
 
+// Calendar edits, Move and Undo can finish in any order. Read history inside the write queue.
+export function writeWithOrigins(change) {
+  const write = lastWrite.then(async () => {
+    const { firstDays = {} } = await chrome.storage.local.get("firstDays");
+    await chrome.storage.local.set(change(firstDays));
+  });
+
+  lastWrite = write.catch(() => {});
+  return write;
+}
+
 export async function readSettings() {
   const { settings } = await chrome.storage.local.get("settings");
 
@@ -97,7 +108,7 @@ export async function readPageData() {
     // Titles stay out of the page: matching by title happens in the background.
     tasks: Object.entries(tasks).map(([id, { list, due, deadline, done, webId }]) => ({
       id, list, due, deadline, done, forms: idForms(id, webId),
-      since: settings.showFirstDay && !done ? sinceFor(firstDays[webId], due) : "",
+      since: !done ? sinceFor(firstDays[webId], due) : "",
     })),
   };
 }

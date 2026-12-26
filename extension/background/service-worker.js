@@ -57,6 +57,7 @@ async function setTaskColour({ taskId, colour }) {
 const calendarHandlers = {
   readPageData,
   refresh: () => syncTasks(),
+  calendarEdited: ({ moves }) => syncTasks({ isForced: true, moves }),
   matchChips,
   setTaskColour,
   setPriority,

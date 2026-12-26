@@ -5,7 +5,7 @@ import { normaliseSettings } from "../extension/shared/settings.js";
 import { buildCss } from "../extension/shared/chip-css.js";
 import { DEFAULTS } from "../extension/shared/settings.js";
 
-const task = { id: "t", list: "l", done: false, deadline: "" };
+const task = { id: "t", list: "l", due: "2026-05-10", done: false, deadline: "" };
 const lists = { l: { colour: "#4285f4", shown: true } };
 
 function css(overrides = {}, settings = {}, extra = {}) {
@@ -104,6 +104,7 @@ test("priority bars replace the moved tag unless asked for, and the mark can cha
 
   assert.ok(!css({}).includes("↩") && css({}).includes("data:image/svg+xml"));
   assert.ok(css({ tagBesidePriority: true }).includes("↩"));
+  assert.ok(!css({ tagBesidePriority: true, showFirstDay: false }).includes("↩"));
   assert.ok(css({ priorityMark: "edge" }).includes("↩") && !css({ priorityMark: "edge" }).includes("svg+xml"));
   assert.ok(!css({ priorityMark: "off" }).includes("svg+xml"));
 });
@@ -136,4 +137,11 @@ test("Calendar's separate Due chip keeps its moved day without a late badge", ()
 
   assert.ok(rules.includes('[style*="background-color"]::after{content:"↩ Tue"'));
   assert.ok(!rules.includes("--powertasks-start"));
+});
+
+test("the badge follows the scheduled day even when today is different", () => {
+  const badge = (due) => css({ due, deadline: "2026-12-21" }, {}, { today: "2026-12-27" });
+  assert.match(badge("2026-12-29"), /content:"8d"/);
+  assert.match(badge("2026-12-24"), /content:"3d"/);
+  for (const due of ["2026-12-21", "2026-12-20", ""]) assert.doesNotMatch(badge(due), /content:"\d+d"/);
 });

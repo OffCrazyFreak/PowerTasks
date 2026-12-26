@@ -34,7 +34,7 @@ function bigCount(timeline, { width, height }) {
 export const deadlines = {
   name: "Deadlines",
   title: "A missed deadline counts the days",
-  text: "Once a task is past its deadline, a red tag says by how much, wherever you move it.",
+  text: "A red tag shows how many days after its deadline a task is scheduled.",
   build(timeline, box) {
     const { ranked, flagged, rowHeight } = layout(box);
     const chips = chipsAt(ranked, rowHeight, taskTail);
