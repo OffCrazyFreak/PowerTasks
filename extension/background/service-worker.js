@@ -3,7 +3,7 @@ import { importSettings } from "../shared/settings-file.js";
 import { TERMS } from "../shared/terms.js";
 import { connect, disconnect, forgetMovesOfAnotherAccount } from "./auth.js";
 import { describeClient, saveClient } from "./client.js";
-import { sendPageData, showMoveBadge, showWarningBadge } from "./calendar-tabs.js";
+import { attachCalendarTabs, sendPageData, showMoveBadge, showWarningBadge } from "./calendar-tabs.js";
 import { readCache, readOverview, readPageData, readSettings, readTaskViews, replaceSettings, updateSettings } from "./store.js";
 import { changeTasks, createTask, setDeadline, setPriority, undoChanges } from "./task-actions.js";
 import { setUpQuickAdd } from "./quick-add.js";
@@ -160,7 +160,10 @@ chrome.runtime.onStartup.addListener(tryDailyMove);
 // Removing the extension cannot sign out or stop the nightly script, so the page says how.
 chrome.runtime.setUninstallURL("https://powertasks.app/uninstalled");
 // A new version may keep more about each task than the old one stored.
-chrome.runtime.onInstalled.addListener(({ reason }) => reason === "update" && syncTasks({ isFull: true }).catch(() => {}));
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  attachCalendarTabs(reason).catch(() => {});
+  if (reason === "update") syncTasks({ isFull: true }).catch(() => {});
+});
 scheduleDailyMove();
 // A restarted browser has no badge, while the failed move is still unread.
 chrome.storage.local.get("moveError").then(({ moveError }) => moveError && showMoveBadge(true));

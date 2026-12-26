@@ -32,26 +32,27 @@ async function type(field, value) {
   await pause();
 }
 
-async function restore(kept) {
+async function restore(kept, isWanted) {
   const focused = document.activeElement;
 
   for (const name of ["endDate", "endTime"]) {
     const field = fieldOf(name);
 
     // Saving or closing the editor midway removes the fields.
-    if (!field || read()?.page !== kept.page) return;
+    if (!isWanted() || !field || read()?.page !== kept.page) return;
     if (field.value !== kept.values[name]) await type(field, kept.values[name]);
   }
-  focused?.focus?.();
+  if (isWanted()) focused?.focus?.();
 }
 
 // Calendar drags the end along when the start changes; this puts it back where it was.
-export function keepEventEnd({ isWanted }) {
+export function keepEventEnd({ isWanted, signal }) {
   let before = null;
   let timer = 0;
   let isBusy = false;
 
   async function check() {
+    if (!isWanted()) return;
     const now = read();
     const verdict = before && now?.page === before.page ? judgeChange(before, now) : "take";
 
@@ -60,7 +61,7 @@ export function keepEventEnd({ isWanted }) {
     if (verdict === "restore") {
       isBusy = true;
       try {
-        await restore(before);
+        await restore(before, isWanted);
       } finally {
         isBusy = false;
       }
@@ -77,5 +78,5 @@ export function keepEventEnd({ isWanted }) {
 
   const events = ["focusin", "pointerdown", "change", "click", "keyup", "focusout"];
 
-  events.forEach((name) => document.addEventListener(name, later, true));
+  events.forEach((name) => document.addEventListener(name, later, { capture: true, signal }));
 }

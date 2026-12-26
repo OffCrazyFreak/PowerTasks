@@ -1,13 +1,24 @@
 import { readPageData } from "./store.js";
 
+const CALENDAR_TABS = { url: "https://calendar.google.com/*" };
+
+export async function attachCalendarTabs(reason, api = chrome) {
+  if (reason !== "install" && reason !== "update") return;
+
+  const tabs = await api.tabs.query(CALENDAR_TABS);
+  // A tab can close or lose site access while another one is still loading.
+  await Promise.allSettled(tabs.filter((tab) => !tab.discarded).map(({ id }) =>
+    api.scripting.executeScript({ target: { tabId: id }, files: ["content/loader.js"] })));
+}
+
 export async function sendPageData() {
-  const tabs = await chrome.tabs.query({ url: "https://calendar.google.com/*" });
+  const tabs = await chrome.tabs.query(CALENDAR_TABS);
 
   if (!tabs.length) return;
 
   const data = await readPageData();
 
-  // A tab opened before the extension was loaded has nobody listening.
+  // A tab can be navigating while the update is sent.
   await Promise.allSettled(tabs.map(({ id }) => chrome.tabs.sendMessage(id, { type: "pageData", data })));
 }
 

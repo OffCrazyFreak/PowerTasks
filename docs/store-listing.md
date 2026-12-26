@@ -31,7 +31,7 @@ MAKE IT YOURS
 Solid, faded or outlined tasks, hiding of finished tasks and past events, progress counts with a daily goal, settings sync and export.
 
 HOW TO START
-Press "Connect Google Tasks", allow access, then reload your Calendar tab. Until Google has verified the app, you will see a "Google hasn't verified this app" screen.
+Press "Connect Google Tasks", then allow access. PowerTasks starts in open Calendar tabs. If a tab stays disconnected, save any edits and reload it once. Until Google has verified the app, you will see a "Google hasn't verified this app" screen.
 
 YOUR DATA
 The extension has no analytics and no ads. Your task data stays in your browser and goes only between you and Google. Sign-in passes through a small server that adds the app's secret and stores nothing.

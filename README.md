@@ -96,7 +96,7 @@ PowerTasks warns you when tasks stay without a colour, and "Disconnect" takes ba
 - **Edge**: [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hnebejfhdmbknnllnhlhfikfhncopilj).
 - **Firefox and Zen** (142 or newer): the listing is in review. Until then, open `about:debugging`, "This Firefox", "Load Temporary Add-on", and pick `extension/manifest.json` from a clone of this repository. It stays until the browser closes.
 
-Then press "Connect Google Tasks" in the toolbar menu and reload any open Calendar tab. Until Google has verified the app, sign-in shows a "Google hasn't verified this app" screen and only 100 people can use it.
+Then press "Connect Google Tasks" in the toolbar menu and allow Calendar access. PowerTasks starts in open Calendar tabs when installed or updated. If a tab still has no colours after a few seconds, save any edits and reload it once. Until Google has verified the app, sign-in shows a "Google hasn't verified this app" screen and only 100 people can use it.
 
 Under **More**, use **Help** to write a review in the store you installed PowerTasks from. The link appears for Chrome Web Store and Microsoft Edge Add-ons installs.
 

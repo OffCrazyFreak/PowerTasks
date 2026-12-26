@@ -44,3 +44,9 @@ Keep the public pages in the sitemap and keep old policy links redirecting direc
 For a feature change, compare the shipped version in each store with the tour, settings, listing copy, screenshots, project and profile descriptions. Check public pages after publishing. A package upload does not update dashboard copy or images.
 
 The policy pages run the home page task backdrop through `server/reading.js`. Keep the text readable without scripts and the backdrop still when reduced motion is on.
+
+### Open Calendar tabs
+
+The scripting permission runs the packaged loader on already open Google Calendar tabs after installation or update. It adds no site or Google account access. Use that explanation in store permission forms. The manifest still handles new pages. The loader checks the origin again after navigation and starts once per extension context.
+
+Test installation and two consecutive updates with Calendar open, including a background tab and an unsaved Google task. Check that the page stays put, one set of controls remains, and changing a colour still works after restarting the background worker. Check permission prompts on Chromium and Firefox before submission.

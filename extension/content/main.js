@@ -22,6 +22,8 @@ import { createWarningWatch } from "./warning-watch.js";
 
 const REFRESH_EVERY = 5 * 60 * 1000;
 
+const listeners = new AbortController();
+const { signal } = listeners;
 const colours = createStyle("powertasks-colours");
 const unknown = createUnknownChips({ onSettled: () => render(true) });
 // Nothing slides while colours are off or the system asks for less motion.
@@ -44,6 +46,7 @@ const rearrange = () => !chrome.runtime?.id || isPressed || reflow();
 const refresh = () => ask("refresh").catch(() => {});
 
 const updatePopup = createDetailsPopup({
+  signal,
   onPick: (taskId, colour) => ask("setTaskColour", { taskId, colour }).catch(() => {}),
   onPriority: (id, priority) => ask("setPriority", { id, priority }).catch(() => {}),
   onDeadline: (id, day) => ask("setDeadline", { id, day }),
@@ -57,7 +60,7 @@ const moveButton = createMoveButton({
 });
 
 function render(isForced = false) {
-  if (!data) return;
+  if (!data || signal.aborted) return;
 
   // Events come and go without changing the tasks on the page, so this runs on every change.
   markPastEvents(data.settings);
@@ -143,16 +146,37 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
 
 async function start() {
   addPageStyles();
-  keepEventEnd({ isWanted: () => Boolean(chrome.runtime?.id && data?.settings.keepEventEnd) });
+  keepEventEnd({ signal, isWanted: () => Boolean(chrome.runtime?.id && data?.settings.keepEventEnd) });
+
+  let frame = 0;
+  let observer;
+  let refreshing;
+  let ticking;
+
+  function stopIfDetached() {
+    if (chrome.runtime?.id || signal.aborted) return;
+
+    listeners.abort();
+    clearInterval(watching);
+    clearInterval(refreshing);
+    clearInterval(ticking);
+    observer?.disconnect();
+    warnings.stop();
+    names.stop();
+    tooltips.stop();
+    if (colours.isConnected) removeFromPage();
+  }
+
+  const watching = setInterval(stopIfDetached, 2000);
+  document.addEventListener("powertasks-attach", stopIfDetached, { signal });
 
   const first = await retry(() => ask("readPageData"), { isAlive: () => Boolean(chrome.runtime?.id) });
 
-  if (!first) return;
+  if (!first || signal.aborted || !chrome.runtime?.id) return;
   // A push that arrived while retrying is newer than nothing, so it stays.
   if (!data) use(first);
 
-  let frame = 0;
-  const observer = new MutationObserver(() => {
+  observer = new MutationObserver(() => {
     frame ||= requestAnimationFrame(() => {
       frame = 0;
       render();
@@ -169,42 +193,29 @@ async function start() {
     document.addEventListener(name, () => {
       isPressed = isDown;
       if (!isDown) rearrange();
-    }, true);
+    }, { capture: true, signal });
   }
   // A widened entry has more room for its name once it has finished moving.
-  document.addEventListener("transitionend", (event) => event.target.hasAttribute?.(MOVED_MARK) && render());
+  document.addEventListener("transitionend", (event) => event.target.hasAttribute?.(MOVED_MARK) && render(), { signal });
   render(true);
   refresh();
-  const refreshing = setInterval(() => document.visibilityState === "visible" && refresh(), REFRESH_EVERY);
+  refreshing = setInterval(() => document.visibilityState === "visible" && refresh(), REFRESH_EVERY);
   // An event ends without the page changing.
   let countedDay = dayKey(new Date());
-  const ticking = setInterval(() => {
-    if (!data) return;
+  ticking = setInterval(() => {
+    if (!data || signal.aborted) return;
     // A new day makes new tasks late without anything else changing.
     if (countedDay !== dayKey(new Date())) moveButton.update();
     countedDay = dayKey(new Date());
     markPastEvents(data.settings);
     rearrange();
   }, 60 * 1000);
-  // Disabling, removing or updating the extension leaves this script running with nothing behind it.
-  const watching = setInterval(() => {
-    if (chrome.runtime?.id) return;
-
-    clearInterval(watching);
-    clearInterval(refreshing);
-    clearInterval(ticking);
-    observer.disconnect();
-    warnings.stop();
-    names.stop();
-    tooltips.stop();
-    removeFromPage();
-  }, 2000);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState !== "visible" || !chrome.runtime?.id) return;
 
     render(true);
     refresh();
-  });
+  }, { signal });
 }
 
 start();
