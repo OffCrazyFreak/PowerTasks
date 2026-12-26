@@ -1,7 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.11.0
 
+- Alt+Shift+O opens PowerTasks and Alt+Shift+L toggles colours. H and M still reveal hidden items and move unfinished tasks with Alt+Shift. Settings shows the keys your browser assigned and explains when to use a Google Cloud client of your own.
+- PowerTasks now tries to apply updates to open Google Calendar tabs without reloading the page. If controls don’t appear, save any edits and reload that tab once. The new scripting permission lets it run on those tabs.
+- In the toolbar and side panel, click a task name to open its Google link or a list name to change whether unfinished tasks move. Click a dot to change a list colour or, with single-task colours enabled, a task colour.
+- In Calendar, Save stays below the task controls. The editor uses Google's deadline field when available and opens a full-width colour palette.
+- A moved task can show its original day beside a late deadline in Calendar and in the extension's task list. Move history is local to the browser that moved it.
+- Settings, the toolbar, the side panel and New task now use Calendar-style colours in light and dark mode.
 - PowerTasks now uses a purple layered checkmark in the browser toolbar and on the website.
 - The coloured stripes on “Due:” entries and priority tasks follow the rounded corners again. Task names stay in the same position.
 
