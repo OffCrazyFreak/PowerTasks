@@ -85,7 +85,7 @@ A name that does not fit scrolls under the pointer (or always, or never), and a 
 - **Sync and backup**: settings synced through a hidden folder in your Google Drive if you switch it on, or exported to a file.
 - **Move button**: when something is late, Calendar's top bar offers to move it to today.
 - **Only what you use**: the move button, the priority and deadline fields on a task, right-click add and the side panel button can each be switched off, and the toolbar menu can open on Lists instead of Today.
-- **Shortcuts**: Alt+Shift+C turns the colours off and on.
+- **Shortcuts**: Hold Alt+Shift and press O to open PowerTasks, L to toggle colours, H to show or hide hidden items, or M to move unfinished tasks to today immediately. Browsers can keep existing shortcuts or leave a conflicting key unassigned. Check **Settings > More > Keyboard shortcuts** for your actual keys.
 - If switched on, a moved task's deadline shifts by the same days, and an event keeps its end when you change its start.
 
 PowerTasks warns you when tasks stay without a colour, and "Disconnect" takes back its Google access and clears the local task copies. Your tasks stay in Google Tasks.
@@ -96,13 +96,15 @@ PowerTasks warns you when tasks stay without a colour, and "Disconnect" takes ba
 - **Edge**: [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/hnebejfhdmbknnllnhlhfikfhncopilj).
 - **Firefox and Zen** (142 or newer): the listing is in review. Until then, open `about:debugging`, "This Firefox", "Load Temporary Add-on", and pick `extension/manifest.json` from a clone of this repository. It stays until the browser closes.
 
-Then press "Connect Google Tasks" in the toolbar menu and allow Calendar access. PowerTasks starts in open Calendar tabs when installed or updated. If a tab still has no colours after a few seconds, save any edits and reload it once. Until Google has verified the app, sign-in shows a "Google hasn't verified this app" screen and only 100 people can use it.
+Then press "Connect Google Tasks" in the toolbar menu and allow Google Tasks access. PowerTasks starts in open Calendar tabs when installed or updated. If a tab still has no colours after a few seconds, save any edits and reload it once. Until Google has verified the app, sign-in shows a "Google hasn't verified this app" screen and only 100 people can use it.
 
 Under **More**, use **Help** to write a review in the store you installed PowerTasks from. The link appears for Chrome Web Store and Microsoft Edge Add-ons installs.
 
 ### Your own Google client (optional)
 
-To use your own Google client instead: in Google Cloud, create a personal-mode "Web application" OAuth client with the redirect address shown under Advanced in the extension settings, enable the Google Tasks API and the Google Tasks MCP API (and the Google Drive API for settings sync), put the client ID and secret under Advanced, and press Save. Saving both fields empty goes back to one-click sign-in.
+Most people can skip this. Your own Google Cloud client lets you sign in directly with Google without routing sign-in through the PowerTasks server. Your account and tasks stay the same.
+
+To set it up: in Google Cloud, create a personal-mode "Web application" OAuth client with the redirect address shown in **Settings > More > Help > Advanced Google sign-in (optional)**, enable the Google Tasks API and the Google Tasks MCP API (and the Google Drive API for settings sync), enter the client ID and secret there, and press Save. Saving both fields empty goes back to one-click sign-in. After switching, reconnect Google Tasks under **Lists**.
 
 A developer can instead run `python3 -I scripts/make-config.py <downloaded client file>`.
 

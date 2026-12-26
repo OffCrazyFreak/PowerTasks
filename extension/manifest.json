@@ -78,9 +78,14 @@
     "open_in_tab": true
   },
   "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+O"
+      }
+    },
     "toggle-colours": {
       "suggested_key": {
-        "default": "Alt+Shift+C"
+        "default": "Alt+Shift+L"
       },
       "description": "Turn task colours on or off"
     },
@@ -88,7 +93,7 @@
       "suggested_key": {
         "default": "Alt+Shift+H"
       },
-      "description": "Show or hide what is hidden"
+      "description": "Show or hide hidden items"
     },
     "move-now": {
       "suggested_key": {
