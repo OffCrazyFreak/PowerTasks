@@ -12,7 +12,7 @@ textarea{resize:vertical}
 .problem{color:#d1242f}
 label:first-child span{position:absolute;clip-path:inset(50%);width:1px;height:1px}
 label input[name=title]{font-size:20px;line-height:28px;background:transparent;border-radius:0;border-bottom:1px solid var(--line);padding:6px 0}
-label input[name=title]:focus{outline:none;border-color:var(--acc);box-shadow:0 1px var(--acc)}
+label input[name=title]:focus{border-color:var(--acc);box-shadow:0 1px var(--acc)}
 .priority{grid-template-columns:20px 1fr auto;align-items:center;gap:10px}
 .priority svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 .priority select{border-radius:20px}
