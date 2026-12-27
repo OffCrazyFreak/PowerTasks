@@ -78,7 +78,13 @@ export function createUnknownChips({ onSettled }) {
       if (wait > 0) waiting.unshift(...batch.filter(chip => seen.get(chip.key) === chip));
     } catch {
       // Offline or signed out: the popup shows why, and a later look retries these.
-      for (const chip of batch) if (seen.get(chip.key) === chip) forget(chip);
+      for (const chip of batch) {
+        const { key, text } = chip;
+        if (seen.get(key) !== chip) continue;
+        seen.delete(key);
+        if (byTitle.has(key) && text === chipText(chip)) settled.set(key, { key, text });
+        else forget(chip);
+      }
     }
     isBusy = false;
 
@@ -93,7 +99,7 @@ export function createUnknownChips({ onSettled }) {
     byTitle,
     invalidate(chips, labels) {
       chips.forEach(({ key }, index) => {
-        const current = seen.get(key);
+        const current = seen.get(key) ?? settled.get(key);
         if (current && current.text !== labels[index]) forget(current);
       });
     },

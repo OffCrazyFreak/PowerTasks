@@ -146,3 +146,14 @@ test("a replacement chip cannot borrow the cached task during refresh", async ()
   await pass(20);
   assert.equal(unknown.byTitle.get("a").id, "replacement");
 });
+
+test("an offline refresh keeps a valid cached match until the label changes", async () => {
+  fakeBackground(({ type }) => type === "refresh" ? { error: "offline" } : { data: { a: { id: "saved" } } });
+  const unknown = createUnknownChips({ onSettled() {} });
+  const item = chip("a");
+  unknown.add([item]);
+  await pass(20);
+  assert.equal(unknown.byTitle.get("a").id, "saved");
+  unknown.invalidate([item], ["changed"]);
+  assert.equal(unknown.byTitle.has("a"), false);
+});
