@@ -1,3 +1,4 @@
+import { forgetAccountData } from "./store.js";
 import { TERMS } from "../shared/terms.js";
 import { readClient, signInRoute } from "./client.js";
 import { buildAuthUrl, challengeFor, DRIVE_SCOPE, randomToken, readAuthCode } from "./oauth-request.js";
@@ -14,13 +15,13 @@ async function loadClient() {
 }
 
 // Google's terms ask that nothing of the user's is kept once access is taken back. Colours and settings stay.
-const ACCOUNT_DATA = ["lists", "tasks", "sync", "lastMove", "firstDays", "moveError", "pendingChecks", "restarts"];
+const ACCOUNT_DATA = ["lists", "tasks", "sync", "lastMove", "moveError", "pendingChecks", "restarts"];
 
 // Run again after every job that saves, because one already under way can write the data back.
 export async function forgetIfRevoked() {
   const { isRevoked } = await chrome.storage.local.get("isRevoked");
 
-  if (isRevoked) await chrome.storage.local.remove(ACCOUNT_DATA);
+  if (isRevoked) await forgetAccountData(ACCOUNT_DATA);
 }
 
 // A refusal of an older sign-in must not wipe a newer one.
@@ -127,6 +128,6 @@ export async function forgetMovesOfAnotherAccount(before) {
   const { lists = [] } = await chrome.storage.local.get("lists");
 
   if (before.length && !lists.some(({ id }) => before.some((old) => old.id === id))) {
-    await chrome.storage.local.remove(["lastMove", "pendingChecks", "autoDay", "firstDays", "restarts"]);
+    await forgetAccountData(["lastMove", "pendingChecks", "autoDay", "restarts"]);
   }
 }

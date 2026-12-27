@@ -266,3 +266,21 @@ test("marks wait for the next good read, and survive an Undo before it", async (
   assert.deepEqual(store.settings.priorities, { "rest-a++": "low" });
   assert.deepEqual(store.restarts, {});
 });
+
+test("a failed history write cannot hide a lost time or let Undo continue", async () => {
+  tasks.forEach((task) => { task.scheduledTime = "06:00:00"; });
+  await moveNow();
+  isTimeLost = true;
+  const save = chrome.storage.local.set;
+  chrome.storage.local.set = async (values) => {
+    if (values.firstDays) throw new Error("history unavailable");
+    await save(values);
+  };
+
+  await undoMove();
+
+  assert.match(store.moveError, /06:00/);
+  assert.equal(store.settings.autoMove, false);
+  assert.deepEqual(store.lastMove.moves.map(({ id }) => id), ["b"]);
+  assert.equal(tasks[1].scheduledDate, today);
+});

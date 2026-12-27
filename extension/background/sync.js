@@ -1,7 +1,7 @@
 import { forgetIfRevoked, getAccessToken } from "./auth.js";
 import { carryMarks } from "./carry-marks.js";
-import { mergeReads } from "./merge-tasks.js";
-import { readCache, rememberLists } from "./store.js";
+import { changedOrigins, mergeReads } from "./merge-tasks.js";
+import { readCache, rememberLists, writeWithOrigins } from "./store.js";
 import { listAll } from "./tasks-api.js";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -37,10 +37,28 @@ async function readTasks({ lists, tasks, sync }, isFull) {
   const changedAt = stamps.reduce((newest, stamp) => Math.max(newest, stamp), sync.changedAt ?? 0);
 
   await rememberLists(current);
-  await chrome.storage.local.set({
-    lists: current,
-    tasks: mergeReads(tasks, reads),
-    sync: { triedAt: startedAt, readAt: startedAt, changedAt, fullAt, format: FORMAT, error: "" },
+  const merged = mergeReads(tasks, reads);
+  await writeWithOrigins((saved, pendingOrigins) => {
+    const confirmed = [];
+    for (const [id, move] of Object.entries(pendingOrigins)) {
+      const task = merged[id];
+      if (startedAt <= move.observedAt) continue;
+      if (!task?.due || task.done || task.webId !== move.webId || startedAt - move.observedAt > DAY) {
+        delete pendingOrigins[id];
+      } else if (task !== tasks[id] && task.due === move.to) {
+        confirmed.push([id, move]);
+        delete pendingOrigins[id];
+      }
+    }
+    const origins = changedOrigins(tasks, merged, saved, confirmed);
+
+    return {
+      lists: current,
+      tasks: merged,
+      pendingOrigins,
+      ...(origins && { firstDays: origins }),
+      sync: { triedAt: startedAt, readAt: startedAt, changedAt, fullAt, format: FORMAT, error: "" },
+    };
   });
   await carryMarks();
 }

@@ -42,3 +42,25 @@ test("the planned day and the deadline are kept apart", () => {
   assert.equal(e.due, "2026-05-01");
   assert.equal(e.deadline, "2026-05-09");
 });
+
+test("manual moves keep Tuesday through Friday and reset when returned", async () => {
+  const { changedOrigins } = await import("../extension/background/merge-tasks.js");
+  const task = day => ({ t: { webId: "web", due: "2026-12-" + day } });
+  const first = changedOrigins(task(22), task(24), {});
+  const next = changedOrigins(task(24), task(25), first);
+  assert.deepEqual(next.web, { from: "2026-12-22", to: "2026-12-25" });
+  assert.deepEqual(changedOrigins(task(25), task(22), next), {});
+  assert.deepEqual(changedOrigins(task(25), task(21), next), {});
+  assert.equal(changedOrigins({}, task(25), {}), null);
+});
+
+test("a return before Tuesday followed by a quick forward drag starts on Monday", async () => {
+  const { changedOrigins } = await import("../extension/background/merge-tasks.js");
+  const task = { t: { webId: "web", due: "2026-12-25" } };
+  const saved = { web: { from: "2026-12-22", to: "2026-12-25" } };
+  const move = { from: "2026-12-21", to: "2026-12-25" };
+  const fresh = { t: { ...task.t } };
+  assert.equal(changedOrigins(task, task, saved, [["t", move]]), null);
+  assert.deepEqual(changedOrigins(task, fresh, saved, [["t", move]]), { web: move });
+  assert.equal(changedOrigins(task, fresh, saved, [["t", { ...move, to: "2026-12-26" }]]), null);
+});

@@ -9,7 +9,7 @@ function matchByTitle(chips) {
 
 // New chips get one fresh read of Google Tasks, then a match by title, before they count as lost.
 export function createUnknownChips({ onSettled }) {
-  const seen = new Set();
+  const seen = new Map();
   const settled = new Map();
   const byTitle = new Map();
   let waiting = [];
@@ -24,24 +24,42 @@ export function createUnknownChips({ onSettled }) {
     }
   }
 
+  function forget({ key }) {
+    byTitle.delete(key);
+    settled.delete(key);
+    seen.delete(key);
+  }
+
   async function match(batch) {
-    const chips = batch.map((chip) => ({ key: chip.key, text: chipText(chip) }));
+    if (!batch.length) return [];
+    const chips = batch.map(({ key, text }) => ({ key, text }));
     const found = await matchByTitle(chips);
 
-    apply(chips, found);
+    const current = batch.filter((chip) => {
+      if (seen.get(chip.key) !== chip) return false;
+      if (chip.text === chipText(chip)) return true;
+      forget(chip);
+      return false;
+    });
+    apply(current, found);
+    return current;
   }
 
   async function readAndMatch(batch) {
     // The saved tasks answer at once; the fresh read below corrects them.
-    await match(batch);
+    const provisional = await match(batch);
     onSettled();
 
     const wait = await ask("refresh");
-
     if (wait > 0) return wait;
 
-    await match(batch);
-    for (const chip of batch) settled.set(chip.key, { key: chip.key, text: chipText(chip) });
+    const current = await match(provisional.filter(chip => seen.get(chip.key) === chip));
+    for (const { key, text } of current) {
+      // Drop the DOM element once the lookup has finished.
+      const label = { key, text };
+      seen.set(key, label);
+      settled.set(key, label);
+    }
     onSettled();
 
     return 0;
@@ -57,10 +75,16 @@ export function createUnknownChips({ onSettled }) {
 
     try {
       wait = await readAndMatch(batch);
-      if (wait > 0) waiting.unshift(...batch);
+      if (wait > 0) waiting.unshift(...batch.filter(chip => seen.get(chip.key) === chip));
     } catch {
       // Offline or signed out: the popup shows why, and a later look retries these.
-      for (const { key } of batch) seen.delete(key);
+      for (const chip of batch) {
+        const { key, text } = chip;
+        if (seen.get(key) !== chip) continue;
+        seen.delete(key);
+        if (byTitle.has(key) && text === chipText(chip)) settled.set(key, { key, text });
+        else forget(chip);
+      }
     }
     isBusy = false;
 
@@ -73,10 +97,16 @@ export function createUnknownChips({ onSettled }) {
 
   return {
     byTitle,
+    invalidate(chips, labels) {
+      chips.forEach(({ key }, index) => {
+        const current = seen.get(key) ?? settled.get(key);
+        if (current && current.text !== labels[index]) forget(current);
+      });
+    },
     add(unmatched) {
-      const fresh = unmatched.filter(({ key }) => !seen.has(key));
+      const fresh = unmatched.filter(({ key }) => !seen.has(key)).map(chip => ({ ...chip, text: chipText(chip) }));
 
-      for (const { key } of fresh) seen.add(key);
+      for (const chip of fresh) seen.set(chip.key, chip);
       waiting.push(...fresh);
       settle();
     },
@@ -92,7 +122,7 @@ export function createUnknownChips({ onSettled }) {
       const isSame = chips.every(({ key }) => JSON.stringify(byTitle.get(key)) === JSON.stringify(found[key]));
 
       if (isSame) return;
-      apply(chips, found);
+      apply(chips.filter(chip => settled.get(chip.key) === chip), found);
       onSettled();
     },
     // Timed blocks share their prefix with other things, so they never count as lost.

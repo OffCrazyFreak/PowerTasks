@@ -105,3 +105,55 @@ test("the fresh read removes a match the saved tasks got wrong", async () => {
 
   assert.equal(unknown.byTitle.has("a"), false);
 });
+
+test("renaming a chip during the fresh lookup drops its cached task", async () => {
+  const item = chip("a");
+  let matches = 0;
+  fakeBackground(({ type }) => {
+    if (type === "refresh") return { data: 0 };
+    if (++matches === 2) item.element.textContent = "changed";
+    return { data: { a: { id: matches > 2 ? "new" : "old" } } };
+  });
+  const unknown = createUnknownChips({ onSettled() {} });
+  unknown.add([item]);
+  await pass(20);
+  assert.equal(unknown.byTitle.has("a"), false);
+  unknown.add([item]);
+  await pass(20);
+  assert.equal(unknown.byTitle.get("a").id, "new");
+});
+
+test("a replacement chip cannot borrow the cached task during refresh", async () => {
+  let resume;
+  const waiting = new Promise(resolve => { resume = resolve; });
+  fakeBackground(async ({ type, chips }) => {
+    if (type === "refresh") {
+      await waiting;
+      return { data: 0 };
+    }
+    return { data: { a: { id: chips[0].text } } };
+  });
+  const unknown = createUnknownChips({ onSettled() {} });
+  unknown.add([chip("a")]);
+  await pass(5);
+  assert.equal(unknown.byTitle.get("a").id, "a");
+  const next = chip("a");
+  next.element.textContent = "replacement";
+  unknown.invalidate([next], ["replacement"]);
+  assert.equal(unknown.byTitle.has("a"), false);
+  unknown.add([next]);
+  resume();
+  await pass(20);
+  assert.equal(unknown.byTitle.get("a").id, "replacement");
+});
+
+test("an offline refresh keeps a valid cached match until the label changes", async () => {
+  fakeBackground(({ type }) => type === "refresh" ? { error: "offline" } : { data: { a: { id: "saved" } } });
+  const unknown = createUnknownChips({ onSettled() {} });
+  const item = chip("a");
+  unknown.add([item]);
+  await pass(20);
+  assert.equal(unknown.byTitle.get("a").id, "saved");
+  unknown.invalidate([item], ["changed"]);
+  assert.equal(unknown.byTitle.has("a"), false);
+});

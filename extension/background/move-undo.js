@@ -3,11 +3,12 @@ import { forgetIfRevoked } from "./auth.js";
 import { markedIdOf, noteRestart } from "./carry-marks.js";
 import { checkTime, expectTime, forgetCheck, isOutage, linkOf, readTask, setDay } from "./move-checks.js";
 import { forgetPreview } from "./move-state.js";
+import { writeWithOrigins } from "./store.js";
 import { syncTasks } from "./sync.js";
 import { paceWrite } from "./write-pace.js";
 
 // Returns what to tell the user when the task went back but lost its time.
-async function undoOne(task, today, firstDays) {
+async function undoOne(task, today) {
   const { scheduledDate, scheduledTime, deadlineDate, completed, deleted } = await readTask(task.id);
 
   // A task changed since the move stays as it is now.
@@ -25,17 +26,25 @@ async function undoOne(task, today, firstDays) {
 
   if (marked) await noteRestart(marked, task.webId, await linkOf(changed));
 
-  const noted = firstDays[task.webId];
+  const lost = await checkTime(expected, changed).then(() => "", (error) => error.message);
+  try {
+    await forgetCheck(task.id);
+    await writeWithOrigins((firstDays) => {
+      const noted = firstDays[task.webId];
+      if (firstDayOf(noted) === task.from) delete firstDays[task.webId];
+      else if (noted?.to) noted.to = task.from;
+      return { firstDays };
+    });
+  } catch (error) {
+    // A lost time must stop the batch even if saving its history also failed.
+    if (!lost) throw error;
+  }
 
-  await forgetCheck(task.id);
-  if (firstDayOf(noted) === task.from) delete firstDays[task.webId];
-  else if (noted?.to) noted.to = task.from;
-
-  return checkTime(expected, changed).then(() => "", (error) => error.message);
+  return lost;
 }
 
 export async function undo() {
-  const { lastMove, firstDays = {} } = await chrome.storage.local.get(["lastMove", "firstDays"]);
+  const { lastMove } = await chrome.storage.local.get("lastMove");
 
   if (!lastMove) return;
   // Marks the day as handled first, so the daily run does not move them straight back.
@@ -47,7 +56,7 @@ export async function undo() {
   for (const [index, task] of lastMove.moves.entries()) {
     await paceWrite();
     try {
-      const lost = await undoOne(task, lastMove.today, firstDays);
+      const lost = await undoOne(task, lastMove.today);
 
       // Stops at the first lost time, rather than repeat it on every task.
       if (lost) {
@@ -63,7 +72,6 @@ export async function undo() {
   }
   await chrome.storage.local.set({
     lastMove: failed.length ? { ...lastMove, moves: failed } : null,
-    firstDays,
     moveError: failure,
   });
   await syncTasks({ isForced: true }).catch(() => {});

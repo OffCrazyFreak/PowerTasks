@@ -6,17 +6,43 @@ import { addNewLists, applyPatch, LOCAL_ONLY, normaliseSettings } from "../share
 
 let lastWrite = Promise.resolve();
 
+function queueWrite(action) {
+  const write = lastWrite.then(action);
+  lastWrite = write.catch(() => {});
+  return write;
+}
+
 // Two quick changes would otherwise read the same old settings and lose one of them.
 function changeSettings(change) {
-  const write = lastWrite.then(async () => {
+  return queueWrite(async () => {
     const settings = await change(await readSettings());
 
     await chrome.storage.local.set({ settings });
   });
+}
 
-  lastWrite = write.catch(() => {});
+// Calendar edits, Move and Undo can finish in any order. Read history inside the write queue.
+export function writeWithOrigins(change) {
+  return queueWrite(async () => {
+    const { firstDays = {}, pendingOrigins = {} } = await chrome.storage.local.get(["firstDays", "pendingOrigins"]);
+    await chrome.storage.local.set(change(firstDays, pendingOrigins));
+  });
+}
 
-  return write;
+export function forgetAccountData(keys) {
+  return queueWrite(() => chrome.storage.local.remove([...keys, "firstDays", "pendingOrigins"]));
+}
+
+// Keep the intermediate day even if the tab closes before Google confirms the second drag.
+export function rememberOrigin({ id, from, to }) {
+  return queueWrite(async () => {
+    const { tasks = {}, pendingOrigins = {} } = await chrome.storage.local.get(["tasks", "pendingOrigins"]);
+    const task = tasks[id];
+    if (!task?.webId || task.done) return;
+    if (from < to) pendingOrigins[id] = { from, to, webId: task.webId, observedAt: Date.now() };
+    else delete pendingOrigins[id];
+    await chrome.storage.local.set({ pendingOrigins });
+  });
 }
 
 export async function readSettings() {
@@ -97,7 +123,7 @@ export async function readPageData() {
     // Titles stay out of the page: matching by title happens in the background.
     tasks: Object.entries(tasks).map(([id, { list, due, deadline, done, webId }]) => ({
       id, list, due, deadline, done, forms: idForms(id, webId),
-      since: settings.showFirstDay && !done ? sinceFor(firstDays[webId], due) : "",
+      since: !done ? sinceFor(firstDays[webId], due) : "",
     })),
   };
 }

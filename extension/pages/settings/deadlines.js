@@ -8,7 +8,7 @@ export function deadlinesSection(overview, actions) {
 
   return [
     !overview.settings.enabled && element("p", { class: "note warning", text: "Task styling is off under Task look, so Calendar shows no marks for now." }),
-    toggle("deadlineWarning", "Flag missed deadlines", "Marks unfinished tasks whose deadline has passed"),
+    toggle("deadlineWarning", "Flag missed deadlines", "Shows how many days after the deadline an unfinished task is scheduled"),
     subRows(overview.settings.deadlineWarning,
       choiceRow(overview, actions, "lateStyle", "Flag style", "What the mark looks like", CHOICES.lateStyle,
         { tag: "Badge", text: "Text", outline: "Border" })),
@@ -26,8 +26,8 @@ function dueEntry() {
 
 export function deadlinesPreview(overview) {
   return preview(overview, [
-    { key: "tasks_late", title: "Three days past", task: { deadline: "2026-06-07" } },
-    { key: "tasks_/dl_sample", title: "", task: { deadline: "2026-06-07" }, isGone: true },
-    { key: "tasks_ontime", title: "Still in time", task: { deadline: "2026-06-20" } },
+    { key: "tasks_late", title: "Three days past", task: { due: "2026-06-10", deadline: "2026-06-07" } },
+    { key: "tasks_/dl_sample", title: "", task: { due: "2026-06-10", deadline: "2026-06-07" }, isGone: true },
+    { key: "tasks_ontime", title: "Still in time", task: { due: "2026-06-10", deadline: "2026-06-20" } },
   ], { scope: "#deadlines", extra: [dueEntry()] });
 }

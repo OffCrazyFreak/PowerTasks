@@ -86,7 +86,7 @@ function priorityRule(selector, priority, mark) {
   return `${selector}{&${FILL},& ${FILL}{${look}box-sizing:border-box!important}}`;
 }
 
-function groupKeys(matched, settings, today) {
+function groupKeys(matched, settings) {
   const hidden = [];
   const late = new Map();
   const due = new Map();
@@ -104,12 +104,12 @@ function groupKeys(matched, settings, today) {
       hidden.push(key);
       continue;
     }
-    const overdue = settings.deadlineWarning && !task.done && task.deadline && task.deadline < today;
+    const overdue = settings.deadlineWarning && !task.done && task.deadline && task.deadline < task.due;
     const isDue = parseChipKey(key)?.kind === "deadline";
     if (isDue) {
       if (colour && settings.dueEdge) due.set(colour, [...(due.get(colour) ?? []), key]);
     } else if (overdue) {
-      const days = daysBetween(task.deadline, today);
+      const days = daysBetween(task.deadline, task.due);
 
       late.set(days, [...(late.get(days) ?? []), key]);
     }
@@ -119,7 +119,7 @@ function groupKeys(matched, settings, today) {
     // Calendar's own "Due:" entry keeps its stripe instead.
     if (priority) ranked.set(priority, [...(ranked.get(priority) ?? []), key]);
     // Bars sit where the tag would, so only one of them shows unless asked for.
-    if (task.since && !(priority && settings.priorityMark === "bars" && !settings.tagBesidePriority)) {
+    if (settings.showFirstDay && task.since && !(priority && settings.priorityMark === "bars" && !settings.tagBesidePriority)) {
       const tags = !isDue && overdue && settings.lateStyle !== "outline" ? besideLate : moved;
       tags.set(task.since, [...(tags.get(task.since) ?? []), key]);
     }
@@ -147,7 +147,7 @@ function titleRule(selector) {
 export function buildCss({ matched, settings, today, surface, isSchedule = false }) {
   if (!settings.enabled) return "";
 
-  const { hidden, late, due, moved, besideLate, ranked, coloured } = groupKeys(matched, settings, today);
+  const { hidden, late, due, moved, besideLate, ranked, coloured } = groupKeys(matched, settings);
   const rules = coloured.map(({ colour, done, faded, keys }) => {
     const options = { colour, done, faded, struck: settings.strikeFinished, style: settings.style, surface };
 

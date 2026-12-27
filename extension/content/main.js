@@ -1,4 +1,4 @@
-import { isFurtherAccount, MONTH_VIEW, viewedDay } from "../shared/calendar-format.js";
+import { CHIP, EVENT_CHIP, isFurtherAccount, MONTH_VIEW, viewedDay } from "../shared/calendar-format.js";
 import { buildCss } from "../shared/chip-css.js";
 import { dayKey } from "../shared/dates.js";
 import { diagnosticsText } from "../shared/diagnostics.js";
@@ -11,10 +11,10 @@ import { createMoveButton } from "./move-button.js";
 import { keepEventEnd } from "./keep-end.js";
 import { createNameScroll } from "./name-scroll.js";
 import { createNameTooltip } from "./name-tooltip.js";
-import { isPaintable, isScheduleChip, namedChips, readChips } from "./page-chips.js";
+import { chipText, isPaintable, isScheduleChip, namedChips, readChips } from "./page-chips.js";
 import { surfaceColour } from "../ui/surface.js";
 import { addPageStyles, createStyle } from "./page-styles.js";
-import { markPastEvents } from "./past-events.js";
+import { markPastEvents, scheduledDay } from "./past-events.js";
 import { MOVED_MARK, reflow } from "./reflow.js";
 import { removeFromPage } from "./teardown.js";
 import { createUnknownChips } from "./unknown-chips.js";
@@ -45,12 +45,46 @@ const rearrange = () => !chrome.runtime?.id || isPressed || reflow();
 
 const refresh = () => ask("refresh").catch(() => {});
 
+const earlierDays = new Map();
+
+async function saveOrigin(id, move) {
+  const isAlive = () => Boolean(chrome.runtime?.id && !signal.aborted && earlierDays.get(id) === move);
+  let attempts = 0;
+  await retry(() => {
+    attempts += 1;
+    return ask("rememberOrigin", { id, ...move });
+  }, { isAlive });
+
+  // Recovery can come after both reads scheduled by the original drag.
+  if (attempts > 1 && isAlive()) reconcileEdit();
+}
+
+function requestEditSync() {
+  ask("calendarEdited").catch(() => {});
+}
+
+let editTimer;
+let followUp;
+
+function reconcileEdit() {
+  clearTimeout(editTimer);
+  clearTimeout(followUp);
+  editTimer = setTimeout(() => {
+    if (!chrome.runtime?.id || signal.aborted) return;
+    requestEditSync();
+    // Calendar sometimes confirms the drag before the Tasks API can see it.
+    followUp = setTimeout(() => {
+      if (chrome.runtime?.id && !signal.aborted) requestEditSync();
+    }, 2000);
+  }, 250);
+}
+
 const updatePopup = createDetailsPopup({
   signal,
   onPick: (taskId, colour) => ask("setTaskColour", { taskId, colour }).catch(() => {}),
   onPriority: (id, priority) => ask("setPriority", { id, priority }).catch(() => {}),
   onDeadline: (id, day) => ask("setDeadline", { id, day }),
-  onClose: refresh,
+  onClose: reconcileEdit,
 });
 
 const moveButton = createMoveButton({
@@ -69,7 +103,10 @@ function render(isForced = false) {
   const chips = readChips();
   const { pathname } = location;
   const surface = surfaceColour();
-  const signature = [pathname, dayKey(new Date()), surface, ...chips.map(({ key }) => key)].join(" ");
+  const labels = chips.map(chipText);
+  const days = chips.map(chip => chip.kind === "deadline" ? "" : scheduledDay(chip.element));
+  const signature = JSON.stringify([pathname, dayKey(new Date()), surface, chips.map(({ key }) => key), labels, days]);
+  unknown.invalidate(chips, labels);
 
   updatePopup({ settings: data.settings, findTask: (key, id) => {
     if (id) return byId.get(id);
@@ -90,6 +127,26 @@ function render(isForced = false) {
   // Tasks of another account must not be coloured by a title they happen to share.
   const isOtherAccount = isFurtherAccount(pathname) && resolved.matched.size === resolved.fromTitles;
   const { matched, unmatched, fromTitles } = isOtherAccount ? { ...resolved, matched: new Map(), fromTitles: 0 } : resolved;
+  if (!isPressed && !isOtherAccount) {
+    for (const [index, chip] of chips.entries()) {
+      const task = matched.get(chip.key);
+      if (!task || task.isCopy || chip.kind === "deadline" || !task.due) continue;
+      const due = days[index];
+      if (!due) continue;
+      const original = task.since || task.due;
+      const first = earlierDays.get(task.id)?.from || original;
+      if (due < first || first < original) {
+        const move = { from: due < first ? due : first, to: due };
+        if (earlierDays.get(task.id)?.to !== due) {
+          earlierDays.set(task.id, move);
+          saveOrigin(task.id, move);
+        }
+      }
+      if (due === task.due && first === original) continue;
+      const since = !task.done && first < due ? first : "";
+      matched.set(chip.key, { ...task, due, since });
+    }
+  }
   const today = dayKey(new Date());
   const view = viewedDay(pathname, today);
   const isSchedule = chips.some(isScheduleChip);
@@ -132,6 +189,11 @@ function use(next) {
   data = next;
   byForm = indexTasks(next.tasks);
   byId = new Map(next.tasks.map((task) => [task.id, task]));
+  for (const [id, move] of earlierDays) {
+    const task = byId.get(id);
+    const confirmed = task?.due === move.to && (task.since || task.due) === move.from;
+    if (!task?.due || task.done || confirmed) earlierDays.delete(id);
+  }
   tooltips.update();
   render(true);
   moveButton.update();
@@ -157,6 +219,8 @@ async function start() {
     if (chrome.runtime?.id || signal.aborted) return;
 
     listeners.abort();
+    clearTimeout(editTimer);
+    clearTimeout(followUp);
     clearInterval(watching);
     clearInterval(refreshing);
     clearInterval(ticking);
@@ -176,7 +240,8 @@ async function start() {
   // A push that arrived while retrying is newer than nothing, so it stays.
   if (!data) use(first);
 
-  observer = new MutationObserver(() => {
+  observer = new MutationObserver((records) => {
+    if (records.every(record => record.attributeName === "style" && !record.target.matches(EVENT_CHIP))) return;
     frame ||= requestAnimationFrame(() => {
       frame = 0;
       render();
@@ -187,10 +252,43 @@ async function start() {
     subtree: true,
     childList: true,
     attributes: true,
-    attributeFilter: ["data-eventid"],
+    characterData: true,
+    attributeFilter: ["data-eventid", "data-datekey", "aria-checked", "aria-label", "style"],
   });
+  let pressedChip;
+  let nativeDrag = false;
+  document.addEventListener("dragstart", (event) => {
+    nativeDrag = Boolean(pressedChip || event.target.closest(CHIP));
+  }, { capture: true, signal });
+  function afterInteraction() {
+    if (!chrome.runtime?.id || signal.aborted) return;
+    requestAnimationFrame(() => render(true));
+    reconcileEdit();
+  }
+
+  document.addEventListener("change", (event) => {
+    if (event.target.closest('[role="dialog"],[role="complementary"]')) afterInteraction();
+  }, { capture: true, signal });
+  document.addEventListener("keyup", (event) => {
+    if (["Enter", "Delete", " "].includes(event.key) && event.target.closest('[role="dialog"],[role="checkbox"],[data-eventid],[role="complementary"]')) afterInteraction();
+  }, { capture: true, signal });
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('[role="checkbox"],[role="dialog"] button,[role="dialog"] [role="button"]')) afterInteraction();
+  }, { capture: true, signal });
   for (const [name, isDown] of [["pointerdown", true], ["pointerup", false], ["pointercancel", false], ["dragend", false]]) {
-    document.addEventListener(name, () => {
+    document.addEventListener(name, (event) => {
+      if (isDown) {
+        const chip = event.target.closest(CHIP);
+        pressedChip = chip && { x: event.clientX, y: event.clientY };
+      } else if (name === "dragend" && nativeDrag) {
+        nativeDrag = false;
+        pressedChip = null;
+        afterInteraction();
+      } else if (pressedChip) {
+        const dragged = Math.hypot(event.clientX - pressedChip.x, event.clientY - pressedChip.y) > 3;
+        pressedChip = null;
+        if (dragged && name !== "pointercancel") afterInteraction();
+      }
       isPressed = isDown;
       if (!isDown) rearrange();
     }, { capture: true, signal });

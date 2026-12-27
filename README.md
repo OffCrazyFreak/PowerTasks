@@ -33,7 +33,7 @@ Each Google Tasks list gets its own colour, so work, studies and home are told a
 
 ### Move to today
 
-Unfinished tasks move to today from the toolbar menu, with a preview and Undo, or with Alt+Shift+M. A task moved by this browser can show its original day alongside a late badge. Moves by the separate nightly script or another browser do not write this local history. Check its time after moving it because Google can drop the time.
+Unfinished tasks move to today from the toolbar menu, with a preview and Undo, or with Alt+Shift+M. When this browser observes a task move forward, it remembers the first scheduled day. Moving Tuesday to Thursday and then Friday keeps ↩ Tue. Returning to Tuesday or earlier clears it. Calendar shows the new date immediately when it can read the destination and checks Google Tasks after edits. If two quick moves cross the original date, this browser keeps the intermediate date locally for up to a day while it waits for Google to confirm the final date. Check its time after moving it because Google can drop the time.
 
 <img src="docs/screenshots/2-move-to-today.png" alt="Five unfinished tasks moved to today, with an Undo button" width="100%">
 <img src="docs/screenshots/move-to-today.gif" alt="A week before and after unfinished tasks move to today" width="100%">
@@ -43,7 +43,7 @@ Unfinished tasks move to today from the toolbar menu, with a preview and Undo, o
 
 ### Deadline flags
 
-A task past its deadline is flagged, by default with how many days late it is, and Calendar's "Due:" entry takes the list colour.
+An unfinished task scheduled after its deadline shows the number of days between the two dates, and Calendar's "Due:" entry takes the list colour.
 
 <img src="docs/screenshots/4-deadlines.png" alt="Two tasks with red tags saying they are three days and one day past their deadline" width="100%">
 
