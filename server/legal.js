@@ -1,4 +1,4 @@
-// The public terms and privacy pages, and what every page shares. WHO and CONTACT are filled in when the server is bundled.
+// The public terms, privacy and uninstall pages, and what every page shares. WHO and CONTACT are filled in when the server is bundled.
 import { FONTS, LOGO } from "./brand.js";
 
 const READING_SCRIPT = "";
@@ -17,11 +17,8 @@ const SUMMARIES = {
 
 const IMAGE_ALT = "PowerTasks showing four colour-coded Google Tasks with priorities and the Move to today button";
 
-const STYLE = ":root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem}"
-  + "img{max-width:100%;height:auto;border-radius:12px}";
-
 // `path` is the page's own address, so search engines keep one copy of each.
-export function head(title, path, style = STYLE) {
+export function head(title, path, style) {
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
@@ -45,26 +42,23 @@ ${path === "/uninstalled" ? '<meta name="robots" content="noindex">' : ""}
 }
 
 function shell(title, path, body) {
-  const legal = path === "/terms-of-use" || path === "/privacy-policy";
-  const navigation = legal
-    ? `<nav><a class="brand" href="/">${LOGO}PowerTasks</a>
-<div><a href="/privacy-policy"${path === "/privacy-policy" ? ' aria-current="page"' : ""}>Privacy policy</a>
-<a href="/terms-of-use"${path === "/terms-of-use" ? ' aria-current="page"' : ""}>Terms of use</a></div></nav>`
-    : `<p><a href="/">PowerTasks</a> · <a href="/terms-of-use">Terms of use</a> · <a href="/privacy-policy">Privacy policy</a></p>`;
+  const current = (link) => (link === path ? ' aria-current="page"' : "");
 
   return `<!doctype html>
 <html lang="en">
 <head>
-${head(title, path, legal ? LEGAL_STYLE : STYLE)}${legal ? FONTS : ""}
+${head(title, path, LEGAL_STYLE)}${FONTS}
 </head>
 <body>
-${legal ? '<canvas id="backdrop" aria-hidden="true"></canvas>' : ""}
-${navigation}
-${legal ? "<main>" : ""}
+<canvas id="backdrop" aria-hidden="true"></canvas>
+<nav><a class="brand" href="/">${LOGO}PowerTasks</a>
+<div><a href="/privacy-policy"${current("/privacy-policy")}>Privacy policy</a>
+<a href="/terms-of-use"${current("/terms-of-use")}>Terms of use</a></div></nav>
+<main>
 ${body}
 <h2>Contact</h2>
 <p>${WHO}. ${CONTACT}</p>
-${legal ? `</main><script type="module">${READING_SCRIPT}</script>` : ""}
+</main><script type="module">${READING_SCRIPT}</script>
 </body>
 </html>`;
 }
