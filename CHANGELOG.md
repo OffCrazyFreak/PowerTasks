@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Click a dated task in the toolbar menu or side panel to open it on its day in Google Calendar. A task without a date still opens in Google Tasks.
+- The toolbar menu scrolls inside its own card, with one thin scroll bar.
+
 ## 0.11.1
 
 - When you drag a task in Calendar, the red badge now counts days from the deadline to the scheduled date. Moving the task to its deadline or earlier clears the badge.

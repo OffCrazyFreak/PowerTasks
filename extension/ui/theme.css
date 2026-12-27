@@ -5,6 +5,11 @@ body{font:14px/20px "Google Sans",Roboto,system-ui,sans-serif;background:var(--b
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--dim) 40%,transparent) content-box;border:3px solid transparent;border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background-color:color-mix(in srgb,var(--dim) 70%,transparent)}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--dim) 40%,transparent) transparent}}
 .text,.tonal{font-weight:500;border-radius:20px;padding:6px 12px;color:var(--acc)}
 .tonal{background:var(--tonal);color:var(--tfg)}
 .dim,small,th{color:var(--dim);font-size:12px}

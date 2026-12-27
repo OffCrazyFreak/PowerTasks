@@ -12,8 +12,6 @@ nav button{flex:1;padding:6px;font-weight:500;color:var(--dim)}
 nav button[aria-current="true"]{color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc)}
 h2{display:flex;justify-content:space-between;align-items:center;min-height:28px;padding:4px 16px 0;font-size:13px}
 h2.late span{color:#d1242f}
-.scroll{max-height:216px;overflow:auto}
-.panel .scroll{max-height:none}
 .scroll li{padding-block:5px}
 .mark{flex:none;box-shadow:0 0 0 1px var(--line);border-radius:4px}
 .add{margin:4px 8px 0}
@@ -51,9 +49,16 @@ footer u.idle{background:var(--dim)}
 .note{animation:popup-note .2s ease-out}
 @keyframes popup-note{from{opacity:0;transform:translateY(4px)}}
 
-html:not(.panel){background:var(--sub)}
+html:not(.panel){background:var(--sub);overflow:auto}
 html:not(.panel) body:has(.picker[open]){min-height:360px}
-html:not(.panel) body{border-radius:22px;overflow-x:clip}
+/* The menu scrolls inside its own card, never beside it; 600px is the tallest a toolbar menu can be. */
+html:not(.panel) body{border-radius:22px;max-height:600px;overflow:hidden auto}
+html:not(.panel) #popup{display:flex;flex-direction:column;max-height:600px}
+html:not(.panel) #popup>*{flex:none}
+html:not(.panel) #popup>.view{flex:0 1 auto;min-height:0;overflow:auto}
+html:not(.panel) #popup>.view:has(li:nth-of-type(4)){min-height:140px}
+.select>.bar,.select>.note{position:sticky;bottom:0}
+.select>.bar~.note{position:static}
 li b a{display:block;color:inherit;transition:color .18s ease;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
 li b a:hover,li b a:focus-visible{color:var(--task-colour,var(--acc))}
 li b a:focus-visible{outline-offset:-2px}
