@@ -23,6 +23,10 @@ NOTES = (
 )
 
 
+class SubmissionDeferred(Exception):
+    """A known store state prevents a new submission."""
+
+
 def call(url, headers, data=None):
     method = "GET" if data is None else "POST"
     request = urllib.request.Request(url, data=data, headers=headers, method=method)
@@ -32,7 +36,10 @@ def call(url, headers, data=None):
 
             return json.loads(body) if body.strip() else {}, answer.headers
     except urllib.error.HTTPError as error:
-        raise RuntimeError(f"{url} answered {error.code}: {error.read().decode(errors='replace')[:500]}") from None
+        body = error.read().decode(errors="replace")
+        if url.startswith(CHROME + "/") and error.code == 400 and "You may not edit or publish an item that is in review." in body:
+            raise SubmissionDeferred("A submission is in review.") from None
+        raise RuntimeError(f"{url} answered {error.code}: {body[:500]}") from None
 
 
 def wait_for(read, busy):
@@ -44,7 +51,7 @@ def wait_for(read, busy):
     raise RuntimeError("the store did not finish within ten minutes")
 
 
-def edge(package):
+def edge(package, _version):
     headers = {"Authorization": f"ApiKey {os.environ['EDGE_API_KEY']}", "X-ClientID": os.environ["EDGE_CLIENT_ID"]}
 
     def run(url, data, kind):
@@ -58,17 +65,28 @@ def edge(package):
             return result["status"]
 
         if wait_for(read, {"InProgress"}) != "Succeeded":
+            if result.get("errorCode") == "InProgressSubmission":
+                raise SubmissionDeferred("A submission is in review.")
             raise RuntimeError(result.get("message") or "Edge refused")
 
     run(f"{EDGE}/draft/package", package.read_bytes(), "application/zip")
     run(EDGE, NOTES.encode(), "text/plain")
 
 
-def chrome(package):
+def chrome(package, version):
     fields = {name: os.environ[f"CWS_{name.upper()}"] for name in ("client_id", "client_secret", "refresh_token")}
     form = urllib.parse.urlencode({**fields, "grant_type": "refresh_token"}).encode()
     token = call("https://oauth2.googleapis.com/token", {}, form)[0]["access_token"]
     headers = {"Authorization": f"Bearer {token}"}
+    status = call(f"{CHROME}/v2/{CHROME_ITEM}:fetchStatus", headers)[0]
+    published = status.get("publishedItemRevisionStatus", {})
+    if any(channel.get("crxVersion") == version for channel in published.get("distributionChannels", [])):
+        raise SubmissionDeferred("This version is already published.")
+    state = status.get("submittedItemRevisionStatus", {}).get("state")
+    if state == "STAGED":
+        raise SubmissionDeferred("A staged version is awaiting publication.")
+    if state == "PENDING_REVIEW":
+        raise SubmissionDeferred("A submission is in review.")
     upload = call(f"{CHROME}/upload/v2/{CHROME_ITEM}:upload", headers, package.read_bytes())[0]
     state = upload.get("uploadState")
 
@@ -95,8 +113,14 @@ def main(version, selected):
             print(f"{store}: skipped, its keys are not set")
             continue
         try:
-            send(DIST / f"powertasks-{version}-chrome.zip")
+            send(DIST / f"powertasks-{version}-chrome.zip", version)
             print(f"{store}: submitted")
+        except SubmissionDeferred as reason:
+            message = f"{store}: deferred {version}. {reason} Check its version before retrying {store} alone."
+            print(f"::warning::{message}")
+            if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(summary, "a", encoding="utf-8") as output:
+                    print(message, file=output)
         # One store's refusal must not stop the others.
         except Exception as error:
             # Only our own messages are printed: others can quote a request header with a key in it.
@@ -106,8 +130,9 @@ def main(version, selected):
         sys.exit(f"Not submitted: {', '.join(failed)}")
 
 
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("version")
-parser.add_argument("store", nargs="?", choices=STORES)
-args = parser.parse_args()
-main(args.version, args.store)
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("version")
+    parser.add_argument("store", nargs="?", choices=STORES)
+    args = parser.parse_args()
+    main(args.version, args.store)
