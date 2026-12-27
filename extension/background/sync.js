@@ -43,7 +43,7 @@ async function readTasks({ lists, tasks, sync }, isFull) {
     for (const [id, move] of Object.entries(pendingOrigins)) {
       const task = merged[id];
       if (startedAt <= move.observedAt) continue;
-      if (!task || task.done || task.webId !== move.webId || startedAt - move.observedAt > DAY) {
+      if (!task?.due || task.done || task.webId !== move.webId || startedAt - move.observedAt > DAY) {
         delete pendingOrigins[id];
       } else if (task !== tasks[id] && task.due === move.to) {
         confirmed.push([id, move]);

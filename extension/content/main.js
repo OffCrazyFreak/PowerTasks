@@ -47,6 +47,18 @@ const refresh = () => ask("refresh").catch(() => {});
 
 const earlierDays = new Map();
 
+async function saveOrigin(id, move) {
+  const isAlive = () => Boolean(chrome.runtime?.id && !signal.aborted && earlierDays.get(id) === move);
+  let attempts = 0;
+  await retry(() => {
+    attempts += 1;
+    return ask("rememberOrigin", { id, ...move });
+  }, { isAlive });
+
+  // Recovery can come after both reads scheduled by the original drag.
+  if (attempts > 1 && isAlive()) reconcileEdit();
+}
+
 function requestEditSync() {
   ask("calendarEdited").catch(() => {});
 }
@@ -127,7 +139,7 @@ function render(isForced = false) {
         const move = { from: due < first ? due : first, to: due };
         if (earlierDays.get(task.id)?.to !== due) {
           earlierDays.set(task.id, move);
-          ask("rememberOrigin", { id: task.id, ...move }).catch(() => {});
+          saveOrigin(task.id, move);
         }
       }
       if (due === task.due && first === original) continue;
@@ -180,7 +192,7 @@ function use(next) {
   for (const [id, move] of earlierDays) {
     const task = byId.get(id);
     const confirmed = task?.due === move.to && (task.since || task.due) === move.from;
-    if (!task || task.done || confirmed) earlierDays.delete(id);
+    if (!task?.due || task.done || confirmed) earlierDays.delete(id);
   }
   tooltips.update();
   render(true);

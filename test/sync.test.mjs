@@ -65,6 +65,13 @@ test("a later refresh reconciles quick drags after an empty edit read", async (t
     await syncTasks();
     assert.deepEqual(local.firstDays.web, { from: "2026-12-21", to: due });
     assert.deepEqual(local.pendingOrigins, {});
+
+    await rememberOrigin({ id: "a", from: "2026-12-20", to: due });
+    t.mock.timers.tick(1);
+    items = [{ id: "a", webViewLink: "https://example.org/task/web" }];
+    await syncTasks({ isForced: true });
+    assert.deepEqual(local.pendingOrigins, {});
+    assert.deepEqual(local.firstDays, {});
   } finally {
     globalThis.fetch = fetch;
   }
