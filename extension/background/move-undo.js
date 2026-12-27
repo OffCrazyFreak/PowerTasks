@@ -26,15 +26,21 @@ async function undoOne(task, today) {
 
   if (marked) await noteRestart(marked, task.webId, await linkOf(changed));
 
-  await forgetCheck(task.id);
-  await writeWithOrigins((firstDays) => {
-    const noted = firstDays[task.webId];
-    if (firstDayOf(noted) === task.from) delete firstDays[task.webId];
-    else if (noted?.to) noted.to = task.from;
-    return { firstDays };
-  });
+  const lost = await checkTime(expected, changed).then(() => "", (error) => error.message);
+  try {
+    await forgetCheck(task.id);
+    await writeWithOrigins((firstDays) => {
+      const noted = firstDays[task.webId];
+      if (firstDayOf(noted) === task.from) delete firstDays[task.webId];
+      else if (noted?.to) noted.to = task.from;
+      return { firstDays };
+    });
+  } catch (error) {
+    // A lost time must stop the batch even if saving its history also failed.
+    if (!lost) throw error;
+  }
 
-  return checkTime(expected, changed).then(() => "", (error) => error.message);
+  return lost;
 }
 
 export async function undo() {

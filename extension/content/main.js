@@ -48,7 +48,7 @@ const refresh = () => ask("refresh").catch(() => {});
 const earlierDays = new Map();
 
 function requestEditSync() {
-  ask("calendarEdited", { moves: [...earlierDays] }).catch(() => {});
+  ask("calendarEdited").catch(() => {});
 }
 
 let editTimer;
@@ -124,7 +124,11 @@ function render(isForced = false) {
       const original = task.since || task.due;
       const first = earlierDays.get(task.id)?.from || original;
       if (due < first || first < original) {
-        earlierDays.set(task.id, { from: due < first ? due : first, to: due });
+        const move = { from: due < first ? due : first, to: due };
+        if (earlierDays.get(task.id)?.to !== due) {
+          earlierDays.set(task.id, move);
+          ask("rememberOrigin", { id: task.id, ...move }).catch(() => {});
+        }
       }
       if (due === task.due && first === original) continue;
       const since = !task.done && first < due ? first : "";

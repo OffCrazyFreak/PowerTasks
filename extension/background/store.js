@@ -6,28 +6,43 @@ import { addNewLists, applyPatch, LOCAL_ONLY, normaliseSettings } from "../share
 
 let lastWrite = Promise.resolve();
 
+function queueWrite(action) {
+  const write = lastWrite.then(action);
+  lastWrite = write.catch(() => {});
+  return write;
+}
+
 // Two quick changes would otherwise read the same old settings and lose one of them.
 function changeSettings(change) {
-  const write = lastWrite.then(async () => {
+  return queueWrite(async () => {
     const settings = await change(await readSettings());
 
     await chrome.storage.local.set({ settings });
   });
-
-  lastWrite = write.catch(() => {});
-
-  return write;
 }
 
 // Calendar edits, Move and Undo can finish in any order. Read history inside the write queue.
 export function writeWithOrigins(change) {
-  const write = lastWrite.then(async () => {
-    const { firstDays = {} } = await chrome.storage.local.get("firstDays");
-    await chrome.storage.local.set(change(firstDays));
+  return queueWrite(async () => {
+    const { firstDays = {}, pendingOrigins = {} } = await chrome.storage.local.get(["firstDays", "pendingOrigins"]);
+    await chrome.storage.local.set(change(firstDays, pendingOrigins));
   });
+}
 
-  lastWrite = write.catch(() => {});
-  return write;
+export function forgetAccountData(keys) {
+  return queueWrite(() => chrome.storage.local.remove([...keys, "firstDays", "pendingOrigins"]));
+}
+
+// Keep the intermediate day even if the tab closes before Google confirms the second drag.
+export function rememberOrigin({ id, from, to }) {
+  return queueWrite(async () => {
+    const { tasks = {}, pendingOrigins = {} } = await chrome.storage.local.get(["tasks", "pendingOrigins"]);
+    const task = tasks[id];
+    if (!task?.webId || task.done) return;
+    if (from < to) pendingOrigins[id] = { from, to, webId: task.webId, observedAt: Date.now() };
+    else delete pendingOrigins[id];
+    await chrome.storage.local.set({ pendingOrigins });
+  });
 }
 
 export async function readSettings() {

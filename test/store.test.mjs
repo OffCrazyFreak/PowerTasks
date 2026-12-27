@@ -65,3 +65,22 @@ test("overlapping history writes keep both tasks", async () => {
   }))));
   assert.deepEqual(saved, { a: "2026-12-22", b: "2026-12-22" });
 });
+
+test("switching accounts waits for a pending history write and removes both kinds of history", async () => {
+  const { forgetMovesOfAnotherAccount } = await import("../extension/background/auth.js");
+  const saved = { lists: [{ id: "new" }], firstDays: { old: "2026-12-22" }, pendingOrigins: { a: {} } };
+  let release;
+  const blocked = new Promise(resolve => { release = resolve; });
+  globalThis.chrome = { storage: { local: {
+    get: async () => structuredClone(saved),
+    set: async values => { await blocked; Object.assign(saved, values); },
+    remove: async keys => keys.forEach(key => delete saved[key]),
+  } } };
+
+  const write = writeWithOrigins(firstDays => ({ firstDays }));
+  const cleanup = forgetMovesOfAnotherAccount([{ id: "old" }]);
+  await new Promise(resolve => setImmediate(resolve));
+  release();
+  await Promise.all([write, cleanup]);
+  assert.deepEqual(saved, { lists: [{ id: "new" }] });
+});

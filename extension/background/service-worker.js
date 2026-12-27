@@ -4,7 +4,7 @@ import { TERMS } from "../shared/terms.js";
 import { connect, disconnect, forgetMovesOfAnotherAccount } from "./auth.js";
 import { describeClient, saveClient } from "./client.js";
 import { attachCalendarTabs, sendPageData, showMoveBadge, showWarningBadge } from "./calendar-tabs.js";
-import { readCache, readOverview, readPageData, readSettings, readTaskViews, replaceSettings, updateSettings } from "./store.js";
+import { readCache, readOverview, readPageData, readSettings, readTaskViews, rememberOrigin, replaceSettings, updateSettings } from "./store.js";
 import { changeTasks, createTask, setDeadline, setPriority, undoChanges } from "./task-actions.js";
 import { setUpQuickAdd } from "./quick-add.js";
 import { readLate } from "./late-count.js";
@@ -57,7 +57,8 @@ async function setTaskColour({ taskId, colour }) {
 const calendarHandlers = {
   readPageData,
   refresh: () => syncTasks(),
-  calendarEdited: ({ moves }) => syncTasks({ isForced: true, moves }),
+  calendarEdited: () => syncTasks({ isForced: true }),
+  rememberOrigin,
   matchChips,
   setTaskColour,
   setPriority,
@@ -129,7 +130,7 @@ function syncSoon() {
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") return;
-  if (changes.settings || changes.tasks) sendPageData();
+  if (changes.settings || changes.tasks || changes.firstDays) sendPageData();
   if (changes.settingsSavedAt) syncSoon();
   // A daily or shortcut move has no window of its own to report to.
   if (changes.moveError) showMoveBadge(Boolean(changes.moveError.newValue));

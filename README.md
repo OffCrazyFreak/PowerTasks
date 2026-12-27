@@ -33,7 +33,7 @@ Each Google Tasks list gets its own colour, so work, studies and home are told a
 
 ### Move to today
 
-Unfinished tasks move to today from the toolbar menu, with a preview and Undo, or with Alt+Shift+M. When this browser observes a task move forward, it remembers the first scheduled day. Moving Tuesday to Thursday and then Friday keeps ↩ Tue. Returning to Tuesday or earlier clears it. Calendar shows the new date immediately when it can read the destination and checks Google Tasks after edits. Check its time after moving it because Google can drop the time.
+Unfinished tasks move to today from the toolbar menu, with a preview and Undo, or with Alt+Shift+M. When this browser observes a task move forward, it remembers the first scheduled day. Moving Tuesday to Thursday and then Friday keeps ↩ Tue. Returning to Tuesday or earlier clears it. Calendar shows the new date immediately when it can read the destination and checks Google Tasks after edits. If two quick moves cross the original date, this browser keeps the intermediate date locally for up to a day while it waits for Google to confirm the final date. Check its time after moving it because Google can drop the time.
 
 <img src="docs/screenshots/2-move-to-today.png" alt="Five unfinished tasks moved to today, with an Undo button" width="100%">
 <img src="docs/screenshots/move-to-today.gif" alt="A week before and after unfinished tasks move to today" width="100%">
