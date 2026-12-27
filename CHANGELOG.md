@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.1
+
+- When you drag a task in Calendar, the red badge now counts days from the deadline to the scheduled date. Moving the task to its deadline or earlier clears the badge.
+- A task moved from Tuesday to Thursday and then Friday keeps ↩ Tue. Moving it back to Tuesday or earlier clears the label. Open Calendar tabs update when the original day changes.
+- Renaming a task clears outdated colour matches. The deadline preview in Settings shows the late badge again.
+- Undo stops if Google drops a task’s time, even if saving the move history fails.
+
 ## 0.11.0
 
 - Alt+Shift+O opens PowerTasks and Alt+Shift+L toggles colours. H and M still reveal hidden items and move unfinished tasks with Alt+Shift. Settings shows the keys your browser assigned and explains when to use a Google Cloud client of your own.
