@@ -14,6 +14,7 @@ const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.1
 let page;
 let terms;
 let privacy;
+let uninstalled;
 
 before(async () => {
   const folder = mkdtempSync(join(tmpdir(), "home-"));
@@ -24,7 +25,7 @@ before(async () => {
 
   const read = async (path) => (await worker.fetch(new Request(`https://powertasks.app${path}`), {})).text();
 
-  [page, terms, privacy] = await Promise.all(["/", "/terms-of-use", "/privacy-policy"].map(read));
+  [page, terms, privacy, uninstalled] = await Promise.all(["/", "/terms-of-use", "/privacy-policy", "/uninstalled"].map(read));
   rmSync(folder, { recursive: true });
 });
 
@@ -127,6 +128,14 @@ test("the legal pages share the home page fonts and link back with an independen
       assert.ok(html.includes(`url(/${font}.woff2)`));
     }
   }
+});
+
+test("the uninstall page has the same header, fonts and backdrop as the legal pages", () => {
+  for (const link of ["/", "/privacy-policy", "/terms-of-use"]) assert.ok(uninstalled.includes(`href="${link}"`));
+  assert.match(uninstalled, /<nav><a class="brand" href="\/">[\s\S]*?PowerTasks<\/a>/);
+  assert.match(uninstalled, /<canvas id="backdrop" aria-hidden="true">/);
+  assert.ok(uninstalled.includes("url(/figtree.woff2)"));
+  assert.doesNotMatch(uninstalled, /aria-current="page"/);
 });
 
 test("each public page has a distinct description and the current sharing picture", () => {

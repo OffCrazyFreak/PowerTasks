@@ -27,7 +27,7 @@ Each store assigns its own id, and sign-in works only for registered addresses. 
 ## Sign-in server
 
 Build it with `python3 -I server/bundle.py <name> <contact address> <folder>/_worker.js` and deploy that folder to the Cloudflare Pages project `powertasks`. The repository does not show which version is live, so deploy after every merged change to `server/`.
-The home page, privacy policy and terms share the fonts, logo and base styles in `server/brand.js` and `server/base.css`. The two reading pages use `server/legal.css`. Styling alone leaves the policy dates unchanged.
+The home page, privacy policy and terms share the fonts, logo and base styles in `server/brand.js` and `server/base.css`. The reading pages (privacy, terms and uninstalled) use `server/legal.css`. Styling alone leaves the policy dates unchanged.
 
 When you change the terms or the privacy policy, raise `UPDATED` in `server/legal.js`. If the change to the terms matters to users, raise `TERMS` in `extension/shared/terms.js` to the same day too and release: everyone signed in sees a note once.
 
@@ -46,7 +46,7 @@ Keep the public pages in the sitemap and keep old policy links redirecting direc
 
 For a feature change, compare the shipped version in each store with the tour, settings, listing copy, screenshots, project and profile descriptions. Check public pages after publishing. A package upload does not update dashboard copy or images.
 
-The policy pages run the home page task backdrop through `server/reading.js`. Keep the text readable without scripts and the backdrop still when reduced motion is on.
+The reading pages run the home page task backdrop through `server/reading.js`. Keep the text readable without scripts and the backdrop still when reduced motion is on.
 
 ### Open Calendar tabs
 
