@@ -13,7 +13,11 @@ function fakeApi({ tabs = [], isOnScreen = false } = {}) {
       query: async () => tabs,
       sendMessage: async () => isOnScreen,
       update: async (id, change) => calls.push(["update", id, change]),
-      create: async (tab) => calls.push(["create", tab]),
+      create: async (tab) => {
+        calls.push(["create", tab]);
+
+        return { id: 22 };
+      },
     },
     windows: { getLastFocused: async () => ({ id: 1 }), update: async () => {} },
     storage: { session: { get: async () => session, set: async (values) => Object.assign(session, values), remove: async (key) => delete session[key] } },
@@ -42,8 +46,9 @@ test("otherwise the task's day is opened and the page asks which task once", asy
 
   await openTask({ id: "t" }, api);
   assert.deepEqual(calls, [["create", { url: dayUrl(TASK.due) }]]);
-  assert.deepEqual(await takeTaskToShow({}, {}, api), { id: "t", webId: "abc" });
-  assert.equal(await takeTaskToShow({}, {}, api), null);
+  assert.equal(await takeTaskToShow({}, { tab: { id: 99 } }, api), null);
+  assert.deepEqual(await takeTaskToShow({}, { tab: { id: 22 } }, api), { id: "t", webId: "abc" });
+  assert.equal(await takeTaskToShow({}, { tab: { id: 22 } }, api), null);
 });
 
 test("a task without a date opens nothing on Calendar", async () => {
@@ -58,6 +63,13 @@ test("a tab in the event editor is left alone and the day opens beside it", asyn
 
   await openTask({ id: "t" }, api);
   assert.deepEqual(calls, [["create", { url: dayUrl(TASK.due, "https://calendar.google.com/calendar/u/0/r/eventedit") }]]);
+});
+
+test("a second account's tab is not navigated; the day opens beside it", async () => {
+  const { api, calls } = fakeApi({ tabs: [{ id: 7, windowId: 1, url: "https://calendar.google.com/calendar/u/1/r/week" }] });
+
+  assert.equal(await openTask({ id: "t" }, api), true);
+  assert.deepEqual(calls, [["create", { url: dayUrl(TASK.due) }]]);
 });
 
 test("a chip is matched in the forms Calendar writes ids, never a deadline", () => {

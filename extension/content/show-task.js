@@ -17,7 +17,7 @@ export function showTask(task) {
 
 // Calendar draws its chips a while after the page loads.
 export function showTaskWhenDrawn(task, signal) {
-  if (showTask(task)) return;
+  if (signal.aborted || showTask(task)) return;
 
   const observer = new MutationObserver(() => showTask(task) && stop());
   const timer = setTimeout(stop, PATIENCE_MS);

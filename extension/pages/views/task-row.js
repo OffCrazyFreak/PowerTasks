@@ -45,7 +45,9 @@ function nameLink({ id, webId, due }, title) {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       // The link itself still opens the day when the background cannot.
-      await ask("openTask", { id }).catch(() => window.open(dayUrl(due)));
+      const isOpened = await ask("openTask", { id }).catch(() => false);
+
+      if (!isOpened) window.open(dayUrl(due));
       if (!new URLSearchParams(location.search).has("panel")) window.close();
     }),
   });

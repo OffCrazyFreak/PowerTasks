@@ -58,6 +58,7 @@ html:not(.panel) #popup>*{flex:none}
 html:not(.panel) #popup>.view{flex:0 1 auto;min-height:0;overflow:auto}
 html:not(.panel) #popup>.view:has(li:nth-of-type(4)){min-height:140px}
 .select>.bar,.select>.note{position:sticky;bottom:0}
+.select>.bar~.note{position:static}
 li b a{display:block;color:inherit;transition:color .18s ease;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
 li b a:hover,li b a:focus-visible{color:var(--task-colour,var(--acc))}
 li b a:focus-visible{outline-offset:-2px}

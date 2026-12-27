@@ -8,10 +8,12 @@ const WAIT_MS = 30000;
 // A tab the browser has put to sleep does not answer until it is opened.
 const ANSWER_MS = 1000;
 
+// A second Google account opened beside the first may not hold these tasks.
+const isMainAccount = ({ url }) => !url || !isFurtherAccount(new URL(url).pathname);
+
 async function calendarTab(api) {
   const found = await api.tabs.query(CALENDAR_TABS);
-  // A second Google account opened beside the first does not hold these tasks.
-  const main = found.filter(({ url }) => !url || !isFurtherAccount(new URL(url).pathname));
+  const main = found.filter(isMainAccount);
   const tabs = main.length ? main : found;
   const { id: windowId } = await api.windows.getLastFocused();
 
@@ -33,32 +35,43 @@ async function show(api, tab) {
   await api.windows.update(tab.windowId, { focused: true });
 }
 
+// Kept for that tab alone to ask for once it has loaded.
+const keepFor = (api, tab, task) => api.storage.session.set({ taskToShow: { task, tabId: tab.id, at: Date.now() } });
+
 // Opens a task's own box on Calendar: in place when its day is on screen, otherwise on its day view.
 export async function openTask({ id }, api = chrome) {
   const { tasks } = await readCache();
   const task = tasks[id];
 
-  if (!task?.webId || !task.due) return;
+  if (!task?.webId || !task.due) return false;
 
   const tab = await calendarTab(api);
   const wanted = { id, webId: task.webId };
 
-  if (tab && await isOnScreen(api, tab, wanted)) return show(api, tab);
+  if (tab && await isOnScreen(api, tab, wanted)) {
+    await show(api, tab);
 
-  // Kept for the page to ask for once it has loaded.
-  await api.storage.session.set({ taskToShow: { task: wanted, at: Date.now() } });
+    return true;
+  }
+  // Another account's tab is never navigated away from its view.
+  if (!tab || !isMainAccount(tab) || !canLeave(tab)) {
+    const created = await api.tabs.create({ url: dayUrl(task.due, tab && isMainAccount(tab) ? tab.url : undefined) });
 
-  const url = dayUrl(task.due, tab?.url);
+    await keepFor(api, created, wanted);
 
-  if (!tab || !canLeave(tab)) return api.tabs.create({ url });
-  await api.tabs.update(tab.id, { url });
+    return true;
+  }
+  await keepFor(api, tab, wanted);
+  await api.tabs.update(tab.id, { url: dayUrl(task.due, tab.url) });
   await show(api, tab);
+
+  return true;
 }
 
 export async function takeTaskToShow(message, sender, api = chrome) {
   const { taskToShow } = await api.storage.session.get("taskToShow");
 
-  if (!taskToShow) return null;
+  if (!taskToShow || taskToShow.tabId !== sender.tab?.id) return null;
   await api.storage.session.remove("taskToShow");
 
   return Date.now() - taskToShow.at < WAIT_MS ? taskToShow.task : null;
