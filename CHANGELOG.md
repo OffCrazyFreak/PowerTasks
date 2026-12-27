@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Undo now puts a restarted repeating task back on its old day. Before, it stayed on today without any message.
+
 ## 0.11.1
 
 - When you drag a task in Calendar, the red badge now counts days from the deadline to the scheduled date. Moving the task to its deadline or earlier clears the badge.

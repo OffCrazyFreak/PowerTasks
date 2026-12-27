@@ -1,10 +1,10 @@
 import { dayKey, firstDayOf } from "../shared/dates.js";
 import { forgetIfRevoked } from "./auth.js";
-import { markedIdOf, noteRestart } from "./carry-marks.js";
-import { checkTime, expectTime, forgetCheck, isOutage, linkOf, readTask, setDay } from "./move-checks.js";
+import { checkTime, expectTime, forgetCheck, isOutage, readTask, setDay } from "./move-checks.js";
 import { forgetPreview } from "./move-state.js";
 import { writeWithOrigins } from "./store.js";
 import { syncTasks } from "./sync.js";
+import { noteUndone } from "./undone-restarts.js";
 import { paceWrite } from "./write-pace.js";
 
 // Returns what to tell the user when the task went back but lost its time.
@@ -16,15 +16,15 @@ async function undoOne(task, today) {
 
   const expected = { id: task.id, title: task.title, time: scheduledTime };
 
-  // Undoing a restart retires this id, so a check saved under it could never be done.
-  if (!task.isSeries) await expectTime(expected);
+  await expectTime(expected);
 
   // A deadline changed by hand since the move stays.
   const deadline = task.movedDeadline && deadlineDate === task.movedDeadline ? task.deadline : "";
-  const marked = task.isSeries ? await markedIdOf(task.webId) : "";
-  const changed = await setDay(task.id, task.from, deadline, task.isSeries);
+  // Noted before the change, because its answer can be lost.
+  if (task.isSeries) await noteUndone(task.id);
 
-  if (marked) await noteRestart(marked, task.webId, await linkOf(changed));
+  // Google ignores a restart on an earlier day, and restoring the weekday would delete this copy, so only it goes back.
+  const changed = await setDay(task.id, task.from, deadline);
 
   const lost = await checkTime(expected, changed).then(() => "", (error) => error.message);
   try {
@@ -36,7 +36,7 @@ async function undoOne(task, today) {
       return { firstDays };
     });
   } catch (error) {
-    // A lost time must stop the batch even if saving its history also failed.
+    // A lost time must stop the batch even if what follows it also failed.
     if (!lost) throw error;
   }
 

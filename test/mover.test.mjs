@@ -38,8 +38,11 @@ function answer(name, args) {
 
   if (failing === task.id || failing === "all") return null;
   if (name === "update_task") {
-    // A restarted repeat comes back under a new id.
-    if (args.updateSeries) Object.assign(task, { id: `${task.id}+`, link: `${task.link}x` });
+    // Google ignores a restart on an earlier day. A later one comes back under a new id.
+    if (args.updateSeries) {
+      if (args.scheduledDate < task.scheduledDate) return { ...task };
+      Object.assign(task, { id: `${task.id}+`, link: `${task.link}x` });
+    }
     task.scheduledDate = args.scheduledDate;
     if (args.deadlineDate) task.deadlineDate = args.deadlineDate;
     if (isTimeLost) delete task.scheduledTime;
@@ -226,6 +229,17 @@ test("a restarted repeat can be undone under its new id", async () => {
   assert.equal(store.lastMove, null);
 });
 
+test("a repeat put back by Undo moves alone next time, so no copy is left behind", async () => {
+  store.settings.repeating = "series";
+  tasks = [{ ...tasks[0], recurrenceRule: { dailySchedule: {} } }];
+
+  await moveNow();
+  await undoMove();
+  await moveNow();
+  assert.deepEqual(tasks.map(({ id, scheduledDate }) => [id, scheduledDate]), [["a+", today]]);
+  assert.equal(store.lastMove.moves[0].isSeries, undefined);
+});
+
 test("a restart whose answer is lost is never guessed at, so Undo leaves other repeats alone", async () => {
   store.settings.repeating = "series";
   tasks = [{ ...tasks[0], recurrenceRule: { dailySchedule: {} } }];
@@ -246,7 +260,7 @@ test("a restarted repeat keeps its priority and colour, also after Undo", async 
   assert.deepEqual(store.settings.taskColours, { "rest-a+": "#112233" });
 
   await undoMove();
-  assert.deepEqual(store.settings.priorities, { "rest-a++": "high" });
+  assert.deepEqual(store.settings.priorities, { "rest-a+": "high" });
   assert.deepEqual(store.restarts, {});
 });
 
@@ -263,7 +277,7 @@ test("marks wait for the next good read, and survive an Undo before it", async (
   store.settings.priorities["rest-a"] = "low";
   publicTasks = true;
   await syncTasks({ isForced: true });
-  assert.deepEqual(store.settings.priorities, { "rest-a++": "low" });
+  assert.deepEqual(store.settings.priorities, { "rest-a+": "low" });
   assert.deepEqual(store.restarts, {});
 });
 
