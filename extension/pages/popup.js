@@ -134,7 +134,7 @@ function show([overview, views, page, isAllowed]) {
     hasNewTerms && termsNote(),
     isConnected && searchBox(),
     isConnected && tabs(tab || settings.startTab),
-    ...(isConnected ? body(overview, views) : []),
+    isConnected && element("div", { class: "view" }, ...body(overview, views)),
     peek(settings),
     !isAllowed && note("Allow PowerTasks to work on Google Calendar.", "Allow", async () => {
       await chrome.permissions.request(CALENDAR);
