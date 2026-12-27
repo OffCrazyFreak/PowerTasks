@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { openTask, takeTaskToShow } from "../extension/background/open-task.js";
-import { dayUrl } from "../extension/shared/calendar-format.js";
+import { dayUrl, isChipOf } from "../extension/shared/calendar-format.js";
 
 const TASK = { webId: "abc", due: "2027-01-05" };
 
@@ -42,8 +42,8 @@ test("otherwise the task's day is opened and the page asks which task once", asy
 
   await openTask({ id: "t" }, api);
   assert.deepEqual(calls, [["create", { url: dayUrl(TASK.due) }]]);
-  assert.equal(await takeTaskToShow({}, {}, api), "abc");
-  assert.equal(await takeTaskToShow({}, {}, api), "");
+  assert.deepEqual(await takeTaskToShow({}, {}, api), { id: "t", webId: "abc" });
+  assert.equal(await takeTaskToShow({}, {}, api), null);
 });
 
 test("a task without a date opens nothing on Calendar", async () => {
@@ -51,4 +51,18 @@ test("a task without a date opens nothing on Calendar", async () => {
 
   await openTask({ id: "undated" }, api);
   assert.deepEqual(calls, []);
+});
+
+test("a tab in the event editor is left alone and the day opens beside it", async () => {
+  const { api, calls } = fakeApi({ tabs: [{ id: 7, windowId: 1, url: "https://calendar.google.com/calendar/u/0/r/eventedit" }] });
+
+  await openTask({ id: "t" }, api);
+  assert.deepEqual(calls, [["create", { url: dayUrl(TASK.due, "https://calendar.google.com/calendar/u/0/r/eventedit") }]]);
+});
+
+test("a chip is matched in the forms Calendar writes ids, never a deadline", () => {
+  const task = { id: "YWJj", webId: "web1" };
+
+  for (const key of ["tasks_web1", "ttb_web1", "tasks_YWJj", `tasks_${btoa("web1 owner@example.com")}`]) assert.ok(isChipOf(key, task), key);
+  for (const key of ["tasks_/dl_web1", "tasks_other", "bday_web1"]) assert.ok(!isChipOf(key, task), key);
 });

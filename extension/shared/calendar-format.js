@@ -93,8 +93,12 @@ export function chipSelector(keys) {
   return `${CHIP}:is(${matches.join(",")}):not([${DETAILS_MARK}] *)`;
 }
 
-// The chip of one task, by the id its Google link ends with.
-export const taskChipSelector = (webId) => chipSelector([`${TASK_PREFIX}${webId}`, `${BLOCK_PREFIX}${webId}`]);
+// Whether a chip is this task's, in any of the forms Calendar writes its id.
+export function isChipOf(key, { id, webId }) {
+  const chip = parseChipKey(key);
+
+  return chip !== null && chip.kind !== "deadline" && Boolean(findTask(chip.id, new Map(idForms(id, webId).map((form) => [form, true]))));
+}
 
 // The day view of one date, keeping the Google account the given Calendar address has open.
 export function dayUrl(day, address = "") {

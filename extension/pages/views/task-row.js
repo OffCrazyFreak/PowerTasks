@@ -44,7 +44,8 @@ function nameLink({ id, webId, due }, title) {
       // Modified clicks keep opening the day in a new tab or window.
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
-      await ask("openTask", { id });
+      // The link itself still opens the day when the background cannot.
+      await ask("openTask", { id }).catch(() => window.open(dayUrl(due)));
       if (!new URLSearchParams(location.search).has("panel")) window.close();
     }),
   });

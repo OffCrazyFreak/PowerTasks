@@ -1,12 +1,14 @@
-import { taskChipSelector } from "../shared/calendar-format.js";
+import { CHIP, CHIP_KEY_ATTRIBUTE, DETAILS_MARK, isChipOf } from "../shared/calendar-format.js";
 
 const PATIENCE_MS = 15000;
 
-const chipOf = (webId) => document.querySelector(taskChipSelector(webId));
+// A chip inside an open task box is not the one to press.
+const chipOf = (task) => [...document.querySelectorAll(CHIP)].find((chip) => !chip.closest(`[${DETAILS_MARK}]`)
+  && isChipOf(chip.getAttribute(CHIP_KEY_ATTRIBUTE), task));
 
 // Presses the task's chip, which opens Calendar's own box for it. False when it is not on the page.
-export function showTask(webId) {
-  const chip = chipOf(webId);
+export function showTask(task) {
+  const chip = chipOf(task);
 
   chip?.click();
 
@@ -14,10 +16,10 @@ export function showTask(webId) {
 }
 
 // Calendar draws its chips a while after the page loads.
-export function showTaskWhenDrawn(webId, signal) {
-  if (showTask(webId)) return;
+export function showTaskWhenDrawn(task, signal) {
+  if (showTask(task)) return;
 
-  const observer = new MutationObserver(() => showTask(webId) && stop());
+  const observer = new MutationObserver(() => showTask(task) && stop());
   const timer = setTimeout(stop, PATIENCE_MS);
 
   function stop() {

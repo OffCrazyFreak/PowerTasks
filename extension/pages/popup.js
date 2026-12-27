@@ -94,6 +94,7 @@ function tabs(current) {
     type: "button", "data-focus": `tab-${name}`, "aria-current": String(current === name), text: label,
     onclick: () => {
       tab = name;
+      root.querySelector(".view")?.scrollTo(0, 0);
       draw();
     },
   })));
