@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.2
 
 - The Side panel button in the toolbar menu now works in Opera.
 - Undo now puts a restarted repeating task back on its old day. Before, it stayed on today without any message.
