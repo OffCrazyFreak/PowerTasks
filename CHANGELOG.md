@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The Side panel button in the toolbar menu now works in Opera.
 - Undo now puts a restarted repeating task back on its old day. Before, it stayed on today without any message.
 - Click a dated task in the toolbar menu or side panel to open it on its day in Google Calendar. A task without a date still opens in Google Tasks.
 - The toolbar menu scrolls inside its own card, with one thin scroll bar.
