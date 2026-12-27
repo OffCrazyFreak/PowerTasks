@@ -39,7 +39,7 @@ Unfinished tasks move to today from the toolbar menu, with a preview and Undo, o
 <img src="docs/screenshots/move-to-today.gif" alt="A week before and after unfinished tasks move to today" width="100%">
 
 - **Daily move**: does it once a day while the browser is running, optionally not on weekends or before an hour you pick. Lists can opt out, and tasks older than 30 days (your choice) stay.
-- **Repeating tasks**: the overdue copy moves and the repeat keeps its days. You can instead restart the repeat from today, which deletes its earlier copies in Google Tasks for good (Undo cannot bring them back), or leave repeating tasks alone.
+- **Repeating tasks**: the overdue copy moves and the repeat keeps its days. You can instead restart the repeat from today, which deletes its earlier copies in Google Tasks for good (Undo cannot bring them back: it moves the task back to its old day, while the repeat keeps its new days from the restart), or leave repeating tasks alone.
 
 ### Deadline flags
 
