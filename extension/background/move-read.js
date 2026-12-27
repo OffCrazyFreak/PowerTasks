@@ -2,6 +2,7 @@ import { moveWindow, planMoves } from "../shared/move-plan.js";
 import { shiftDay } from "../shared/dates.js";
 import { readCache, readSettings } from "./store.js";
 import { callTool } from "./tool-api.js";
+import { movingUndoneAlone } from "./undone-restarts.js";
 
 async function listPage(window, pageToken) {
   const filter = { timeFilter: { property: "SCHEDULED_TIME", ...window } };
@@ -64,5 +65,5 @@ export async function readMoves(today) {
     findOlder({ endDate: shiftDay(today, -settings.maxAge - 1) }, plan),
   ]);
 
-  return { moves: plan(recent), older, hasMoreOlder, maxAge: settings.maxAge };
+  return { moves: await movingUndoneAlone(plan(recent)), older, hasMoreOlder, maxAge: settings.maxAge };
 }
