@@ -1,5 +1,7 @@
+import { dayUrl } from "../../shared/calendar-format.js";
 import { contrast, mix, strongestTextOn } from "../../shared/colours.js";
 import { daysBetween, sinceLabel } from "../../shared/dates.js";
+import { ask } from "../../shared/messages.js";
 import { PRIORITIES, priorityMark } from "../../shared/priority.js";
 import { colourFor } from "../../shared/settings.js";
 import { element } from "../../ui/dom.js";
@@ -30,6 +32,24 @@ export function taskLink(webId) {
   return webId && /^[a-zA-Z0-9_-]+$/.test(webId) ? `https://tasks.google.com/task/${webId}` : "";
 }
 
+// A dated task opens on its day in Calendar; one without a date has no place there.
+function nameLink({ id, webId, due }, title) {
+  const tasksHref = taskLink(webId);
+
+  if (!tasksHref) return null;
+
+  return element("a", {
+    href: due ? dayUrl(due) : tasksHref, target: "_blank", rel: "noreferrer", text: title, "data-focus": `task-${id}`,
+    onclick: due && (async (event) => {
+      // Modified clicks keep opening the day in a new tab or window.
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      await ask("openTask", { id });
+      if (!new URLSearchParams(location.search).has("panel")) window.close();
+    }),
+  });
+}
+
 export function hoverColour(colour, surface) {
   const text = strongestTextOn(surface);
   const resting = text === "#ffffff" ? "#e3e3e3" : "#1f1f1f";
@@ -44,10 +64,7 @@ export function taskRow(task, { settings, today, actions, surface }, checkbox) {
   const priority = settings.priorities[task.id];
   const colour = colourFor(task, settings);
   const title = task.title || "(no title)";
-  const href = taskLink(task.webId);
-  const link = href && element("a", {
-    href, target: "_blank", rel: "noreferrer", text: title, "data-focus": `task-${task.id}`,
-  });
+  const link = nameLink(task, title);
   if (link && colour) link.style.setProperty("--task-colour", surface ? hoverColour(colour, surface) : colour);
 
   const dot = settings.singleTaskColours ? colourDot({

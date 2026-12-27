@@ -93,6 +93,16 @@ export function chipSelector(keys) {
   return `${CHIP}:is(${matches.join(",")}):not([${DETAILS_MARK}] *)`;
 }
 
+// The chip of one task, by the id its Google link ends with.
+export const taskChipSelector = (webId) => chipSelector([`${TASK_PREFIX}${webId}`, `${BLOCK_PREFIX}${webId}`]);
+
+// The day view of one date, keeping the Google account the given Calendar address has open.
+export function dayUrl(day, address = "") {
+  const account = address.match(/\/calendar\/(u\/\d+\/)/)?.[1] ?? "";
+
+  return `https://calendar.google.com/calendar/${account}r/day/${day.split("-").map(Number).join("/")}`;
+}
+
 // Only the grid views show task chips; settings, the event editor and the year view give null.
 export function viewedDay(pathname, today) {
   const found = pathname.match(/\/r(?:\/(day|week|month|agenda|customday|customweek)(?:\/(\d{4})\/(\d+)\/(\d+))?)?\/?$/);

@@ -16,6 +16,7 @@ import { surfaceColour } from "../ui/surface.js";
 import { addPageStyles, createStyle } from "./page-styles.js";
 import { markPastEvents, scheduledDay } from "./past-events.js";
 import { MOVED_MARK, reflow } from "./reflow.js";
+import { showTask, showTaskWhenDrawn } from "./show-task.js";
 import { removeFromPage } from "./teardown.js";
 import { createUnknownChips } from "./unknown-chips.js";
 import { createWarningWatch } from "./warning-watch.js";
@@ -204,6 +205,7 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
   if (sender.id !== chrome.runtime.id) return;
   if (message.type === "pageData") use(message.data);
   if (message.type === "readStatus") reply(status());
+  if (message.type === "showTask") reply(showTask(message.webId));
 });
 
 async function start() {
@@ -239,6 +241,7 @@ async function start() {
   if (!first || signal.aborted || !chrome.runtime?.id) return;
   // A push that arrived while retrying is newer than nothing, so it stays.
   if (!data) use(first);
+  ask("takeTaskToShow").then((webId) => webId && showTaskWhenDrawn(webId, signal)).catch(() => {});
 
   observer = new MutationObserver((records) => {
     if (records.every(record => record.attributeName === "style" && !record.target.matches(EVENT_CHIP))) return;

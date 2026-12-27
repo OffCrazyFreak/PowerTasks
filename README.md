@@ -49,7 +49,7 @@ An unfinished task scheduled after its deadline shows the number of days between
 
 ### Today, search and several at once
 
-The toolbar menu opens on **Today**: late and due tasks from every list, search, and a button to add one. **Select** marks several tasks done, gives them another day or list, or deletes them, with Undo for all but deleting. **Side panel** keeps the same view beside any website.
+The toolbar menu opens on **Today**: late and due tasks from every list, search, and a button to add one. A click on a task opens it on its day in Calendar. **Select** marks several tasks done, gives them another day or list, or deletes them, with Undo for all but deleting. **Side panel** keeps the same view beside any website.
 
 Click a task name to open it in Google Tasks when a link is available. With single-task colours enabled, click the coloured dot to choose a colour, type a hex code or return to the list colour. In **Lists**, use the dot to recolour a list, the eye to show or hide it, and the list name to change whether unfinished tasks move.
 
