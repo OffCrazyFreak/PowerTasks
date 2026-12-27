@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The Side panel button in the toolbar menu now works in Opera.
+
 ## 0.11.1
 
 - When you drag a task in Calendar, the red badge now counts days from the deadline to the scheduled date. Moving the task to its deadline or earlier clears the badge.

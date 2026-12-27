@@ -1,6 +1,7 @@
 import { element } from "../../ui/dom.js";
 
-const sidebar = globalThis.browser?.sidebarAction;
+// Opera has Firefox's sidebar object without open(), and opens Chrome's side panel instead.
+const sidebar = globalThis.browser?.sidebarAction?.open ? globalThis.browser.sidebarAction : null;
 let windowId;
 
 // Read early, because opening the panel is only allowed straight from the click.
