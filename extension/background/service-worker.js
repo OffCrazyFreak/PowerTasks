@@ -7,6 +7,7 @@ import { attachCalendarTabs, sendPageData, showMoveBadge, showWarningBadge } fro
 import { readCache, readOverview, readPageData, readSettings, readTaskViews, rememberOrigin, replaceSettings, updateSettings } from "./store.js";
 import { changeTasks, createTask, setDeadline, setPriority, undoChanges } from "./task-actions.js";
 import { setUpQuickAdd } from "./quick-add.js";
+import { openTask, takeTaskToShow } from "./open-task.js";
 import { readLate } from "./late-count.js";
 import { syncSettings } from "./drive-sync.js";
 import { syncTasks } from "./sync.js";
@@ -65,10 +66,12 @@ const calendarHandlers = {
   setDeadline,
   readLate,
   moveNow,
+  takeTaskToShow,
   reportWarning: ({ hasWarning }, sender) => showWarningBadge(sender.tab.id, hasWarning),
 };
 
 const pageHandlers = {
+  openTask: (message) => openTask(message),
   setTaskColour,
   readOverview,
   readTaskViews,

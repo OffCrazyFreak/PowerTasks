@@ -93,6 +93,20 @@ export function chipSelector(keys) {
   return `${CHIP}:is(${matches.join(",")}):not([${DETAILS_MARK}] *)`;
 }
 
+// Whether a chip is this task's, in any of the forms Calendar writes its id.
+export function isChipOf(key, { id, webId }) {
+  const chip = parseChipKey(key);
+
+  return chip !== null && chip.kind !== "deadline" && Boolean(findTask(chip.id, new Map(idForms(id, webId).map((form) => [form, true]))));
+}
+
+// The day view of one date, keeping the Google account the given Calendar address has open.
+export function dayUrl(day, address = "") {
+  const account = address.match(/\/calendar\/(u\/\d+\/)/)?.[1] ?? "";
+
+  return `https://calendar.google.com/calendar/${account}r/day/${day.split("-").map(Number).join("/")}`;
+}
+
 // Only the grid views show task chips; settings, the event editor and the year view give null.
 export function viewedDay(pathname, today) {
   const found = pathname.match(/\/r(?:\/(day|week|month|agenda|customday|customweek)(?:\/(\d{4})\/(\d+)\/(\d+))?)?\/?$/);
