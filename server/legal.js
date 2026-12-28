@@ -32,7 +32,7 @@ export function languagePicker(path) {
 
   const options = offered().map((language) => `<option value="${addressOf(language, path)}"${language === speaking() ? " selected" : ""} lang="${language}">${WEB_LANGUAGES[language]}</option>`);
 
-  return `<select class="language" aria-label="${say("Language")}" onchange="location.href=this.value">${options.join("")}</select>`;
+  return `<select class="language" aria-label="${say("Language")}" autocomplete="off">${options.join("")}</select>`;
 }
 
 // `path` is the page's address in English; each language has its own, so search engines keep one copy of each.

@@ -8,7 +8,7 @@ export const WEB_LANGUAGES = {
 // In the browser the page carries its own words; on the server speak() picks them.
 const carried = globalThis.document?.getElementById("words");
 let spoken = carried ? JSON.parse(carried.textContent) : {};
-let code = "en";
+let code = globalThis.document?.documentElement?.lang || "en";
 
 export function speak(language) {
   code = language;

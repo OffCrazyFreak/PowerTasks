@@ -1,5 +1,6 @@
 {
   "words": {
+    "{days}d": "{days}日",
     "in review": "審査中",
     "PowerTasks | List colours and priorities for Google Calendar": "PowerTasks | Google Calendar のリストの色と優先度",
     "Colour Google Tasks by list in Google Calendar. Set priorities, search across lists and move unfinished tasks to today with a preview and Undo. Free browser extension.": "Google Calendar で Google Tasks をリストごとに色分け。優先度の設定、リスト横断の検索、未完了タスクの今日への移動（プレビューと「元に戻す」付き）ができます。無料のブラウザ拡張機能です。",

@@ -62,7 +62,7 @@ export const search = {
     const menu = add(`abs tasks-menu${box.isPhone ? " short" : ""}`, menuTop(`<span class="open-panel">${say("Side panel")}</span>`));
     const query = menu.querySelector(".menu-search span");
     const heading = add("abs menu-heading", say("Today"));
-    const found = add("abs menu-heading", say("{count} tasks in all lists", { count: 2 }));
+    const found = add("abs menu-heading", say("{count} tasks in all lists", { count: foundBy(1).length }));
     const chips = chipsAt(flagged, rowHeight, taskTail);
     const height = step - 4;
     const rowFont = box.isPhone ? "14px" : "15px";
@@ -87,7 +87,8 @@ export const search = {
       filter(timeline, node, id, row, index);
     });
 
-    for (const id of ["sprint", "bills"]) {
+    // A translated name may not hold the first letter, and then the task never shows.
+    for (const id of ["sprint", "bills"].filter((each) => foundBy(1).includes(each))) {
       const place = foundBy(1).indexOf(id);
       const node = chipsAt({ [id]: row(place) }, height)[id];
 
@@ -97,6 +98,6 @@ export const search = {
       popIn(timeline, node, letter(0) + 100, row(place).x, row(place).y, 200);
       filter(timeline, node, id, row, place);
     }
-    timeline.to(menu, [{ height: `${box.height - 2}px` }, { height: `${row(2).y + 8}px` }], last + 260, 420, EASE.move);
+    timeline.to(menu, [{ height: `${box.height - 2}px` }, { height: `${row(foundBy(WORD.length).length).y + 8}px` }], last + 260, 420, EASE.move);
   },
 };

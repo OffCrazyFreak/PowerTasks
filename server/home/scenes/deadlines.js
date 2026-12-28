@@ -62,7 +62,7 @@ export const deadlines = {
       timeline.step(0, TURNS[2] + 200, (share) => {
         const passed = TURNS.filter((turn) => share * (TURNS[2] + 200) >= turn + 200).length;
 
-        flag.lastChild.textContent = `${Math.max(1, passed - first)}d`;
+        flag.lastChild.textContent = say("{days}d", { days: Math.max(1, passed - first) });
       });
     }
   },

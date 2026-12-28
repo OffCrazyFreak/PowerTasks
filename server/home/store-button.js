@@ -1,9 +1,11 @@
 import { CHROME, EDGE, FIREFOX, FIREFOX_IS_LIVE } from "./stores.js";
-import { say } from "../words.js";
+import { addressPrefix, say, speaking } from "../words.js";
 
 // The versions named in extension/manifest.json.
 const OLDEST = { chrome: 140, firefox: 142 };
-const RUNS_IN = `Chrome, Edge, Brave, Opera and Vivaldi${FIREFOX_IS_LIVE ? ", Firefox and Zen" : ""}`;
+const BROWSERS = ["Chrome", "Edge", "Brave", "Opera", "Vivaldi", ...(FIREFOX_IS_LIVE ? ["Firefox", "Zen"] : [])];
+// British English, so the English list has no comma before "and".
+const RUNS_IN = new Intl.ListFormat(speaking() === "en" ? "en-GB" : speaking()).format(BROWSERS);
 
 const installs = (browser) => say("Opens the Chrome Web Store, which {browser} installs from.", { browser });
 
@@ -55,7 +57,7 @@ export function logoFor({ id }) {
 }
 
 async function sendLink(note) {
-  const url = "https://powertasks.app/";
+  const url = ["https://powertasks.app", addressPrefix(speaking()), "/"].join("");
 
   try {
     if (navigator.share) return await navigator.share({ title: "PowerTasks", url });

@@ -1,5 +1,6 @@
 {
   "words": {
+    "{days}d": "{days}天",
     "in review": "審核中",
     "PowerTasks | List colours and priorities for Google Calendar": "PowerTasks | Google Calendar 的清單顏色與優先順序",
     "Colour Google Tasks by list in Google Calendar. Set priorities, search across lists and move unfinished tasks to today with a preview and Undo. Free browser extension.": "在 Google Calendar 中依清單為 Google Tasks 上色。設定優先順序、跨清單搜尋，並將未完成的工作移到今天（支援預覽和復原）。免費的瀏覽器擴充功能。",
