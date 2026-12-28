@@ -118,7 +118,7 @@ export function createDetailsPopup({ signal, save: saveDraft, onPreview, onClose
 
       clicked = { key, at: Date.now() };
       forgetAll();
-    } else if (!event.target.closest?.('[role="dialog"]')) {
+    } else if (!event.target.closest?.('[role="dialog"],[role="alertdialog"]')) {
       // Some other dialog, such as "Create", must not inherit the last task.
       clicked = null;
       forgetAll();
