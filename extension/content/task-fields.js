@@ -1,58 +1,58 @@
 import { isTypedOut } from "../shared/dates.js";
+import { PALETTE } from "../shared/colours.js";
 import { PRIORITIES, priorityMark } from "../shared/priority.js";
+import { createColourMenu } from "../ui/colour-menu.js";
 import { element } from "../ui/dom.js";
-import { t } from "../shared/i18n/index.js";
+import { dropdown } from "./dropdown.js";
+import { locale, t } from "../shared/i18n/index.js";
 
-// A date field changes with every digit typed, so it is saved once typing pauses.
-const PAUSE_MS = 800;
+const barsIcon = (priority) => element("img", { alt: "", width: "20", height: "16", src: `data:image/svg+xml,${encodeURIComponent(priorityMark(priority))}` });
 
-function priorityField(current, onPick) {
-  const choices = [...Object.keys(PRIORITIES).map((value) => [value, t(`priority.${value}`)]), ["", t("common.none")]];
-  const icon = current
-    ? element("img", { alt: "", src: `data:image/svg+xml,${encodeURIComponent(priorityMark(current))}` })
-    : element("span", { "aria-hidden": "true", text: "⚐" });
+// Google's rows: an icon in the first column, the value in the second.
+const row = (icon, value, extra = "") => element("div", { class: `powertasks-line ${extra}` }, element("span", { class: "powertasks-icon" }, icon), value);
 
-  return element("label", {}, icon, element("span", { text: t("priority.label") }),
-    element("select", {
-      "data-focus": "priority",
-      onchange: (event) => {
-        if (event.isTrusted) onPick(event.target.value || null);
-      },
-    }, ...choices.map(([value, label]) =>
-      element("option", { value, text: label, selected: value === (current ?? "") }))));
+export function priorityLine(priority) {
+  return row(barsIcon(priority), element("span", { text: t(`priority.mark.${priority}`) }));
 }
 
-// The priority and deadline of one task, shown in its details popup.
-export function taskFields(task, priority, { onPriority, onDeadline, hasDeadline }) {
-  const field = priorityField(priority, (value) => onPriority(task.id, value));
-  if (hasDeadline) return element("div", { class: "powertasks-fields" }, field);
+export function deadlineLine(day) {
+  const text = new Intl.DateTimeFormat(locale(), { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${day}T00:00:00Z`));
 
-  const problem = element("p", { role: "alert" });
-  let timer = 0;
-  // What was last sent, as the task shown can lag behind a save under way.
-  let sent = task.deadline;
-  let saved = task.deadline;
+  return row("◎", element("span", { text }));
+}
 
-  function save(day) {
-    if (day === sent || !isTypedOut(day)) return;
-    sent = day;
-    problem.textContent = "";
-    onDeadline(task.id, day).then(() => { saved = day; }, (error) => {
-      sent = saved;
-      problem.textContent = error.message;
-    });
-  }
+export function colourButton(colour, onPick) {
+  const dot = element("i");
+  const menu = createColourMenu({ id: "colour", value: colour, resetLabel: t("task.useListColour"), onPick });
 
+  dot.style.background = colour ?? "";
+
+  const name = PALETTE.find((entry) => entry.colour === colour)?.name;
+
+  return dropdown({ id: "colour", label: t("details.colour"), value: name ? t(`colour.${name}`) : colour, popup: "dialog", face: [dot], content: menu });
+}
+
+export function priorityPicker(current, onPick) {
+  const choices = [...Object.keys(PRIORITIES).map((value) => [value, t(`priority.mark.${value}`)]), ["", t("priority.noneChosen")]];
+  const [, chosen] = choices.find(([value]) => value === (current ?? ""));
+  const options = choices.map(([value, label]) => element("button", {
+    type: "button", role: "option", "data-focus": `priority-${value}`, "aria-selected": String(value === (current ?? "")),
+    onclick: (event) => event.isTrusted && onPick(value || null),
+  }, barsIcon(value), element("span", { text: label })));
+
+  return row(barsIcon(current), dropdown({
+    id: "priority", label: t("priority.label"), value: chosen,
+    face: [element("span", { text: chosen })],
+    content: element("div", { role: "listbox", "aria-label": t("priority.label") }, ...options),
+  }));
+}
+
+// A date field changes with every digit typed, so only a whole date is taken.
+export function deadlinePicker(day, onPick) {
   const input = element("input", {
-    type: "date", min: "2000-01-01", "data-focus": "deadline", "aria-label": t("details.deadline"), value: task.deadline,
-    onchange: (event) => {
-      if (!event.isTrusted) return;
-      clearTimeout(timer);
-      timer = setTimeout(() => save(input.value), PAUSE_MS);
-    },
+    type: "date", class: "powertasks-date", min: "2000-01-01", "data-focus": "deadline", "aria-label": t("details.deadline"), value: day,
+    onchange: (event) => event.isTrusted && isTypedOut(input.value) && onPick(input.value),
   });
 
-  return element("div", { class: "powertasks-fields" },
-    field, element("label", {}, element("span", { "aria-hidden": "true", text: "◎" }),
-      element("span", { text: t("details.deadline") }), input), problem);
+  return row("◎", input);
 }

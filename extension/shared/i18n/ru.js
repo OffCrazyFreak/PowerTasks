@@ -71,6 +71,7 @@ export default {
   "priority.high": "Высокий",
   "priority.medium": "Средний",
   "priority.low": "Низкий",
+  "priority.noneChosen": "Без приоритета",
   "priority.mark.urgent": "Срочный приоритет",
   "priority.mark.high": "Высокий приоритет",
   "priority.mark.medium": "Средний приоритет",

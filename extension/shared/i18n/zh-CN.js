@@ -71,6 +71,7 @@ export default {
   "priority.high": "高",
   "priority.medium": "中",
   "priority.low": "低",
+  "priority.noneChosen": "无优先级",
   "priority.mark.urgent": "紧急优先级",
   "priority.mark.high": "高优先级",
   "priority.mark.medium": "中优先级",

@@ -1,7 +1,7 @@
 import { isColour } from "../shared/colours.js";
 import { importSettings } from "../shared/settings-file.js";
 import { TERMS } from "../shared/terms.js";
-import { connect, disconnect, forgetMovesOfAnotherAccount } from "./auth.js";
+import { connect, disconnect, forgetIfRevoked, forgetMovesOfAnotherAccount } from "./auth.js";
 import { describeClient, saveClient } from "./client.js";
 import { attachCalendarTabs, sendPageData, showMoveBadge, showWarningBadge } from "./calendar-tabs.js";
 import { readCache, readOverview, readPageData, readSettings, readTaskViews, rememberOrigin, replaceSettings, updateSettings } from "./store.js";
@@ -12,6 +12,7 @@ import { readLate } from "./late-count.js";
 import { syncSettings } from "./drive-sync.js";
 import { syncTasks } from "./sync.js";
 import { matchByTitle } from "./title-match.js";
+import { withRemembered } from "./chip-memory.js";
 import { dismissMoveError, readMoveState } from "./move-state.js";
 import { moveIfDue, moveNow, undoMove } from "./mover.js";
 import { setLocale, t } from "../shared/i18n/index.js";
@@ -48,7 +49,12 @@ async function refresh() {
 async function matchChips({ chips, language }) {
   const { tasks } = await readCache();
 
-  return matchByTitle(chips, tasks, language);
+  try {
+    return await withRemembered(chips, matchByTitle(chips, tasks, language), tasks);
+  } finally {
+    // Access may have been taken back while this was saving.
+    await forgetIfRevoked();
+  }
 }
 
 async function setTaskColour({ taskId, colour }) {

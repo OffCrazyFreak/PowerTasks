@@ -71,6 +71,7 @@ export default {
   "priority.high": "Yüksek",
   "priority.medium": "Orta",
   "priority.low": "Düşük",
+  "priority.noneChosen": "Öncelik yok",
   "priority.mark.urgent": "Acil öncelik",
   "priority.mark.high": "Yüksek öncelik",
   "priority.mark.medium": "Orta öncelik",
