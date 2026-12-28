@@ -9,6 +9,7 @@ nav a:hover,nav a[aria-current]{text-decoration:underline}
 .brand svg{width:28px;height:28px}
 h1,h2{font-family:var(--display);text-wrap:balance}
 h1{font-size:clamp(38px,7vw,54px);font-weight:800;line-height:1.07;letter-spacing:-.025em;margin:40px 0 4px}
+:root:not([lang=en]) h1{hyphens:auto}
 h2{font-size:26px;line-height:1.2;margin:30px 0 6px}
 h1+p{color:var(--dim);font-size:15px}
 h1+p+p{border-left:3px solid var(--accent);padding-left:17px;margin-top:24px}

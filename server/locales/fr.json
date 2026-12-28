@@ -101,7 +101,7 @@
     "Today and search, in one place": "Aujourd’hui et la recherche, au même endroit",
     "Search across lists and open linked tasks in Google Tasks.": "Cherche dans toutes les listes et ouvre les tâches liées dans Google Tasks.",
     "Side panel": "Panneau latéral",
-    "{count} tasks in all lists": "{count} tâches dans toutes les listes",
+    "{count} tasks in all lists": "Tâches dans toutes les listes : {count}",
     "Your tasks beside any website": "Tes tâches à côté de n’importe quel site",
     "Open the side panel from the toolbar menu. It stays while you browse.": "Ouvre le panneau latéral depuis le menu de la barre d’outils. Il reste pendant que tu navigues.",
     "Solid": "Plein",
