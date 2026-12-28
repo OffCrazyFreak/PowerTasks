@@ -9,6 +9,7 @@ const ROW = "powertasks-row";
 const COPY_MARK = "data-powertasks-copy";
 const COLOUR = "powertasks-colour";
 const SQUARE = "data-powertasks-square";
+const EDIT_MARK = "data-powertasks-editor";
 const CLICK_AGE = 5000;
 
 const isQuestion = (dialog) => Boolean(dialog.querySelector(QUESTION_FIELD));
@@ -55,6 +56,7 @@ function insertIntoCard(dialog, row, save) {
 function forget(dialog) {
   dialog.removeAttribute(DETAILS_MARK);
   dialog.removeAttribute(COPY_MARK);
+  dialog.removeAttribute(EDIT_MARK);
   dialog.querySelector(`.${ROW}`)?.remove();
   dialog.querySelector(`.${COLOUR}`)?.remove();
   dialog.querySelector(`[${SQUARE}]`)?.removeAttribute(SQUARE);
@@ -173,13 +175,16 @@ export function createDetailsPopup({ signal, save: saveDraft, onPreview, onClose
       }
 
       const { save, hasDeadline } = editorControls(dialog);
-      const found = save ? listRow(dialog, listIds) : null;
+      // Google hides Save behind its "Discard changes?" question, with the editor and its fields still there.
+      const isEditor = Boolean(save) || (dialog.hasAttribute(EDIT_MARK) && Boolean(dialog.querySelector('[role="combobox"]')));
+      const found = isEditor ? listRow(dialog, listIds) : null;
 
-      if (save) {
+      if (isEditor) {
         const values = draft.start(stored.id);
 
         isEditing = true;
-        saveButton = save;
+        dialog.setAttribute(EDIT_MARK, "");
+        saveButton = save ?? saveButton;
         if (hasDeadline) localStorage.setItem(GOOGLE_DEADLINE, "1");
         // Google's own dropdown says which list the task is going to.
         if (found) {
@@ -191,7 +196,7 @@ export function createDetailsPopup({ signal, save: saveDraft, onPreview, onClose
 
       const { task, settings: shown } = withDraft(stored, settings, draft.current);
       const colour = colourFor(task, shown);
-      const signature = [locale(), Boolean(save), Boolean(found), hasDeadline, task.id, task.isCopy, shown.taskFields, shown.singleTaskColours, colour, shown.priorities[task.id], task.deadline].join(" ");
+      const signature = [locale(), isEditor, Boolean(found), hasDeadline, task.id, task.isCopy, shown.taskFields, shown.singleTaskColours, colour, shown.priorities[task.id], task.deadline].join(" ");
       let row = dialog.querySelector(`.${ROW}`);
 
       count += 1;
@@ -200,11 +205,11 @@ export function createDetailsPopup({ signal, save: saveDraft, onPreview, onClose
 
       if (row?.dataset.task !== signature) {
         const focused = dialog.contains(document.activeElement) ? document.activeElement.dataset.focus : undefined;
-        const lines = save
+        const lines = isEditor
           ? [!found && shown.singleTaskColours && element("div", { class: "powertasks-line powertasks-own-colour" }, element("span")),
             ...editorLines(task, shown, { onPick: (field, value) => draft.set(field, value), hasDeadline })]
           : cardLines(task, shown);
-        const next = element("div", { class: `${ROW}${save ? " powertasks-editor" : ""}`, "data-task": signature }, ...lines);
+        const next = element("div", { class: `${ROW}${isEditor ? " powertasks-editor" : ""}`, "data-task": signature }, ...lines);
 
         // Calendar's own shortcuts must not take what is typed here; Escape still closes the box.
         next.onkeydown = (event) => event.key !== "Escape" && event.stopPropagation();
@@ -216,10 +221,10 @@ export function createDetailsPopup({ signal, save: saveDraft, onPreview, onClose
 
       if (found) {
         if (found.row.nextElementSibling !== row) found.row.after(row);
-      } else insertIntoCard(dialog, row, save);
-      if (save) placeColour(dialog, found, row, task, shown, (field, value) => draft.set(field, value));
+      } else if (save || !isEditor || !row.isConnected) insertIntoCard(dialog, row, save);
+      if (isEditor) placeColour(dialog, found, row, task, shown, (field, value) => draft.set(field, value));
 
-      const square = !save && titleSquare(dialog);
+      const square = !isEditor && titleSquare(dialog);
 
       if (square && colour) {
         square.setAttribute(SQUARE, "");
