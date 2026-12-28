@@ -22,6 +22,8 @@ const PAGE_CSS = `
 /* Measured against Google's own rows, coloured by Google's own theme: icon column at 28px, text column at 68px. */
 .powertasks-row{padding:0 16px 4px 28px;box-sizing:border-box;width:100%;min-width:0;font:14px/20px "Google Sans Text","Google Sans",Roboto,system-ui,sans-serif}
 .powertasks-row:empty{display:none}
+/* Google's block above ends in its own space, which would set our lines apart on the card. */
+.powertasks-row:not(.powertasks-editor){margin-top:-12px}
 .powertasks-line{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:20px;align-items:center;min-height:32px}
 .powertasks-editor .powertasks-line{min-height:48px}
 .powertasks-icon{display:flex;justify-content:center;font-size:20px;color:var(--gm3-sys-color-on-surface-variant,inherit)}

@@ -79,7 +79,7 @@ A name that does not fit scrolls under the pointer (or always, or never), and a 
 <img src="docs/screenshots/8-task-looks.png" alt="The task style setting on Outline, beside outlined tasks" width="100%">
 
 - **Task style**: solid, faded or outlined, with finished tasks faded and struck through.
-- **Task colour**: give a single task its own colour from its details in Calendar.
+- **Task colour**: give a single task its own colour when you edit it in Calendar. The task changes colour at once and keeps it when you press Save. The list dropdown there shows each list's colour.
 - **Hiding**: hide finished tasks or past events.
 - **Progress**: finished tasks counted over 12 weeks, with an optional daily goal.
 - **Sync and backup**: settings synced through a hidden folder in your Google Drive if you switch it on, or exported to a file.
