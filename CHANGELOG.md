@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The task's details card in Calendar shows only what is set. Priority, colour and deadline are changed when you edit the task, in dropdowns that look like Google's.
+- A new colour, priority or list shows on the task at once. It is kept when you press Save and dropped when you close the window.
+- The list dropdown shows each list's colour.
+- A repeating task's other copies keep their list colour after you delete the one Google hands out, if PowerTasks had coloured them before.
+
 ## 0.12.0
 
 - PowerTasks speaks 16 languages: English, German, French, Spanish, Portuguese (Brazil), Japanese, Russian, Polish, Italian, Simplified and Traditional Chinese, Dutch, Turkish, Indonesian, Korean and Croatian. It follows your browser's language, and Settings > More lets you pick another.
