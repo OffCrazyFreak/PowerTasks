@@ -9,7 +9,7 @@ Moving uses Google's Tasks MCP server (`tasksmcp.googleapis.com`), because the T
 | `extension/background` | sign-in, reading tasks, storage, messages |
 | `extension/content` | everything that runs on the Calendar page |
 | `extension/shared` | logic without browser state, covered by tests |
-| `extension/ui`, `extension/pages` | toolbar menu, settings page and their parts |
+| `extension/ui`, `extension/pages` | controls shared by every surface, Calendar included; toolbar menu, New task window and settings |
 | `server` | the sign-in server, home page and privacy policy |
 | `apps-script` | the optional Google script that moves tasks nightly with the computer off |
 

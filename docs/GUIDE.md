@@ -25,7 +25,7 @@ The toolbar menu opens on **Today**: late and due tasks from every list, search,
 
 Click a task name to open it on its day in Google Calendar; a task without a date opens in Google Tasks. With single-task colours enabled, click the coloured dot to choose a colour, type a hex code or return to the list colour. In **Lists**, use the dot to recolour a list, the eye to show or hide it, and the list name to change whether unfinished tasks move.
 
-Right-click a page, a link or selected text and choose **Add to Google Tasks**.
+Right-click a page, a link or selected text and choose **Add to Google Tasks**. The New task window takes a title, notes, list, date, deadline, colour and priority.
 
 ## Priorities and deadlines
 
@@ -40,12 +40,12 @@ A name that does not fit scrolls under the pointer (or always, or never), and a 
 ## Make it yours
 
 - **Task style**: solid, faded or outlined, with finished tasks faded and struck through.
-- **Task colour**: give a single task its own colour when you edit it in Calendar. The task changes colour at once and keeps it when you press Save. The list dropdown there shows each list's colour.
+- **Task colour**: give a single task its own colour when you add it or edit it in Calendar. The task changes colour at once and keeps it when you press Save. The list dropdown there shows each list's colour.
 - **Hiding**: hide finished tasks or past events.
 - **Progress**: finished tasks counted over 12 weeks, with an optional daily goal.
 - **Sync and backup**: settings synced through a hidden folder in your Google Drive if you switch it on, or exported to a file.
 - **Move button**: when something is late, Calendar's top bar offers to move it to today.
-- **Only what you use**: the move button, the priority and deadline fields on a task, right-click add and the side panel button can each be switched off, and the toolbar menu can open on Lists instead of Today.
+- **Only what you use**: the move button, the priority and deadline fields on a task and in the New task window, right-click add and the side panel button can each be switched off, and the toolbar menu can open on Lists instead of Today.
 - **Shortcuts**: Hold Alt+Shift and press O to open PowerTasks, L to toggle colours, H to show or hide hidden items, or M to move unfinished tasks to today immediately. Browsers can keep existing shortcuts or leave a conflicting key unassigned. Check **Settings > More > Keyboard shortcuts** for your actual keys.
 - **Languages**: English, German, French, Spanish, Portuguese (Brazil), Japanese, Russian, Polish, Italian, Simplified and Traditional Chinese, Dutch, Turkish, Indonesian, Korean and Croatian. PowerTasks follows your browser's language, or the one you pick under **Settings > More**.
 - If switched on, a moved task's deadline shifts by the same days, and an event keeps its end when you change its start.
