@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { exportSettings, importRisks, importSettings } from "../extension/shared/settings-file.js";
-import { addNewLists, applyPatch, DEFAULTS, normaliseSettings } from "../extension/shared/settings.js";
+import { addNewLists, applyPatch, DEFAULTS, LOCAL_ONLY, normaliseSettings } from "../extension/shared/settings.js";
 
 const settings = addNewLists(normaliseSettings(), [{ id: "1", title: "Work" }, { id: "2", title: "Other" }]);
 
@@ -62,4 +62,11 @@ test("broken files are refused with a reason", () => {
 
 test("a list named like an object property still gets a colour", () => {
   assert.match(addNewLists(normaliseSettings(), [{ id: "1", title: "constructor" }]).lists["1"].colour, /^#[0-9a-f]{6}$/);
+});
+
+test("an old or unknown language follows the browser, and the choice stays on this computer", () => {
+  assert.equal(normaliseSettings({}).language, "auto");
+  assert.equal(normaliseSettings({ language: "xx" }).language, "auto");
+  assert.equal(normaliseSettings({ language: "en" }).language, "en");
+  assert.ok(LOCAL_ONLY.includes("language"));
 });
