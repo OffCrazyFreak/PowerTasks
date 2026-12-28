@@ -2,9 +2,9 @@ import { searchTasks } from "../../shared/task-groups.js";
 import { ask } from "../../shared/messages.js";
 import { element } from "../../ui/dom.js";
 import { shortDay, taskRow } from "./task-row.js";
+import { t } from "../../shared/i18n/index.js";
 
 const MOST_SHOWN = 100;
-const count = (number) => `${number} ${number === 1 ? "task" : "tasks"}`;
 
 // The tab for changing several tasks at once, with Undo for what can be taken back.
 export function createSelectView({ draw }) {
@@ -64,18 +64,18 @@ export function createSelectView({ draw }) {
   function bar({ lists, tasks }) {
     const assigned = tasks.filter(({ id, isAssigned }) => isAssigned && picked.has(id)).length;
     const day = element("input", {
-      type: "date", min: "2000-01-01", "aria-label": "Change date", "data-focus": "new-day",
+      type: "date", min: "2000-01-01", "aria-label": t("select.date"), "data-focus": "new-day",
       value: pending?.action === "date" ? pending.value : "",
       // A half typed year is left alone, so a redraw does not clear the field.
       onchange: ({ target }) => (!target.value || target.value >= "2000") && choose("date", target.value, target.value && shortDay(target.value)),
     });
     const list = element("select", {
-      "aria-label": "Move to list", "data-focus": "new-list",
+      "aria-label": t("select.list"), "data-focus": "new-list",
       onchange: ({ target }) => choose("list", target.value, target.selectedOptions[0].textContent),
-    }, element("option", { value: "", text: "Move to list" }),
+    }, element("option", { value: "", text: t("select.list") }),
     ...lists.map(({ id, title }) => element("option", { value: id, text: title, selected: pending?.value === id })));
     const remove = element("button", {
-      type: "button", class: "text danger", "data-focus": "delete", text: isDeleting ? `Delete ${count(picked.size)} for good?` : "Delete",
+      type: "button", class: "text danger", "data-focus": "delete", text: isDeleting ? t("select.deleteSure", { count: picked.size }) : t("select.delete"),
       onclick: (event) => {
         // A double click must not confirm itself.
         if (event.detail > 1) return;
@@ -85,18 +85,18 @@ export function createSelectView({ draw }) {
       },
     });
     const apply = pending && element("button", {
-      type: "button", class: "tonal", "data-focus": "apply", text: `Move to ${pending.label}`,
+      type: "button", class: "tonal", "data-focus": "apply", text: t("select.moveTo", { target: pending.label }),
       onclick: () => change(pending.action, pending.value),
     });
 
-    return element("div", { class: "bar" }, element("p", { text: `${picked.size} selected` }),
-      isDeleting && assigned > 0 && element("p", { class: "caution", role: "alert", text: `${count(assigned)} came from Google Docs or Chat and will be deleted there too.` }),
-      element("div", {}, element("button", { type: "button", class: "tonal", "data-focus": "done", text: "Done", onclick: () => change("done") }), day, list, remove, apply));
+    return element("div", { class: "bar" }, element("p", { text: t("select.picked", { count: picked.size }) }),
+      isDeleting && assigned > 0 && element("p", { class: "caution", role: "alert", text: t("select.assigned", { count: assigned }) }),
+      element("div", {}, element("button", { type: "button", class: "tonal", "data-focus": "done", text: t("select.done"), onclick: () => change("done") }), day, list, remove, apply));
   }
 
   // Taken now: the note can change before the press.
   function undoButton({ batch }) {
-    return element("button", { type: "button", class: "text", "data-focus": "undo-change", text: "Undo", onclick: () => run("undoChanges", { batch }) });
+    return element("button", { type: "button", class: "text", "data-focus": "undo-change", text: t("common.undo"), onclick: () => run("undoChanges", { batch }) });
   }
 
   function render(data, query) {
@@ -109,8 +109,8 @@ export function createSelectView({ draw }) {
 
     return element("div", { class: "select" },
       element("ul", { class: "scroll" }, ...rows.map((task) => taskRow(task, data, box(task)))),
-      !rows.length && element("p", { class: "empty dim", text: "No open tasks" }),
-      isBusy ? element("div", { class: "note", role: "status" }, element("p", { text: "Working…" })) : picked.size > 0 && bar(data),
+      !rows.length && element("p", { class: "empty dim", text: t("select.empty") }),
+      isBusy ? element("div", { class: "note", role: "status" }, element("p", { text: t("common.working") })) : picked.size > 0 && bar(data),
       !isBusy && note && element("div", { class: `note ${note.isWarning ? "warning" : ""}`, role: "status" }, element("p", { text: note.text }),
         note.undo.length > 0 && undoButton(note)));
   }

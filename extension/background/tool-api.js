@@ -1,4 +1,5 @@
 import { getAccessToken } from "./auth.js";
+import { t } from "../shared/i18n/index.js";
 
 // Google's Tasks tool server is the only way to change a task's day without losing its time.
 const URL = "https://tasksmcp.googleapis.com/mcp/v1";
@@ -21,13 +22,13 @@ export async function callTool(name, args = {}) {
     await chrome.storage.session.remove(["accessToken", "expiresAt"]);
     response = await post(body);
   }
-  if (!response.ok) throw Object.assign(new Error(`Google Tasks answered ${response.status}.`), { status: response.status });
+  if (!response.ok) throw Object.assign(new Error(t("error.tasks", { status: response.status })), { status: response.status });
 
   const text = await response.text();
   // The answer may come as a server-sent event, with the JSON after "data:".
   const { result, error } = JSON.parse(text.slice(text.indexOf("{")));
 
-  if (error || result.isError) throw new Error(error?.message ?? result.content?.[0]?.text ?? "Google Tasks refused.");
+  if (error || result.isError) throw new Error(error?.message ?? result.content?.[0]?.text ?? t("error.tasksRefused"));
 
   return result.structuredContent ?? JSON.parse(result.content[0].text);
 }

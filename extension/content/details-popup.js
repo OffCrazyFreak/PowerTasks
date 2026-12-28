@@ -3,6 +3,7 @@ import { colourFor } from "../shared/settings.js";
 import { createColourMenu } from "../ui/colour-menu.js";
 import { element } from "../ui/dom.js";
 import { taskFields } from "./task-fields.js";
+import { locale, t } from "../shared/i18n/index.js";
 
 const ROW = "powertasks-row";
 const COPY_MARK = "data-powertasks-copy";
@@ -61,7 +62,7 @@ function forgetAll() {
 
 function colourPicker(task, colour, onPick) {
   const dot = element("i");
-  const menu = createColourMenu({ id: "details", value: colour, resetLabel: "Use the list colour", onPick: (next) => onPick(task.id, next) });
+  const menu = createColourMenu({ id: "details", value: colour, resetLabel: t("task.useListColour"), onPick: (next) => onPick(task.id, next) });
   const toggle = element("button", {
     type: "button",
     "aria-expanded": "false",
@@ -69,7 +70,7 @@ function colourPicker(task, colour, onPick) {
       menu.hidden = !menu.hidden;
       toggle.setAttribute("aria-expanded", String(!menu.hidden));
     },
-  }, dot, element("span", { text: "Task colour" }));
+  }, dot, element("span", { text: t("details.colour") }));
 
   dot.style.background = colour ?? "";
   menu.hidden = true;
@@ -146,7 +147,7 @@ export function createDetailsPopup({ signal, onPick, onPriority, onDeadline, onC
 
       const colour = settings.singleTaskColours ? colourFor(task, settings) : "";
       const { save, hasDeadline } = editorControls(dialog);
-      const signature = [hasDeadline, task.id, task.isCopy, settings.taskFields, colour, settings.priorities[task.id], task.deadline].join(" ");
+      const signature = [locale(), hasDeadline, task.id, task.isCopy, settings.taskFields, colour, settings.priorities[task.id], task.deadline].join(" ");
 
       count += 1;
       dialog.setAttribute(DETAILS_MARK, task.id);

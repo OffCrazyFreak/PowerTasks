@@ -1,4 +1,5 @@
 import { readSettings } from "./store.js";
+import { setLocale, t } from "../shared/i18n/index.js";
 
 const MENU = "add-task";
 
@@ -13,16 +14,17 @@ export function draftFrom({ selectionText, linkUrl, pageUrl }) {
 
 // The entry is hidden rather than removed, so switching it back needs no reinstall.
 async function showAsChosen() {
-  const { quickAdd } = await readSettings();
+  const { quickAdd, language } = await readSettings();
 
-  chrome.contextMenus.update(MENU, { visible: quickAdd }, () => chrome.runtime.lastError);
+  setLocale(language);
+  chrome.contextMenus.update(MENU, { visible: quickAdd, title: t("add.menu") }, () => chrome.runtime.lastError);
 }
 
 export function setUpQuickAdd() {
   if (!chrome.contextMenus) return;
 
   chrome.runtime.onInstalled.addListener(() => chrome.contextMenus.create({
-    id: MENU, title: "Add to Google Tasks", contexts: ["page", "selection", "link"],
+    id: MENU, title: t("add.menu"), contexts: ["page", "selection", "link"],
   }, () => {
     void chrome.runtime.lastError;
     showAsChosen();

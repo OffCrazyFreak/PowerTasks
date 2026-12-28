@@ -14,6 +14,7 @@ import { syncTasks } from "./sync.js";
 import { matchByTitle } from "./title-match.js";
 import { dismissMoveError, readMoveState } from "./move-state.js";
 import { moveIfDue, moveNow, undoMove } from "./mover.js";
+import { setLocale, t } from "../shared/i18n/index.js";
 
 // The refresh token must never be readable from a page script.
 // Firefox has no access levels; only this extension's own scripts can reach its storage there.
@@ -31,7 +32,7 @@ async function enableDriveSync() {
   // Google's screen lets the account be changed, so this counts as signing in again.
   const { lists } = await readCache();
 
-  if (!(await connect({ withDrive: true }))) throw new Error("Google Drive was not ticked on Google's screen, so sync stays off.");
+  if (!(await connect({ withDrive: true }))) throw new Error(t("error.driveUnticked"));
 
   await updateSettings({ syncDrive: true });
   await syncTasks({ isFull: true });
@@ -50,7 +51,7 @@ async function matchChips({ chips, language }) {
 }
 
 async function setTaskColour({ taskId, colour }) {
-  if (colour !== null && !isColour(colour)) throw new Error("That is not a colour.");
+  if (colour !== null && !isColour(colour)) throw new Error(t("error.notColour"));
 
   await updateSettings({ taskColours: { [taskId]: colour } });
 }
@@ -99,6 +100,10 @@ const pageHandlers = {
   },
 };
 
+// Messages the background writes, such as errors, use the chosen language too.
+const applyLanguage = () => readSettings().then(({ language }) => setLocale(language));
+let languageSet = applyLanguage();
+
 function handlerFor(type, sender) {
   if (sender.id !== chrome.runtime.id) return undefined;
 
@@ -113,7 +118,7 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
 
   if (!handler) return false;
 
-  Promise.resolve(handler(message, sender)).then(
+  languageSet.then(() => handler(message, sender)).then(
     (data) => reply({ data }),
     (error) => reply({ error: error.message }),
   );
@@ -133,6 +138,7 @@ function syncSoon() {
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== "local") return;
+  if (changes.settings) languageSet = applyLanguage();
   if (changes.settings || changes.tasks || changes.firstDays) sendPageData();
   if (changes.settingsSavedAt) syncSoon();
   // A daily or shortcut move has no window of its own to report to.
@@ -140,6 +146,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 chrome.commands.onCommand.addListener(async (command) => {
+  await languageSet;
   // The mover keeps its error for the toolbar menu to show.
   if (command === "move-now") return void moveNow().catch(() => {});
   const field = { "toggle-colours": "enabled", "toggle-hidden": "reveal" }[command];
@@ -153,7 +160,7 @@ chrome.commands.onCommand.addListener(async (command) => {
 
 const DAILY = "daily-move";
 // Settings come first, as another computer may have changed how to move.
-const tryDailyMove = () => syncSettings().then(moveIfDue).catch(() => {});
+const tryDailyMove = () => languageSet.then(syncSettings).then(moveIfDue).catch(() => {});
 
 // Checked often, so a browser opened in the afternoon still moves that day.
 async function scheduleDailyMove() {

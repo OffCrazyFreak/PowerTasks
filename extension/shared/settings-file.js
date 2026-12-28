@@ -1,6 +1,7 @@
 import { isColour } from "./colours.js";
 import { isPriority } from "./priority.js";
 import { CHOICES, DEFAULTS, isNumberFor, isRecord, normaliseSettings, NUMBERS } from "./settings.js";
+import { t } from "./i18n/index.js";
 
 const APP = "gcal-powertasks";
 const VERSION = 1;
@@ -15,7 +16,7 @@ function readJson(text) {
   try {
     return JSON.parse(text);
   } catch {
-    throw new Error("This file is not a settings file. Pick one exported from here.");
+    throw new Error(t("error.notSettings"));
   }
 }
 
@@ -34,9 +35,9 @@ export function importRisks(current, next) {
   const startsMoving = next.autoMove && !current.autoMove;
 
   return [
-    startsMoving && "Unfinished tasks will move to today every day.",
+    startsMoving && t("backup.riskMoving"),
     next.repeating === "series" && (startsMoving || current.repeating !== "series")
-      && "Moving will restart repeating tasks, and Google deletes their earlier copies for good.",
+      && t("backup.riskRestart"),
   ].filter(Boolean);
 }
 
@@ -44,14 +45,14 @@ export function importSettings(text) {
   const file = readJson(text);
 
   if (file?.app !== APP || !isRecord(file.settings)) {
-    throw new Error("This file is not a settings file. Pick one exported from here.");
+    throw new Error(t("error.notSettings"));
   }
-  if (file.version !== VERSION) throw new Error("This file comes from a different version of PowerTasks.");
+  if (file.version !== VERSION) throw new Error(t("error.otherVersion"));
 
   const isLeftOut = (field) => !FIRST.includes(field) && file.settings[field] === undefined;
   const broken = Object.keys(DEFAULTS).filter((field) => !isLeftOut(field) && !isValidField(field, file.settings[field]));
 
-  if (broken.length) throw new Error(`This file has settings that cannot be read: ${broken.join(", ")}.`);
+  if (broken.length) throw new Error(t("error.unreadable", { fields: broken.join(", ") }));
 
   return normaliseSettings(file.settings);
 }

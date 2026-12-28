@@ -1,5 +1,6 @@
 import { webIdFrom } from "../shared/calendar-format.js";
 import { callTool } from "./tool-api.js";
+import { t } from "../shared/i18n/index.js";
 
 // The tool server has its own task ids, so a task is found by its day and its web link.
 export async function findToolTask({ due, webId }) {
@@ -7,7 +8,7 @@ export async function findToolTask({ due, webId }) {
   let pageToken = "";
 
   // Without a link, any task without one would match.
-  if (!webId) throw new Error("This task cannot be told apart, so it was left as it is.");
+  if (!webId) throw new Error(t("error.cannotTell"));
 
   do {
     const page = await callTool("list_tasks", { filter, ...(pageToken && { pageToken }) });
@@ -17,5 +18,5 @@ export async function findToolTask({ due, webId }) {
     pageToken = page.nextPageToken ?? "";
   } while (pageToken);
 
-  throw new Error("Google did not find this task.");
+  throw new Error(t("error.notFound"));
 }

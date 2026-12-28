@@ -6,6 +6,7 @@ import { writeWithOrigins } from "./store.js";
 import { syncTasks } from "./sync.js";
 import { noteUndone } from "./undone-restarts.js";
 import { paceWrite } from "./write-pace.js";
+import { t } from "../shared/i18n/index.js";
 
 // Returns what to tell the user when the task went back but lost its time.
 async function undoOne(task, today) {
@@ -67,7 +68,7 @@ export async function undo() {
     } catch (error) {
       // A restart is only worth trying again after an outage: otherwise its id may be gone for good.
       if (!task.isSeries || isOutage(error)) failed.push(task);
-      failure = `Some tasks could not be put back: ${error.message}`;
+      failure = t("move.undoFailed", { error: error.message });
     }
   }
   await chrome.storage.local.set({

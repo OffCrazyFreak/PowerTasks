@@ -1,3 +1,5 @@
+import { dateLocale, t } from "./i18n/index.js";
+
 export function dayKey(date) {
   const parts = [date.getFullYear(), date.getMonth() + 1, date.getDate()];
 
@@ -26,11 +28,13 @@ export function daysBetween(from, to) {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / (24 * 60 * 60 * 1000));
 }
 
-// "since Tue" within a week, "since 3 Dec" further back.
-export function sinceLabel(day, today, lead = "since") {
+// "since Tue" within a week, "since 3 Dec" further back; a lead such as ↩ stands in for "since".
+export function sinceLabel(day, today, lead) {
   const format = day > shiftDay(today, -7) ? { weekday: "short" } : { day: "numeric", month: "short" };
 
-  return `${lead} ${new Intl.DateTimeFormat("en-GB", { ...format, timeZone: "UTC" }).format(new Date(`${day}T00:00:00Z`))}`;
+  const shown = new Intl.DateTimeFormat(dateLocale(), { ...format, timeZone: "UTC" }).format(new Date(`${day}T00:00:00Z`));
+
+  return lead ? `${lead} ${shown}` : t("task.since", { day: shown });
 }
 
 // The first planned day is saved as { from, to }, and by older versions as the day alone.

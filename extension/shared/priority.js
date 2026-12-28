@@ -1,9 +1,9 @@
 // Google Tasks has no priority field, so PowerTasks keeps its own, by task id.
 export const PRIORITIES = {
-  urgent: { label: "Urgent", colour: "#d1242f", bars: 4 },
-  high: { label: "High", colour: "#bf8700", bars: 3 },
-  medium: { label: "Medium", colour: "#1a7f37", bars: 2 },
-  low: { label: "Low", colour: "#0969da", bars: 1 },
+  urgent: { colour: "#d1242f", bars: 4 },
+  high: { colour: "#bf8700", bars: 3 },
+  medium: { colour: "#1a7f37", bars: 2 },
+  low: { colour: "#0969da", bars: 1 },
 };
 
 export const isPriority = (value) => typeof value === "string" && Object.hasOwn(PRIORITIES, value);

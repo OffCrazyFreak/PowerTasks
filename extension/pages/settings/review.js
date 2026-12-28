@@ -1,5 +1,6 @@
 import { element } from "../../ui/dom.js";
 import { settingRow } from "./setting-row.js";
+import { t } from "../../shared/i18n/index.js";
 
 // Edge can install from either store. The installed id tells us which listing accepts a review.
 export function reviewStore(id) {
@@ -18,8 +19,8 @@ export function reviewRow() {
   if (!store) return null;
 
   const link = element("a", {
-    class: "tonal", href: store.href, target: "_blank", rel: "noreferrer", text: "Write a review",
+    class: "tonal", href: store.href, target: "_blank", rel: "noreferrer", text: t("review.write"),
   });
 
-  return settingRow("Rate PowerTasks", `Share your experience on ${store.name}`, link);
+  return settingRow(t("review.rate"), t("review.share", { store: store.name }), link);
 }

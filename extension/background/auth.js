@@ -2,6 +2,7 @@ import { forgetAccountData } from "./store.js";
 import { TERMS } from "../shared/terms.js";
 import { readClient, signInRoute } from "./client.js";
 import { buildAuthUrl, challengeFor, DRIVE_SCOPE, randomToken, readAuthCode } from "./oauth-request.js";
+import { t } from "../shared/i18n/index.js";
 
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const REVOKE_URL = "https://oauth2.googleapis.com/revoke";
@@ -9,7 +10,7 @@ const REVOKE_URL = "https://oauth2.googleapis.com/revoke";
 async function loadClient() {
   const client = await readClient();
 
-  if (!client) throw new Error("Add your Google client under Advanced in the settings.");
+  if (!client) throw new Error(t("error.addClient"));
 
   return client;
 }
@@ -46,14 +47,14 @@ async function requestToken(fields) {
   const body = new URLSearchParams(tokenUrl ? fields : { client_id: clientId, client_secret: clientSecret, ...fields });
   const response = await fetch(tokenUrl ?? TOKEN_URL, { method: "POST", body });
   // An overloaded server answers with a web page rather than JSON.
-  const data = await response.json().catch(() => ({ error: `the server answered ${response.status}` }));
+  const data = await response.json().catch(() => ({ error: t("error.server", { status: response.status }) }));
 
   // A refused sign-in code is only a failed attempt; a refused renewal means access is gone.
   const isRevoked = data.error === "invalid_grant" && fields.grant_type === "refresh_token";
 
   if (isRevoked) await markRevoked(fields.refresh_token);
   if (!response.ok) {
-    const message = `Google sign-in failed: ${data.error_description ?? data.error}`;
+    const message = t("error.signIn", { error: data.error_description ?? data.error });
 
     throw isRevoked ? signedOut(message) : new Error(message);
   }
@@ -100,7 +101,7 @@ export async function getAccessToken() {
 
   const { refreshToken } = await chrome.storage.local.get("refreshToken");
 
-  if (!refreshToken) throw signedOut("Not connected to Google Tasks.");
+  if (!refreshToken) throw signedOut(t("error.notConnected"));
 
   const data = await requestToken({ grant_type: "refresh_token", refresh_token: refreshToken });
 
@@ -120,7 +121,7 @@ export async function disconnect() {
   await chrome.storage.session.remove(["accessToken", "expiresAt", "preview", "lastChange"]);
   await forgetIfRevoked();
 
-  if (!revoked) throw new Error("Disconnected here, but Google could not be reached. Remove PowerTasks at myaccount.google.com/connections.");
+  if (!revoked) throw new Error(t("error.revoke"));
 }
 
 // Signing in to another account leaves the last one's moves meaningless.

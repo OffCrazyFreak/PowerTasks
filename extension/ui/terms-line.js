@@ -1,4 +1,5 @@
 import { element } from "./dom.js";
+import { t, tNodes } from "../shared/i18n/index.js";
 
 const SITE = "https://powertasks.app";
 
@@ -6,8 +7,9 @@ const SITE = "https://powertasks.app";
 export function termsLine(isAccepted = false) {
   const link = (path, text) => element("a", { href: `${SITE}${path}`, target: "_blank", rel: "noreferrer", text });
 
-  if (isAccepted) return element("p", { class: "terms" }, link("/terms-of-use", "Terms of use"), " · ", link("/privacy-policy", "Privacy policy"));
+  if (isAccepted) return element("p", { class: "terms" }, link("/terms-of-use", t("terms.terms")), " · ", link("/privacy-policy", t("terms.privacy")));
 
-  return element("p", { class: "terms" }, "By continuing you accept the ", link("/terms-of-use", "Terms of use"), " and ",
-    link("/privacy-policy", "Privacy policy"), ".");
+  return element("p", { class: "terms" }, ...tNodes("terms.accept", {
+    terms: link("/terms-of-use", t("terms.terms")), privacy: link("/privacy-policy", t("terms.privacy")),
+  }));
 }

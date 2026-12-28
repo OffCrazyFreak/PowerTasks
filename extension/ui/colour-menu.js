@@ -1,5 +1,6 @@
 import { PALETTE } from "../shared/colours.js";
 import { element } from "./dom.js";
+import { t } from "../shared/i18n/index.js";
 
 export const COLOUR_MENU_CSS = `
 .powertasks-menu{display:grid;grid-template-columns:repeat(8,24px);gap:6px;padding:8px 0;width:max-content}
@@ -20,7 +21,7 @@ export function createColourMenu({ id, value, resetLabel, onPick }) {
       type: "button",
       class: "swatch",
       title: name,
-      "aria-label": name,
+      "aria-label": t(`colour.${name}`),
       "data-focus": `${id}-${colour}`,
       "aria-pressed": String(colour === value),
       onclick: () => onPick(colour),
@@ -33,5 +34,5 @@ export function createColourMenu({ id, value, resetLabel, onPick }) {
   const custom = element("input", { type: "color", value: value ?? "#4285f4", onchange: (event) => onPick(event.target.value) });
   const reset = resetLabel && element("button", { type: "button", class: "reset", text: resetLabel, onclick: () => onPick(null) });
 
-  return element("div", { class: "powertasks-menu" }, ...swatches, element("label", {}, custom, "Your own colour"), reset);
+  return element("div", { class: "powertasks-menu" }, ...swatches, element("label", {}, custom, t("picker.own")), reset);
 }
