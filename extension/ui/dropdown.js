@@ -47,12 +47,15 @@ function onToggle(event) {
   button.setAttribute("aria-expanded", String(isOpen));
   if (!isOpen) return;
 
-  const follow = () => place(button, menu);
+  const listening = new AbortController();
+  // A redraw can remove an open menu, which fires no toggle event.
+  const follow = () => (menu.isConnected ? place(button, menu) : listening.abort());
 
   follow();
-  // The toolbar menu grows to make room once a list is open.
-  window.addEventListener("resize", follow);
-  menu.addEventListener("toggle", () => window.removeEventListener("resize", follow), { once: true });
+  // The toolbar menu grows to make room once a list is open, and the button can scroll away.
+  window.addEventListener("resize", follow, { signal: listening.signal });
+  window.addEventListener("scroll", follow, { signal: listening.signal, capture: true, passive: true });
+  menu.addEventListener("toggle", () => listening.abort(), { once: true });
   (menu.querySelector('[aria-selected="true"],[aria-pressed="true"]') ?? menu.querySelector("button"))?.focus();
 }
 
@@ -91,8 +94,8 @@ export function dropdown({ id, label, value = "", face = [], content, popup = "l
     ...face, !bare && element("b", { "aria-hidden": "true" }));
 
   button.onclick = (event) => event.currentTarget.nextElementSibling.togglePopover();
-  // Any pick closes it, the current one included.
-  menu.onclick = (event) => event.target.closest("button") && event.currentTarget.hidePopover();
+  // Any pick closes it, the current one included. Apply closes it only once the typed colour is valid.
+  menu.onclick = (event) => event.target.closest("button:not(.apply)") && event.currentTarget.hidePopover();
   menu.ontoggle = onToggle;
 
   const box = element("span", { class: "powertasks-select" }, button, menu);
