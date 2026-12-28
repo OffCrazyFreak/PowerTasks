@@ -54,7 +54,7 @@ function filter(timeline, node, id, row, firstPlace) {
 export const search = {
   name: say("Search"),
   title: say("Today and search, in one place"),
-  text: say("Search across lists and open linked tasks in Google Tasks."),
+  text: say("Search across lists and open a task on its day in Google Calendar."),
   build(timeline, box) {
     const { flagged, rowHeight } = layout(box);
     const { menuWidth, left, top, step, row } = menuSpots(box);

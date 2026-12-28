@@ -11,7 +11,7 @@ PRIORITÉS ET DATES LIMITES
 Donne à une tâche l’une des quatre priorités, affichées dans l’agenda sous forme de barres ou d’un bord coloré, ou fixe sa date limite. Les priorités sont propres à PowerTasks et n’apparaissent pas dans les applications Google.
 
 AUJOURD’HUI, RECHERCHE ET MODIFICATIONS GROUPÉES
-Le menu de la barre d’outils ou le panneau latéral liste les tâches en retard et à faire, cherche dans toutes les listes, et permet d’en terminer, replanifier, déplacer ou supprimer plusieurs à la fois. Ouvre les tâches liées dans Google Tasks. Clique sur une pastille pour changer la couleur d’une liste ou, si les couleurs par tâche sont activées, d’une tâche. Fais un clic droit sur du texte sélectionné ou un lien pour l’ajouter comme tâche.
+Le menu de la barre d’outils ou le panneau latéral liste les tâches en retard et à faire, cherche dans toutes les listes, et permet d’en terminer, replanifier, déplacer ou supprimer plusieurs à la fois. Clique sur une tâche pour l’ouvrir à son jour dans Google Agenda ; sans date, elle s’ouvre dans Google Tasks. Clique sur une pastille pour changer la couleur d’une liste ou, si les couleurs par tâche sont activées, d’une tâche. Fais un clic droit sur du texte sélectionné ou un lien pour l’ajouter comme tâche.
 
 REPORTER À AUJOURD’HUI
 Reporte les tâches non terminées à aujourd’hui avec un aperçu et la possibilité d’annuler, à l’aide d’un raccourci clavier, ou une fois par jour. Le report quotidien est facultatif et nécessite que le navigateur soit ouvert. Vérifie les heures après avoir reporté des tâches, car une heure peut être perdue.

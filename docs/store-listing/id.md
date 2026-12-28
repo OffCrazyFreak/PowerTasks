@@ -11,7 +11,7 @@ PRIORITAS DAN TENGGAT
 Beri tugas salah satu dari empat prioritas, yang tampil di Kalender sebagai bar atau tepi berwarna, atau tetapkan tenggatnya. Prioritas adalah fitur milik PowerTasks sendiri dan tidak muncul di aplikasi Google.
 
 HARI INI, PENCARIAN, DAN PERUBAHAN MASSAL
-Menu toolbar atau panel samping menampilkan tugas yang terlambat dan jatuh tempo, mencari di semua daftar, serta menyelesaikan, menjadwalkan ulang, memindahkan, atau menghapus beberapa tugas sekaligus. Buka tugas tertaut di Google Tasks. Klik titik untuk mengganti warna daftar atau, jika warna per tugas aktif, warna tugas. Klik kanan teks terpilih atau link untuk menambahkannya sebagai tugas.
+Menu toolbar atau panel samping menampilkan tugas yang terlambat dan jatuh tempo, mencari di semua daftar, serta menyelesaikan, menjadwalkan ulang, memindahkan, atau menghapus beberapa tugas sekaligus. Klik tugas untuk membukanya pada harinya di Google Kalender; tugas tanpa tanggal terbuka di Google Tasks. Klik titik untuk mengganti warna daftar atau, jika warna per tugas aktif, warna tugas. Klik kanan teks terpilih atau link untuk menambahkannya sebagai tugas.
 
 PINDAH KE HARI INI
 Pindahkan tugas yang belum selesai ke hari ini dengan pratinjau dan Urungkan, dengan pintasan keyboard, atau sekali sehari. Pemindahan harian bersifat opsional dan memerlukan browser yang sedang berjalan. Periksa jam setelah memindahkan tugas karena jam bisa hilang.
