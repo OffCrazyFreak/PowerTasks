@@ -2,7 +2,18 @@
 // The list of every chip matched by title is kept, and lent to the same chip when nothing matches it any more.
 const LIMIT = 500;
 
-export async function withRemembered(chips, found, tasks) {
+let lastWrite = Promise.resolve();
+
+// Two Calendar tabs asking at once would otherwise overwrite what the other one added.
+export function withRemembered(chips, found, tasks) {
+  const result = lastWrite.then(() => remember(chips, found, tasks));
+
+  lastWrite = result.catch(() => {});
+
+  return result;
+}
+
+async function remember(chips, found, tasks) {
   const { chipLists = {} } = await chrome.storage.local.get("chipLists");
   const known = new Map(Object.entries(chipLists));
   const result = { ...found };

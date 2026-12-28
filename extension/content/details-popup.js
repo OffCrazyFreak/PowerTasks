@@ -145,7 +145,7 @@ export function createDetailsPopup({ signal, save: saveDraft, onPreview, onClose
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape") draft.noteSave(false);
     // Enter in the title field saves as the button does.
-    if (event.key === "Enter" && event.target === event.target.closest?.(`[${EDIT_MARK}]`)?.querySelector('input[type="text"]')) draft.noteSave(true);
+    if (event.key === "Enter" && !event.isComposing && event.target === event.target.closest?.(`[${EDIT_MARK}]`)?.querySelector('input[type="text"]')) draft.noteSave(true);
   }, { capture: true, signal });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") noteClick(event);
@@ -195,7 +195,7 @@ export function createDetailsPopup({ signal, save: saveDraft, onPreview, onClose
         }
       }
 
-      const { task, settings: shown } = withDraft(stored, settings, draft.current);
+      const { task, settings: shown } = withDraft(stored, settings, draft.of(stored.id));
       const colour = colourFor(task, shown);
       const signature = [locale(), isEditor, Boolean(found), hasDeadline, task.id, task.isCopy, shown.taskFields, shown.singleTaskColours, colour, shown.priorities[task.id], !isEditor && task.deadline].join(" ");
       let row = dialog.querySelector(`.${ROW}`);

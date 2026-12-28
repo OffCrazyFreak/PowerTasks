@@ -3,7 +3,7 @@ const WAIT_FOR_GOOGLE = 20 * 1000;
 
 // The task and settings as they will be once the picks are saved.
 export function withDraft(task, settings, draft) {
-  if (!draft || task.id !== draft.id) return { task, settings };
+  if (!draft) return { task, settings };
 
   const { list, colour, priority, deadline } = draft.values;
   const pick = (record, value) => (value === undefined ? record : { ...record, [draft.id]: value ?? undefined });
@@ -16,26 +16,30 @@ export function withDraft(task, settings, draft) {
 
 export function createDraft({ save, onChange }) {
   let open = null;
-  // Saved picks stay on show until the data read from Google and the settings have them.
-  let sent = null;
-  let timer = 0;
+  // Saved picks, by task, stay on show until the data read from Google and the settings have them.
+  const sent = new Map();
 
-  const drop = () => {
-    sent = null;
-    clearTimeout(timer);
+  const drop = (id) => {
+    clearTimeout(sent.get(id)?.timer);
+    sent.delete(id);
+  };
+
+  // What to show for a task: what was saved and is still on its way, under what is picked now.
+  const of = (id) => {
+    const values = { ...sent.get(id)?.values, ...(open?.id === id && open.values) };
+
+    return Object.keys(values).length ? { id, values } : null;
   };
 
   return {
-    get current() {
-      // Reopened before the save has arrived, the editor still shows what was saved.
-      if (open && sent?.id === open.id) return { id: open.id, values: { ...sent.values, ...open.values } };
-
-      return open ?? sent;
+    of,
+    get all() {
+      return [open?.id, ...sent.keys()].filter(Boolean).map(of);
     },
     start(id) {
       if (open?.id !== id) open = { id, values: {}, isSaving: false };
 
-      return this.current.values;
+      return of(id)?.values ?? {};
     },
     set(field, value) {
       if (!open) return;
@@ -49,33 +53,36 @@ export function createDraft({ save, onChange }) {
     close() {
       if (!open) return;
 
-      const closed = open;
+      const { id, values, isSaving } = open;
 
       open = null;
-      if (closed.isSaving && Object.keys(closed.values).length) {
-        drop();
-        sent = closed;
-        timer = setTimeout(() => {
-          drop();
-          onChange();
-        }, WAIT_FOR_GOOGLE);
-        save(closed.id, closed.values);
+      if (isSaving && Object.keys(values).length) {
+        const kept = { ...sent.get(id)?.values, ...values };
+
+        drop(id);
+        sent.set(id, {
+          values: kept,
+          timer: setTimeout(() => {
+            drop(id);
+            onChange();
+          }, WAIT_FOR_GOOGLE),
+        });
+        save(id, values);
       }
       onChange();
     },
-    settle(task, settings) {
-      if (!sent || task?.id !== sent.id) return;
+    settle(tasksById, settings) {
+      for (const [id, { values }] of sent) {
+        const task = tasksById.get(id);
+        const { list, colour, priority, deadline } = values;
+        const isThere = task
+          && (list === undefined || task.list === list)
+          && (deadline === undefined || task.deadline === deadline)
+          && (colour === undefined || (settings.taskColours[id] ?? null) === colour)
+          && (priority === undefined || (settings.priorities[id] ?? null) === priority);
 
-      const { list, colour, priority, deadline } = sent.values;
-      const isThere = (list === undefined || task.list === list)
-        && (deadline === undefined || task.deadline === deadline)
-        && (colour === undefined || (settings.taskColours[sent.id] ?? null) === colour)
-        && (priority === undefined || (settings.priorities[sent.id] ?? null) === priority);
-
-      if (isThere) drop();
-    },
-    get sentId() {
-      return sent?.id;
+        if (isThere) drop(id);
+      }
     },
   };
 }

@@ -20,7 +20,7 @@ function open() {
 
 test("picks show on the task and its settings before they are saved", () => {
   const { draft } = open();
-  const shown = withDraft(task, settings, draft.current);
+  const shown = withDraft(task, settings, draft.of("a"));
 
   assert.equal(shown.task.list, "l2");
   assert.equal(shown.settings.taskColours.a, "#123456");
@@ -33,7 +33,7 @@ test("closing without Save drops the picks", () => {
 
   draft.close();
   assert.deepEqual(saved, []);
-  assert.equal(draft.current, null);
+  assert.equal(draft.of("a"), null);
 });
 
 test("Save keeps them, and they stay on show until the data has them", () => {
@@ -42,10 +42,10 @@ test("Save keeps them, and they stay on show until the data has them", () => {
   draft.noteSave(true);
   draft.close();
   assert.equal(saved.length, 1);
-  draft.settle(task, settings);
-  assert.ok(draft.current);
-  draft.settle({ ...task, list: "l2" }, { taskColours: { a: "#123456" }, priorities: {} });
-  assert.equal(draft.current, null);
+  draft.settle(new Map([["a", task]]), settings);
+  assert.ok(draft.of("a"));
+  draft.settle(new Map([["a", { ...task, list: "l2" }]]), { taskColours: { a: "#123456" }, priorities: {} });
+  assert.equal(draft.of("a"), null);
 });
 
 test("Save followed by another way of closing drops them", () => {
@@ -55,4 +55,14 @@ test("Save followed by another way of closing drops them", () => {
   draft.noteSave(false);
   draft.close();
   assert.deepEqual(saved, []);
+});
+
+test("another task's editor does not hide a save still on its way", () => {
+  const { draft } = open();
+
+  draft.noteSave(true);
+  draft.close();
+  draft.start("b");
+  assert.equal(draft.of("a").values.colour, "#123456");
+  assert.equal(draft.of("b"), null);
 });

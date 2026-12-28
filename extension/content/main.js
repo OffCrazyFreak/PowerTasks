@@ -100,11 +100,16 @@ async function saveDeadline(id, day, isMoved) {
   await ask("setDeadline", { id, day });
 }
 
+let deadlineSaves = Promise.resolve();
+
 // The list is left to Google, which has just saved it.
 function saveDraft(id, { colour, priority, deadline, list }) {
   if (colour !== undefined) ask("setTaskColour", { taskId: id, colour }).catch(() => {});
   if (priority !== undefined) ask("setPriority", { id, priority }).catch(() => {});
-  if (deadline !== undefined) saveDeadline(id, deadline, list !== undefined).catch((error) => showError(error.message));
+  // One after another, so a date saved later is never overtaken by one still waiting.
+  if (deadline !== undefined) {
+    deadlineSaves = deadlineSaves.then(() => saveDeadline(id, deadline, list !== undefined)).catch((error) => showError(error.message));
+  }
 }
 
 let isDrawQueued = false;
@@ -142,7 +147,7 @@ function render(isForced = false) {
   const surface = surfaceColour();
   const labels = chips.map(chipText);
   const days = chips.map(chip => chip.kind === "deadline" ? "" : scheduledDay(chip.element));
-  const signature = JSON.stringify([locale(), pathname, dayKey(new Date()), surface, chips.map(({ key }) => key), labels, days, popup.draft.current]);
+  const signature = JSON.stringify([locale(), pathname, dayKey(new Date()), surface, chips.map(({ key }) => key), labels, days, popup.draft.all]);
   unknown.invalidate(chips, labels);
 
   popup.update({ settings: data.settings, findTask: (key, id) => {
@@ -192,7 +197,7 @@ function render(isForced = false) {
   const drawnTasks = new Map(matched);
 
   for (const [key, task] of matched) {
-    const next = withDraft(task, data.settings, popup.draft.current);
+    const next = withDraft(task, settings, popup.draft.of(task.id));
 
     if (next.task === task) continue;
     drawnTasks.set(key, next.task);
@@ -244,7 +249,7 @@ function use(next) {
     if (!task?.due || task.done || confirmed) earlierDays.delete(id);
   }
   tooltips.update();
-  popup.draft.settle(byId.get(popup.draft.sentId), next.settings);
+  popup.draft.settle(byId, next.settings);
   render(true);
   moveButton.update();
   unknown.rematch();

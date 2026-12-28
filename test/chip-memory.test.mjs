@@ -19,3 +19,16 @@ test("a copy keeps its list after the task it was matched to is deleted", async 
   assert.equal(matched.get("tasks_copy").list, "l");
   assert.equal(matched.size, 1);
 });
+
+test("two tabs asking at once both have their chips remembered", async () => {
+  const saved = {};
+
+  globalThis.chrome = { storage: { local: { get: async () => structuredClone(saved), set: async (values) => Object.assign(saved, values) } } };
+  const tasks = { a: { list: "l" }, b: { list: "m" } };
+
+  await Promise.all([
+    withRemembered([{ key: "one" }], { one: { id: "a" } }, tasks),
+    withRemembered([{ key: "two" }], { two: { id: "b" } }, tasks),
+  ]);
+  assert.deepEqual(saved.chipLists, { one: "l", two: "m" });
+});
