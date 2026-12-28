@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.14.0
 
 - The New task window, opened by right-click or from the toolbar menu, now has a deadline and a colour, and its list and priority menus match the task editor in Calendar. It follows the "Priority and deadline on a task" and "Own colour for a single task" settings.
 - Every menu, colour picker and date field now looks the same: in Calendar, the New task window, the toolbar menu, the side panel and Settings, in light and dark.
