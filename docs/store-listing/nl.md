@@ -29,7 +29,7 @@ MAAK HET VAN JOU
 Effen, vage of omlijnde taken, voltooide taken en afgelopen afspraken verbergen, voortgangstellingen met een dagdoel, instellingen synchroniseren en exporteren.
 
 TALEN
-PowerTasks spreekt 16 talen. Het volgt je browser, of je kiest er een in het menu onder Meer.
+PowerTasks spreekt 16 talen. Het volgt je browser, of je kiest er een bij Instellingen onder Meer.
 
 ZO BEGIN JE
 Druk op “Google Tasks koppelen” en geef daarna toegang. PowerTasks start in geopende Agenda-tabbladen. Blijft een tabblad niet verbonden, sla dan je bewerkingen op en laad het één keer opnieuw. Zolang Google de app niet heeft geverifieerd, zie je het scherm “Google heeft deze app niet geverifieerd”.

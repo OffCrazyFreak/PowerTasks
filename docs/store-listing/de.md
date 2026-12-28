@@ -29,7 +29,7 @@ GANZ NACH DEINEM GESCHMACK
 Deckende, blasse oder umrandete Aufgaben, Ausblenden erledigter Aufgaben und vergangener Termine, Fortschrittszähler mit Tagesziel, Synchronisierung und Export der Einstellungen.
 
 SPRACHEN
-PowerTasks spricht 16 Sprachen. Es richtet sich nach deinem Browser, oder du wählst eine im Menü unter Mehr.
+PowerTasks spricht 16 Sprachen. Es richtet sich nach deinem Browser, oder du wählst eine in den Einstellungen unter Mehr.
 
 SO GEHT'S LOS
 Klicke auf „Google Tasks verbinden“ und erlaube dann den Zugriff. PowerTasks startet in geöffneten Kalender-Tabs. Bleibt ein Tab nicht verbunden, speichere deine Änderungen und lade ihn einmal neu. Solange Google die App noch nicht überprüft hat, siehst du den Bildschirm „Google hat diese App nicht überprüft“.

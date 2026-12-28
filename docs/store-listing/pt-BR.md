@@ -29,7 +29,7 @@ DO SEU JEITO
 Tarefas em estilo sólido, suave ou contorno, ocultação de tarefas concluídas e eventos passados, contagem de progresso com meta diária, sincronia e exportação das configurações.
 
 IDIOMAS
-O PowerTasks fala 16 idiomas. Ele segue o idioma do navegador, ou você escolhe um no menu, em Mais.
+O PowerTasks fala 16 idiomas. Ele segue o idioma do navegador, ou você escolhe um em Configurações, em Mais.
 
 COMO COMEÇAR
 Clique em “Conectar o Google Tasks” e permita o acesso. O PowerTasks começa a funcionar nas guias abertas da Agenda. Se uma guia continuar desconectada, salve suas edições e recarregue-a uma vez. Até o Google verificar o app, você vai ver a tela “O Google não verificou este app”.

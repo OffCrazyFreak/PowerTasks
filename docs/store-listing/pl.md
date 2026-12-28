@@ -29,7 +29,7 @@ PO SWOJEMU
 Zadania w stylu pełnym, wyblakłym lub konturowym, ukrywanie ukończonych zadań i minionych wydarzeń, liczniki postępów z celem dziennym, synchronizacja i eksport ustawień.
 
 JĘZYKI
-PowerTasks zna 16 języków. Korzysta z języka przeglądarki albo możesz wybrać inny w menu w sekcji Więcej.
+PowerTasks zna 16 języków. Korzysta z języka przeglądarki albo możesz wybrać inny w Ustawieniach w sekcji Więcej.
 
 JAK ZACZĄĆ
 Naciśnij „Połącz Google Tasks”, a potem zezwól na dostęp. PowerTasks uruchamia się w otwartych kartach Kalendarza. Jeśli karta pozostaje niepołączona, zapisz zmiany i odśwież ją raz. Dopóki Google nie zweryfikuje aplikacji, zobaczysz ekran „Google nie zweryfikował tej aplikacji”.

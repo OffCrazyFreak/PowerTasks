@@ -29,7 +29,7 @@ SESUAIKAN SESUKAMU
 Tugas bergaya penuh, pudar, atau garis luar, menyembunyikan tugas selesai dan acara lewat, hitungan progres dengan target harian, sinkronisasi dan ekspor setelan.
 
 BAHASA
-PowerTasks mendukung 16 bahasa. Bahasanya mengikuti browser, atau pilih sendiri di menu pada bagian Lainnya.
+PowerTasks mendukung 16 bahasa. Bahasanya mengikuti browser, atau pilih sendiri di Setelan pada bagian Lainnya.
 
 CARA MEMULAI
 Tekan "Hubungkan Google Tasks", lalu izinkan akses. PowerTasks mulai berjalan di tab Kalender yang terbuka. Jika sebuah tab tetap tidak terhubung, simpan perubahanmu lalu muat ulang sekali. Sampai Google memverifikasi aplikasi ini, kamu akan melihat layar "Google belum memverifikasi aplikasi ini".

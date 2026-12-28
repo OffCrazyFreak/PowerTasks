@@ -29,7 +29,7 @@ KENDİNE GÖRE AYARLA
 Dolu, soluk veya çerçeveli görevler, biten görevleri ve geçmiş etkinlikleri gizleme, günlük hedefli ilerleme sayımı, ayarları senkronize etme ve dışa aktarma.
 
 DİLLER
-PowerTasks 16 dil konuşur. Tarayıcının dilini izler ya da menüde Diğer altından birini seçersin.
+PowerTasks 16 dil konuşur. Tarayıcının dilini izler ya da Ayarlar'da Diğer altından birini seçersin.
 
 NASIL BAŞLANIR
 "Google Tasks'i bağla" düğmesine bas, ardından erişime izin ver. PowerTasks açık Takvim sekmelerinde çalışmaya başlar. Bir sekme bağlanmadan kalırsa yaptığın düzenlemeleri kaydet ve sekmeyi bir kez yeniden yükle. Google uygulamayı doğrulayana kadar "Google bu uygulamayı doğrulamadı" ekranını göreceksin.

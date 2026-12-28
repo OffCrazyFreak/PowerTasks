@@ -29,7 +29,7 @@ Les noms trop longs défilent sous le pointeur et s’affichent en entier dans u
 Tâches en style plein, pâle ou contour, masquage des tâches terminées et des événements passés, compteurs de progression avec un objectif quotidien, synchronisation et export des réglages.
 
 LANGUES
-PowerTasks parle 16 langues. Il suit ton navigateur, ou tu en choisis une dans le menu, sous Plus.
+PowerTasks parle 16 langues. Il suit ton navigateur, ou tu en choisis une dans Paramètres, sous Plus.
 
 POUR COMMENCER
 Appuie sur « Connecter Google Tasks », puis autorise l’accès. PowerTasks démarre dans les onglets Agenda ouverts. Si un onglet reste déconnecté, enregistre tes modifications et recharge-le une fois. Tant que Google n’a pas validé l’application, tu verras un écran « Google n’a pas validé cette application ».
