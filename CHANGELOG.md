@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.12.0
 
 - PowerTasks speaks 16 languages: English, German, French, Spanish, Portuguese (Brazil), Japanese, Russian, Polish, Italian, Simplified and Traditional Chinese, Dutch, Turkish, Indonesian, Korean and Croatian. It follows your browser's language, and Settings > More lets you pick another.
 - Google Calendar in French, Portuguese, Polish, Chinese, Dutch, Turkish or Indonesian no longer shows a second deadline field, and hiding past events and matching tasks by name work in more Calendar languages.
