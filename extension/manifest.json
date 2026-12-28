@@ -3,7 +3,8 @@
   "name": "PowerTasks",
   "version": "0.11.2",
   "minimum_chrome_version": "140",
-  "description": "Colour Google Tasks by list in Google Calendar, set priorities, search across lists and move unfinished tasks to today.",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
@@ -87,19 +88,19 @@
       "suggested_key": {
         "default": "Alt+Shift+L"
       },
-      "description": "Turn task colours on or off"
+      "description": "__MSG_commandColours__"
     },
     "toggle-hidden": {
       "suggested_key": {
         "default": "Alt+Shift+H"
       },
-      "description": "Show or hide hidden items"
+      "description": "__MSG_commandHidden__"
     },
     "move-now": {
       "suggested_key": {
         "default": "Alt+Shift+M"
       },
-      "description": "Move unfinished tasks to today"
+      "description": "__MSG_commandMove__"
     }
   },
   "browser_specific_settings": {

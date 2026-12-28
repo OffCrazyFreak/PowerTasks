@@ -1,0 +1,14 @@
+{
+  "extDescription": {
+    "message": "Koloruj Google Tasks według list w Google Calendar, ustawiaj priorytety, szukaj na listach i przenoś nieukończone zadania na dziś."
+  },
+  "commandColours": {
+    "message": "Włącz lub wyłącz kolory zadań"
+  },
+  "commandHidden": {
+    "message": "Pokaż lub ukryj ukryte elementy"
+  },
+  "commandMove": {
+    "message": "Przenieś nieukończone na dziś"
+  }
+}

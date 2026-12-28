@@ -1,0 +1,6 @@
+{
+  "extDescription": { "message": "Colour Google Tasks by list in Google Calendar, set priorities, search across lists and move unfinished tasks to today." },
+  "commandColours": { "message": "Turn task colours on or off" },
+  "commandHidden": { "message": "Show or hide hidden items" },
+  "commandMove": { "message": "Move unfinished tasks to today" }
+}

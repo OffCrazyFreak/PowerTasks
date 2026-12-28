@@ -1,0 +1,6 @@
+{
+  "extDescription": { "message": "Colorea Google Tasks por lista en Google Calendar, pon prioridades, busca en tus listas y pasa lo pendiente a hoy." },
+  "commandColours": { "message": "Activar o desactivar colores" },
+  "commandHidden": { "message": "Mostrar u ocultar lo oculto" },
+  "commandMove": { "message": "Pasar tareas pendientes a hoy" }
+}

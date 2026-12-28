@@ -1,0 +1,14 @@
+{
+  "extDescription": {
+    "message": "Boji Google Tasks po popisu u Google Calendar, postavi prioritete, pretraži popise i premjesti nedovršene zadatke na danas."
+  },
+  "commandColours": {
+    "message": "Uključi ili isključi boje zadataka"
+  },
+  "commandHidden": {
+    "message": "Prikaži ili sakrij skrivene stavke"
+  },
+  "commandMove": {
+    "message": "Premjesti nedovršene na danas"
+  }
+}

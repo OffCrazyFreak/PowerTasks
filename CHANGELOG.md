@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- PowerTasks speaks 16 languages: English, German, French, Spanish, Portuguese (Brazil), Japanese, Russian, Polish, Italian, Simplified and Traditional Chinese, Dutch, Turkish, Indonesian, Korean and Croatian. It follows your browser's language, and Settings > More lets you pick another.
+
 ## 0.11.2
 
 - The Side panel button in the toolbar menu now works in Opera.

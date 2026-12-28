@@ -1,0 +1,6 @@
+{
+  "extDescription": { "message": "Colora Google Tasks per elenco in Google Calendar, imposta priorità, cerca tra gli elenchi e sposta a oggi le attività in sospeso." },
+  "commandColours": { "message": "Attiva o disattiva i colori" },
+  "commandHidden": { "message": "Mostra o nascondi elementi nascosti" },
+  "commandMove": { "message": "Sposta le attività a oggi" }
+}
