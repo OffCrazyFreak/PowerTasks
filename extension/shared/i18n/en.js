@@ -38,7 +38,6 @@ export default {
   "common.apply": "Apply",
   "common.dismiss": "Dismiss",
   "common.undo": "Undo",
-  "common.none": "None",
   "common.working": "Working…",
   "common.moveToToday": "Move to today",
   "common.notDate": "That is not a date.",
@@ -68,10 +67,6 @@ export default {
   "task.useListColour": "Use the list colour",
 
   "priority.label": "Priority",
-  "priority.urgent": "Urgent",
-  "priority.high": "High",
-  "priority.medium": "Medium",
-  "priority.low": "Low",
   "priority.noneChosen": "No priority",
   "priority.mark.urgent": "Urgent priority",
   "priority.mark.high": "High priority",
@@ -358,7 +353,8 @@ export default {
   "change.notPriority": "That is not a priority.",
   "change.unknownTask": "This task is not known yet. Reload Calendar and try again.",
   "change.noDeadline": "{error} A repeating task cannot have a deadline.",
-  "change.prioritySave": "The task was added, but its priority was not saved.",
+  "change.looksSave": "The task was added, but its priority or colour was not saved.",
+  "change.deadlineSave": "The task was added, but its deadline was not saved.",
   "change.needsTitle": "A task needs a title.",
 
   "error.server": "the server answered {status}",

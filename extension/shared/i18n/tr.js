@@ -37,7 +37,6 @@ export default {
   "common.apply": "Uygula",
   "common.dismiss": "Yoksay",
   "common.undo": "Geri al",
-  "common.none": "Yok",
   "common.working": "Çalışıyor…",
   "common.moveToToday": "Bugüne taşı",
   "common.notDate": "Bu bir tarih değil.",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "Liste rengini kullan",
 
   "priority.label": "Öncelik",
-  "priority.urgent": "Acil",
-  "priority.high": "Yüksek",
-  "priority.medium": "Orta",
-  "priority.low": "Düşük",
   "priority.noneChosen": "Öncelik yok",
   "priority.mark.urgent": "Acil öncelik",
   "priority.mark.high": "Yüksek öncelik",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "Bu bir öncelik değil.",
   "change.unknownTask": "Bu görev henüz bilinmiyor. Takvim'i yenileyip tekrar dene.",
   "change.noDeadline": "{error} Tekrarlanan görevin son tarihi olamaz.",
-  "change.prioritySave": "Görev eklendi ama önceliği kaydedilmedi.",
+  "change.looksSave": "Görev eklendi ama önceliği veya rengi kaydedilmedi.",
+  "change.deadlineSave": "Görev eklendi ama son tarihi kaydedilmedi.",
   "change.needsTitle": "Göreve bir başlık gerekli.",
 
   "error.server": "sunucunun yanıtı: {status}",

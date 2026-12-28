@@ -37,7 +37,6 @@ export default {
   "common.apply": "適用",
   "common.dismiss": "閉じる",
   "common.undo": "元に戻す",
-  "common.none": "なし",
   "common.working": "処理中…",
   "common.moveToToday": "今日に移動",
   "common.notDate": "日付ではありません。",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "リストの色を使う",
 
   "priority.label": "優先度",
-  "priority.urgent": "緊急",
-  "priority.high": "高",
-  "priority.medium": "中",
-  "priority.low": "低",
   "priority.noneChosen": "優先度なし",
   "priority.mark.urgent": "優先度: 緊急",
   "priority.mark.high": "優先度: 高",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "優先度が無効です。",
   "change.unknownTask": "このタスクはまだ認識されていません。Calendar を再読み込みして、もう一度お試しください。",
   "change.noDeadline": "{error} 繰り返しタスクには期限を設定できません。",
-  "change.prioritySave": "タスクは追加されましたが、優先度は保存されませんでした。",
+  "change.looksSave": "タスクは追加されましたが、優先度または色は保存されませんでした。",
+  "change.deadlineSave": "タスクは追加されましたが、期限は保存されませんでした。",
   "change.needsTitle": "タスクにはタイトルが必要です。",
 
   "error.server": "サーバーの応答: {status}",

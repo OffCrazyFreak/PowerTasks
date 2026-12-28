@@ -37,7 +37,6 @@ export default {
   "common.apply": "Terapkan",
   "common.dismiss": "Abaikan",
   "common.undo": "Urungkan",
-  "common.none": "Tidak ada",
   "common.working": "Memproses…",
   "common.moveToToday": "Pindah ke hari ini",
   "common.notDate": "Itu bukan tanggal.",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "Pakai warna daftar",
 
   "priority.label": "Prioritas",
-  "priority.urgent": "Mendesak",
-  "priority.high": "Tinggi",
-  "priority.medium": "Sedang",
-  "priority.low": "Rendah",
   "priority.noneChosen": "Tanpa prioritas",
   "priority.mark.urgent": "Prioritas mendesak",
   "priority.mark.high": "Prioritas tinggi",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "Itu bukan prioritas.",
   "change.unknownTask": "Tugas ini belum dikenali. Muat ulang Calendar dan coba lagi.",
   "change.noDeadline": "{error} Tugas berulang tidak bisa punya tenggat.",
-  "change.prioritySave": "Tugas ditambahkan, tetapi prioritasnya tidak tersimpan.",
+  "change.looksSave": "Tugas ditambahkan, tetapi prioritas atau warnanya tidak tersimpan.",
+  "change.deadlineSave": "Tugas ditambahkan, tetapi tenggatnya tidak tersimpan.",
   "change.needsTitle": "Tugas perlu judul.",
 
   "error.server": "server menjawab {status}",

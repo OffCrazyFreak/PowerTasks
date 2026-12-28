@@ -37,7 +37,6 @@ export default {
   "common.apply": "Übernehmen",
   "common.dismiss": "Verwerfen",
   "common.undo": "Rückgängig",
-  "common.none": "Keine",
   "common.working": "Läuft…",
   "common.moveToToday": "Auf heute verschieben",
   "common.notDate": "Das ist kein Datum.",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "Listenfarbe verwenden",
 
   "priority.label": "Priorität",
-  "priority.urgent": "Dringend",
-  "priority.high": "Hoch",
-  "priority.medium": "Mittel",
-  "priority.low": "Niedrig",
   "priority.noneChosen": "Keine Priorität",
   "priority.mark.urgent": "Priorität: dringend",
   "priority.mark.high": "Hohe Priorität",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "Das ist keine Priorität.",
   "change.unknownTask": "Diese Aufgabe ist noch nicht bekannt. Lade den Kalender neu und versuche es erneut.",
   "change.noDeadline": "{error} Eine wiederholte Aufgabe kann keine Frist haben.",
-  "change.prioritySave": "Die Aufgabe wurde hinzugefügt, ihre Priorität aber nicht gespeichert.",
+  "change.looksSave": "Die Aufgabe wurde hinzugefügt, Priorität oder Farbe aber nicht gespeichert.",
+  "change.deadlineSave": "Die Aufgabe wurde hinzugefügt, ihre Frist aber nicht gespeichert.",
   "change.needsTitle": "Eine Aufgabe braucht einen Titel.",
 
   "error.server": "der Server antwortete mit {status}",

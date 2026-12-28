@@ -37,7 +37,6 @@ export default {
   "common.apply": "Aplicar",
   "common.dismiss": "Descartar",
   "common.undo": "Deshacer",
-  "common.none": "Ninguna",
   "common.working": "Procesando…",
   "common.moveToToday": "Pasar a hoy",
   "common.notDate": "Eso no es una fecha.",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "Usar el color de la lista",
 
   "priority.label": "Prioridad",
-  "priority.urgent": "Urgente",
-  "priority.high": "Alta",
-  "priority.medium": "Media",
-  "priority.low": "Baja",
   "priority.noneChosen": "Sin prioridad",
   "priority.mark.urgent": "Prioridad urgente",
   "priority.mark.high": "Prioridad alta",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "Eso no es una prioridad.",
   "change.unknownTask": "Esta tarea aún no se conoce. Recarga el calendario e inténtalo de nuevo.",
   "change.noDeadline": "{error} Una tarea repetida no puede tener fecha límite.",
-  "change.prioritySave": "Se añadió la tarea, pero no se guardó su prioridad.",
+  "change.looksSave": "Se añadió la tarea, pero no se guardó su prioridad o su color.",
+  "change.deadlineSave": "Se añadió la tarea, pero no se guardó su fecha límite.",
   "change.needsTitle": "Una tarea necesita un título.",
 
   "error.server": "el servidor respondió {status}",

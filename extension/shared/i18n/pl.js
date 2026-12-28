@@ -37,7 +37,6 @@ export default {
   "common.apply": "Zastosuj",
   "common.dismiss": "Odrzuć",
   "common.undo": "Cofnij",
-  "common.none": "Brak",
   "common.working": "Pracuję…",
   "common.moveToToday": "Przenieś na dziś",
   "common.notDate": "To nie jest data.",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "Użyj koloru listy",
 
   "priority.label": "Priorytet",
-  "priority.urgent": "Pilny",
-  "priority.high": "Wysoki",
-  "priority.medium": "Średni",
-  "priority.low": "Niski",
   "priority.noneChosen": "Bez priorytetu",
   "priority.mark.urgent": "Pilny priorytet",
   "priority.mark.high": "Wysoki priorytet",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "To nie jest priorytet.",
   "change.unknownTask": "To zadanie nie jest jeszcze znane. Odśwież Kalendarz i spróbuj ponownie.",
   "change.noDeadline": "{error} Powtarzane zadanie nie może mieć terminu.",
-  "change.prioritySave": "Zadanie dodano, ale jego priorytet się nie zapisał.",
+  "change.looksSave": "Zadanie dodano, ale priorytet lub kolor się nie zapisał.",
+  "change.deadlineSave": "Zadanie dodano, ale jego termin się nie zapisał.",
   "change.needsTitle": "Zadanie musi mieć tytuł.",
 
   "error.server": "serwer odpowiedział: {status}",

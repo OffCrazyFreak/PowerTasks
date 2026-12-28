@@ -38,6 +38,6 @@ export function setUpQuickAdd() {
     const key = `draft-${crypto.randomUUID()}`;
 
     await chrome.storage.session.set({ [key]: draftFrom(info) });
-    await chrome.windows.create({ url: chrome.runtime.getURL(`pages/add.html?draft=${key}`), type: "popup", width: 400, height: 600 });
+    await chrome.windows.create({ url: chrome.runtime.getURL(`pages/add.html?draft=${key}`), type: "popup", width: 400, height: 660 });
   });
 }

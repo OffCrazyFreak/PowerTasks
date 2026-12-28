@@ -105,7 +105,7 @@ function tabs(current) {
 }
 
 async function addTask() {
-  await chrome.windows.create({ url: chrome.runtime.getURL("pages/add.html"), type: "popup", width: 400, height: 600 });
+  await chrome.windows.create({ url: chrome.runtime.getURL("pages/add.html"), type: "popup", width: 400, height: 660 });
 }
 
 function body(overview, views) {

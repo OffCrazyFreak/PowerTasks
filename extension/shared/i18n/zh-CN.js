@@ -37,7 +37,6 @@ export default {
   "common.apply": "应用",
   "common.dismiss": "忽略",
   "common.undo": "撤消",
-  "common.none": "无",
   "common.working": "处理中…",
   "common.moveToToday": "移到今天",
   "common.notDate": "这不是日期。",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "使用列表颜色",
 
   "priority.label": "优先级",
-  "priority.urgent": "紧急",
-  "priority.high": "高",
-  "priority.medium": "中",
-  "priority.low": "低",
   "priority.noneChosen": "无优先级",
   "priority.mark.urgent": "紧急优先级",
   "priority.mark.high": "高优先级",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "这不是有效的优先级。",
   "change.unknownTask": "尚无法识别此任务。请刷新 Calendar 后重试。",
   "change.noDeadline": "{error} 重复任务不能设截止日期。",
-  "change.prioritySave": "任务已添加，但优先级未保存。",
+  "change.looksSave": "任务已添加，但优先级或颜色未保存。",
+  "change.deadlineSave": "任务已添加，但截止日期未保存。",
   "change.needsTitle": "任务需要标题。",
 
   "error.server": "服务器返回 {status}",

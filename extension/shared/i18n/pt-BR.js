@@ -37,7 +37,6 @@ export default {
   "common.apply": "Aplicar",
   "common.dismiss": "Dispensar",
   "common.undo": "Desfazer",
-  "common.none": "Nenhuma",
   "common.working": "Processando…",
   "common.moveToToday": "Mover para hoje",
   "common.notDate": "Isso não é uma data.",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "Usar a cor da lista",
 
   "priority.label": "Prioridade",
-  "priority.urgent": "Urgente",
-  "priority.high": "Alta",
-  "priority.medium": "Média",
-  "priority.low": "Baixa",
   "priority.noneChosen": "Sem prioridade",
   "priority.mark.urgent": "Prioridade urgente",
   "priority.mark.high": "Prioridade alta",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "Isso não é uma prioridade.",
   "change.unknownTask": "Esta tarefa ainda não é conhecida. Recarregue a agenda e tente de novo.",
   "change.noDeadline": "{error} Uma tarefa recorrente não pode ter prazo.",
-  "change.prioritySave": "A tarefa foi adicionada, mas a prioridade não foi salva.",
+  "change.looksSave": "A tarefa foi adicionada, mas a prioridade ou a cor não foi salva.",
+  "change.deadlineSave": "A tarefa foi adicionada, mas o prazo não foi salvo.",
   "change.needsTitle": "Uma tarefa precisa de título.",
 
   "error.server": "o servidor respondeu {status}",

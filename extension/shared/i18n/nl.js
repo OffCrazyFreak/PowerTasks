@@ -37,7 +37,6 @@ export default {
   "common.apply": "Toepassen",
   "common.dismiss": "Negeren",
   "common.undo": "Ongedaan maken",
-  "common.none": "Geen",
   "common.working": "Bezig…",
   "common.moveToToday": "Naar vandaag",
   "common.notDate": "Dat is geen datum.",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "Kleur van de lijst gebruiken",
 
   "priority.label": "Prioriteit",
-  "priority.urgent": "Dringend",
-  "priority.high": "Hoog",
-  "priority.medium": "Gemiddeld",
-  "priority.low": "Laag",
   "priority.noneChosen": "Geen prioriteit",
   "priority.mark.urgent": "Dringende prioriteit",
   "priority.mark.high": "Hoge prioriteit",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "Dat is geen prioriteit.",
   "change.unknownTask": "Deze taak is nog niet bekend. Herlaad Agenda en probeer het opnieuw.",
   "change.noDeadline": "{error} Een herhalende taak kan geen deadline hebben.",
-  "change.prioritySave": "De taak is toegevoegd, maar de prioriteit is niet opgeslagen.",
+  "change.looksSave": "De taak is toegevoegd, maar de prioriteit of kleur is niet opgeslagen.",
+  "change.deadlineSave": "De taak is toegevoegd, maar de deadline is niet opgeslagen.",
   "change.needsTitle": "Een taak heeft een titel nodig.",
 
   "error.server": "de server antwoordde {status}",

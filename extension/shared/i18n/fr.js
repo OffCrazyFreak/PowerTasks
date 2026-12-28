@@ -37,7 +37,6 @@ export default {
   "common.apply": "Appliquer",
   "common.dismiss": "Ignorer",
   "common.undo": "Annuler",
-  "common.none": "Aucune",
   "common.working": "En cours…",
   "common.moveToToday": "Reporter à aujourd’hui",
   "common.notDate": "Ce n’est pas une date.",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "Utiliser la couleur de la liste",
 
   "priority.label": "Priorité",
-  "priority.urgent": "Urgente",
-  "priority.high": "Haute",
-  "priority.medium": "Moyenne",
-  "priority.low": "Basse",
   "priority.noneChosen": "Aucune priorité",
   "priority.mark.urgent": "Priorité urgente",
   "priority.mark.high": "Priorité haute",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "Ce n’est pas une priorité.",
   "change.unknownTask": "Cette tâche n’est pas encore connue. Recharge l’agenda et réessaie.",
   "change.noDeadline": "{error} Une tâche récurrente ne peut pas avoir de date limite.",
-  "change.prioritySave": "La tâche a été ajoutée, mais sa priorité n’a pas été enregistrée.",
+  "change.looksSave": "La tâche a été ajoutée, mais sa priorité ou sa couleur n’a pas été enregistrée.",
+  "change.deadlineSave": "La tâche a été ajoutée, mais sa date limite n’a pas été enregistrée.",
   "change.needsTitle": "Une tâche a besoin d’un titre.",
 
   "error.server": "le serveur a répondu {status}",

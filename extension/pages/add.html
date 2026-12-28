@@ -10,14 +10,18 @@
   <form id="add">
     <h1 data-i18n="add.title">New task</h1>
     <fieldset disabled>
-    <label><span data-i18n="add.name">Title</span> <input placeholder="Add a title" data-i18n-placeholder="add.namePlaceholder" name="title" required maxlength="1024" autofocus></label>
-    <label><span data-i18n="add.notes">Notes</span> <textarea name="notes" rows="4" maxlength="7000"></textarea></label>
+    <label data-field="title"><span data-i18n="add.name">Title</span> <input placeholder="Add a title" data-i18n-placeholder="add.namePlaceholder" name="title" required maxlength="1024" autofocus></label>
+    <label data-field="notes"><span data-i18n="add.notes">Notes</span> <textarea name="notes" rows="4" maxlength="7000"></textarea></label>
     <label class="check" hidden><input type="checkbox" name="link" checked> <span data-i18n="add.link">Add the page link to the notes</span></label>
-    <div class="two">
-      <label><span data-i18n="add.list">List</span> <select name="list"></select></label>
-      <label><span data-i18n="add.date">Date</span> <input type="date" name="day"></label>
+    <div class="list-line">
+      <div class="control" data-field="list"><span data-i18n="add.list">List</span> <div class="slot"></div></div>
+      <div class="slot" data-field="colour"></div>
     </div>
-    <label class="priority"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4h14l-4 5 4 5H5"/></svg><span data-i18n="priority.label">Priority</span> <select name="priority"><option value="" data-i18n="common.none">None</option></select></label>
+    <div class="days">
+      <label class="control" data-field="date"><span data-i18n="add.date">Date</span></label>
+      <label class="control" data-field="deadline"><span data-i18n="details.deadline">Deadline</span></label>
+    </div>
+    <div data-field="priority"></div>
     <p role="alert" class="problem" hidden></p>
     <button type="submit" class="tonal" data-i18n="add.submit">Add task</button>
     </fieldset>
