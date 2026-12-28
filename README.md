@@ -24,7 +24,7 @@ It is a browser extension with no dependencies and no build step, plus a small s
 ## Features
 
 - **List colours**: each task list gets its own colour, and you can hide a list.
-- **Move to today**: unfinished tasks move with a preview and Undo, by hand or once a day.
+- **Move to today**: move unfinished tasks by hand with a preview, or once a day, and Undo takes it back.
 - **Priorities and deadlines**: four priority levels, deadline tags and a colour per task.
 - **Today, search and Select**: late and due tasks from every list, with bulk changes.
 - **Add from any page**: right-click a page, link or selected text.
@@ -57,8 +57,8 @@ The [guide](docs/GUIDE.md) explains each one, including your own Google client a
 </p>
 
 <p align="center">
-  <img width="66%" src="docs/screenshots/move-to-today.gif" alt="A week before and after unfinished tasks move to today">
-  <img width="32%" src="docs/screenshots/long-names.gif" alt="A long task name scrolling inside its day column">
+  <img width="100%" src="docs/screenshots/move-to-today.gif" alt="A week before and after unfinished tasks move to today">
+  <img src="docs/screenshots/long-names.gif" alt="A long task name scrolling inside its day column">
 </p>
 
 ## Install
