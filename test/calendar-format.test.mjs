@@ -76,8 +76,18 @@ test("the editor recognises native deadlines and ignores PowerTasks fields", asy
     controls[0] = control;
     assert.equal(editorControls(dialog).hasDeadline, false);
   }
-  for (const label of ["Add deadline", "Ajouter une échéance", "Dodaj rok"]) {
+  // As Calendar wrote its button in each language on 2026-12-28.
+  for (const label of ["Add deadline", "Ajouter une échéance", "Dodaj rok", "Frist hinzufügen", "Ajouter une date limite", "Añadir fecha límite",
+    "Adicionar prazo", "期限を追加", "Добавить срок", "Dodaj termin", "Aggiungi scadenza", "添加截止时间", "新增截止時間", "Deadline toevoegen",
+    "Son tarih ekle", "Tambahkan batas waktu", "마감일 추가", "Dodajte rok"]) {
     controls[0] = button(label);
     assert.deepEqual(editorControls(dialog), { save, hasDeadline: true });
+  }
+  // German "Termin" is an appointment, not a deadline.
+  controls[0] = button("Termin");
+  assert.equal(editorControls(dialog).hasDeadline, false);
+  for (const label of ["Save", "Speichern", "Enregistrer", "Guardar", "Salvar", "保存", "Сохранить", "Zapisz", "Salva", "儲存", "Opslaan", "Kaydet", "Simpan", "저장", "Spremi"]) {
+    controls[1] = button(label);
+    assert.equal(editorControls(dialog).save, controls[1], label);
   }
 });

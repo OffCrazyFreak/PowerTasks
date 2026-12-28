@@ -42,3 +42,12 @@ test("today's ended events can be kept", () => {
   assert.ok(!isOver({ day: "2026-12-24", ends: 11 * 60 }, now, { keepTodayEvents: true }));
   assert.ok(isOver({ day: "2026-12-23", ends: null }, now, { keepTodayEvents: true }));
 });
+
+// The connector words are the ones Calendar showed in each language on 2026-12-28.
+test("an end time is read in every language of Calendar", () => {
+  const texts = ["11:00 to 11:30", "11:00 bis 11:30", "De 11:00 à 11:30", "De 11:00 a 11:30", "11:00 - 11:30", "11:00～11:30", "С 11:00 до 11:30",
+    "Od 11:00 do 11:30", "Van 11:00 tot 11:30", "11:00 至 11:30", "11:00 ile 11:30 arası", "11:00 sampai 11:30", "11:00~11:30", "11:00 – 11:30"];
+
+  for (const text of texts) assert.equal(endMinutes(text), 11 * 60 + 30, text);
+  for (const text of ["下午2:00 - 下午3:30", "오후 2:00~오후 3:30", "午後2:00～3:30", "2:00 p. m. a 3:30 p. m."]) assert.equal(endMinutes(text), 15 * 60 + 30, text);
+});

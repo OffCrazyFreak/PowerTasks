@@ -55,3 +55,9 @@ test("a timed block never borrows a copy from another day", () => {
 
   assert.deepEqual(matchByTitle([{ key: "ttb_x", text: "Gym, 1 March 2026" }], known, "en"), {});
 });
+
+test("a Japanese date written with spaces still matches", () => {
+  assert.deepEqual(matchByTitle([{ key: "k", text: "Buy milk、2026年 1月 1日" }], tasks, "ja"), { k: { id: "a" } });
+  assert.deepEqual(matchByTitle([{ key: "k", text: "12:00～14:00、「Buy milk」、2026年 1月 1日" }], tasks, "ja"), { k: { id: "a" } });
+  assert.deepEqual(matchByTitle([{ key: "k", text: "11:00 - 11:30，Buy milk，2026年1月1日" }], tasks, "zh-CN"), { k: { id: "a" } });
+});

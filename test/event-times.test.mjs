@@ -31,3 +31,8 @@ test("all-day events keep their last day, and switching all-day is left alone", 
   assert.equal(judgeChange(trip, times("", "", "20261226", "20261228")), "restore");
   assert.equal(judgeChange(trip, times("10:00", "11:00")), "take");
 });
+
+test("a half of the day named before the time is read", () => {
+  for (const text of ["下午2:30", "오후 2:30", "午後2:30", "ÖS 2:30"]) assert.equal(clockMinutes(text), 14 * 60 + 30, text);
+  assert.equal(clockMinutes("上午12:15"), 15);
+});
