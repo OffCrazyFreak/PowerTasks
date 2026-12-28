@@ -1,6 +1,8 @@
 import { searchTasks } from "../../shared/task-groups.js";
 import { ask } from "../../shared/messages.js";
+import { dateField } from "../../ui/date-field.js";
 import { element } from "../../ui/dom.js";
+import { listOptions, selectField } from "../../ui/select-field.js";
 import { shortDay, taskRow } from "./task-row.js";
 import { t } from "../../shared/i18n/index.js";
 
@@ -61,19 +63,17 @@ export function createSelectView({ draw }) {
     draw();
   }
 
-  function bar({ lists, tasks }) {
+  function bar({ lists, tasks, settings }) {
     const assigned = tasks.filter(({ id, isAssigned }) => isAssigned && picked.has(id)).length;
-    const day = element("input", {
-      type: "date", min: "2000-01-01", "aria-label": t("select.date"), "data-focus": "new-day",
-      value: pending?.action === "date" ? pending.value : "",
-      // A half typed year is left alone, so a redraw does not clear the field.
-      onchange: ({ target }) => (!target.value || target.value >= "2000") && choose("date", target.value, target.value && shortDay(target.value)),
+    const day = dateField({
+      label: t("select.date"), focus: "new-day", value: pending?.action === "date" ? pending.value : "",
+      onPick: (value) => choose("date", value, value && shortDay(value)),
     });
-    const list = element("select", {
-      "aria-label": t("select.list"), "data-focus": "new-list",
-      onchange: ({ target }) => choose("list", target.value, target.selectedOptions[0].textContent),
-    }, element("option", { value: "", text: t("select.list") }),
-    ...lists.map(({ id, title }) => element("option", { value: id, text: title, selected: pending?.value === id })));
+    const list = selectField({
+      id: "new-list", label: t("select.list"), value: pending?.action === "list" ? pending.value : "",
+      options: [{ value: "", label: t("select.list") }, ...listOptions(lists, settings)],
+      onPick: (value) => choose("list", value, lists.find(({ id }) => id === value)?.title),
+    });
     const remove = element("button", {
       type: "button", class: "text danger", "data-focus": "delete", text: isDeleting ? t("select.deleteSure", { count: picked.size }) : t("select.delete"),
       onclick: (event) => {

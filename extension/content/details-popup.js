@@ -1,7 +1,8 @@
 import { editorControls, CHIP_KEY_ATTRIBUTE, DETAILS_MARK, listRow, parseChipKey, titleSquare, EVENT_CHIP, QUESTION_FIELD } from "../shared/calendar-format.js";
 import { colourFor } from "../shared/settings.js";
+import { OWN_FIELDS } from "../shared/task-fields.js";
 import { element } from "../ui/dom.js";
-import { colourButton, deadlineLine, deadlinePicker, priorityLine, priorityPicker } from "./task-fields.js";
+import { deadlineLine, EDITOR_FIELDS, priorityLine } from "./task-fields.js";
 import { createDraft, withDraft } from "./task-draft.js";
 import { locale, t } from "../shared/i18n/index.js";
 
@@ -79,12 +80,12 @@ function cardLines(task, settings) {
 }
 
 function editorLines(task, settings, { onPick, hasDeadline }) {
-  if (!settings.taskFields || task.isCopy) return [];
+  if (task.isCopy) return [];
 
   const offersDeadline = !hasDeadline && !localStorage.getItem(googleDeadline());
 
-  return [priorityPicker(settings.priorities[task.id], (value) => onPick("priority", value)),
-    offersDeadline && deadlinePicker(task.deadline, (value) => onPick("deadline", value))];
+  return [settings[OWN_FIELDS.priority] && EDITOR_FIELDS.priority(settings.priorities[task.id], (value) => onPick("priority", value)),
+    settings[OWN_FIELDS.deadline] && offersDeadline && EDITOR_FIELDS.deadline(task.deadline, (value) => onPick("deadline", value))];
 }
 
 // The colour sits beside Google's list dropdown, or on its own row where there is none.
@@ -93,10 +94,10 @@ function placeColour(dialog, found, row, task, settings, onPick) {
   const signature = [locale(), task.id, colourFor(task, settings)].join(" ");
   const host = found?.column ?? row.querySelector(".powertasks-own-colour");
 
-  if (!settings.singleTaskColours || !host) return old?.remove();
+  if (!settings[OWN_FIELDS.colour] || !host) return old?.remove();
   if (old?.dataset.task === signature && old.parentElement === host) return;
 
-  const button = colourButton(colourFor(task, settings), (value) => onPick("colour", value));
+  const button = EDITOR_FIELDS.colour(colourFor(task, settings), (value) => onPick("colour", value));
 
   button.classList.add(COLOUR);
   button.dataset.task = signature;

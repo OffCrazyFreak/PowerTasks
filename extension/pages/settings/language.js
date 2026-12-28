@@ -1,13 +1,10 @@
 import { languageName, LOCALES, t } from "../../shared/i18n/index.js";
-import { element } from "../../ui/dom.js";
+import { selectField } from "../../ui/select-field.js";
 import { settingRow } from "./setting-row.js";
 
 export function languageRow({ settings }, actions) {
-  const choices = [["auto", t("language.browser")], ...LOCALES.map((code) => [code, languageName(code)])];
-  const select = element("select", {
-    class: "field", "data-focus": "language", "aria-label": t("language.label"),
-    onchange: (event) => actions.change({ language: event.target.value }),
-  }, ...choices.map(([value, text]) => element("option", { value, text, selected: value === settings.language })));
+  const options = [["auto", t("language.browser")], ...LOCALES.map((code) => [code, languageName(code)])].map(([value, label]) => ({ value, label }));
+  const select = selectField({ id: "language", label: t("language.label"), value: settings.language, options, onPick: (language) => actions.change({ language }) });
 
   return settingRow(t("language.label"), "", select);
 }

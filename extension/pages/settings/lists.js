@@ -1,23 +1,10 @@
 import { stampLabel } from "../../shared/dates.js";
-import { createColourMenu } from "../../ui/colour-menu.js";
+import { colourPicker } from "../../ui/colour-picker.js";
 import { switchControl } from "../../ui/controls.js";
 import { element } from "../../ui/dom.js";
 import { termsLine } from "../../ui/terms-line.js";
 import { settingRow } from "./setting-row.js";
 import { t } from "../../shared/i18n/index.js";
-
-let openList = "";
-
-// Hides the menu without redrawing, which would undo what the same click just changed. Returns its list.
-export function closeListMenu() {
-  const closed = openList;
-
-  openList = "";
-  for (const menu of document.querySelectorAll("table .powertasks-menu")) menu.hidden = true;
-  for (const dot of document.querySelectorAll("table .dot")) dot.setAttribute("aria-expanded", "false");
-
-  return closed;
-}
 
 function connectionRow({ isConnected, isAccessRemoved, sync }, actions) {
   const read = sync.readAt ? t("connection.lastRead", { time: stampLabel(sync.readAt) }) : t("connection.notRead");
@@ -36,25 +23,13 @@ function connectionRow({ isConnected, isAccessRemoved, sync }, actions) {
 
 function listRow(list, settings, actions) {
   const { colour, shown, move = true } = settings.lists[list.id] ?? { shown: true };
-  const menu = createColourMenu({ id: `swatch-${list.id}`, value: colour, onPick: (next) => actions.changeList(list.id, { colour: next }) });
-  const dot = element("button", {
-    type: "button",
-    class: "dot",
-    "data-focus": `colour-${list.id}`,
-    "aria-label": t("lists.colourOf", { name: list.title }),
-    "aria-expanded": String(openList === list.id),
-    // Redrawing closes any other open menu and catches up on changes held back meanwhile.
-    onclick: () => {
-      openList = openList === list.id ? "" : list.id;
-      actions.draw();
-    },
+  const dot = colourPicker({
+    id: `colour-${list.id}`, label: t("lists.colourOf", { name: list.title }), value: colour, bare: "dot",
+    onPick: (next) => actions.changeList(list.id, { colour: next }),
   });
 
-  dot.style.background = colour ?? "";
-  menu.hidden = openList !== list.id;
-
   return element("tr", { class: shown ? "" : "off" },
-    element("td", {}, dot, menu),
+    element("td", {}, dot),
     element("td", { text: list.title }),
     element("td", {}, switchControl({
       id: `show-${list.id}`, label: t("lists.show", { name: list.title }), isOn: shown, onChange: (next) => actions.changeList(list.id, { shown: next }),

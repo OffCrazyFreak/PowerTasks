@@ -66,8 +66,6 @@ tr td:nth-child(2){transition:color .2s}
 tr.off td:nth-child(2){color:var(--dim)}
 td .dot{position:relative}
 td .dot::after{content:"";position:absolute;inset:-4px}
-td .powertasks-menu{position:absolute;top:calc(50% + 12px);left:0;z-index:1;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 16px #0004}
-td .powertasks-menu:not([hidden]){animation:enter .15s ease-out}
 main>.note{margin:0 0 16px}
 .options>.note{margin:0 0 12px}
 .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
@@ -120,8 +118,7 @@ details[open]>:not(summary){animation:enter .2s ease-out}
   td:first-child{width:48px}
   .segmented button{padding:6px 8px}
   .sub>div{padding-left:8px}
-  td .powertasks-menu{max-width:calc(100vw - 48px);grid-template-columns:repeat(8,minmax(0,1fr))}
-  td .swatch{max-width:100%;height:auto;aspect-ratio:1}
+    td .swatch{max-width:100%;height:auto;aspect-ratio:1}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.demo-tip{opacity:1}}
 .row a.tonal{text-decoration:none}

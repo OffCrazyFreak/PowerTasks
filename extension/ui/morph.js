@@ -1,5 +1,5 @@
 // Brings the page's nodes in line with freshly built ones, keeping the old nodes so changes can animate.
-const HANDLERS = ["onclick", "onchange", "oninput", "ontoggle"];
+const HANDLERS = ["onclick", "onchange", "oninput", "ontoggle", "onkeydown", "onsubmit"];
 
 function isSame(now, next) {
   return now.nodeName === next.nodeName && now.getAttribute?.("data-focus") === next.getAttribute?.("data-focus");
@@ -24,11 +24,8 @@ export function morph(container, built) {
     if (!now) container.append(wanted);
     else if (!isSame(now, wanted)) now.replaceWith(wanted);
     else if (now.nodeType === Node.ELEMENT_NODE) {
-      const value = wanted.nodeName === "SELECT" ? wanted.value : null;
-
       sync(now, wanted);
       morph(now, wanted);
-      if (value !== null) now.value = value;
     } else if (now.textContent !== wanted.textContent) now.textContent = wanted.textContent;
   }
   while (container.childNodes.length > next.length) container.lastChild.remove();

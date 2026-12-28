@@ -19,8 +19,10 @@ h2.late span{color:#d1242f}
 .box[aria-checked="true"]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 .bar{margin:8px 12px 0;padding:8px 12px;background:var(--sub);border-radius:12px}
 .bar .caution{margin-top:6px;padding:6px 8px;background:var(--warn);border-radius:8px}
-.bar div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
-.bar input,.bar select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 6px;max-width:150px}
+.bar>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.bar .powertasks-dd,.bar .powertasks-date{height:32px;background-color:var(--bg);padding-inline:10px}
+.bar .powertasks-dd{max-width:170px}
+.bar .powertasks-dd>b{margin:0}
 .danger{color:#d1242f}
 header,footer,li{display:flex;align-items:center;gap:10px}
 header{justify-content:space-between;padding:14px 16px}
@@ -50,7 +52,7 @@ footer u.idle{background:var(--dim)}
 @keyframes popup-note{from{opacity:0;transform:translateY(4px)}}
 
 html:not(.panel){background:var(--sub);overflow:auto}
-html:not(.panel) body:has(.picker[open]){min-height:360px}
+html:not(.panel) body:has(.powertasks-pop:popover-open){min-height:440px}
 /* The menu scrolls inside its own card, never beside it; 600px is the tallest a toolbar menu can be. */
 html:not(.panel) body{border-radius:22px;max-height:600px;overflow:hidden auto}
 html:not(.panel) #popup{display:flex;flex-direction:column;max-height:600px}
@@ -71,12 +73,4 @@ li button.dot:hover{outline:2px solid var(--dim);outline-offset:2px}
 .list-name::after{content:"⌄"}
 .list-name[aria-expanded=true]::after{content:"⌃"}
 .list-options{width:100%;padding:6px 0 6px 26px}
-.picker{margin:auto;border:0;border-radius:20px;background:var(--bg);color:var(--fg);width:min(330px,96%);max-height:96%;padding:10px 14px}
-.picker::backdrop{background:#0006}
-.picker header{padding:0 0 6px;gap:8px}
-.picker b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.picker .powertasks-menu{width:100%;grid-template-columns:repeat(8,minmax(0,1fr));justify-items:center;gap:8px 4px}
-.picker .powertasks-menu .swatch{max-width:100%;aspect-ratio:1;height:auto}
-.picker form{grid-column:1/-1;display:flex;justify-self:stretch;justify-content:space-between}
-.picker form input{width:9em;height:34px;background:var(--sub);padding:4px 10px;color:inherit;cursor:text;border-radius:10px;font:inherit}
-@media(prefers-reduced-motion:no-preference){.picker[open],.list-options{animation:popup-note .18s ease-out}}
+@media(prefers-reduced-motion:no-preference){.list-options{animation:popup-note .18s ease-out}}

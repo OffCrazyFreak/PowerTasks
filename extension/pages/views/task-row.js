@@ -4,8 +4,8 @@ import { daysBetween, sinceLabel } from "../../shared/dates.js";
 import { ask } from "../../shared/messages.js";
 import { priorityMark } from "../../shared/priority.js";
 import { colourFor } from "../../shared/settings.js";
+import { colourPicker } from "../../ui/colour-picker.js";
 import { element } from "../../ui/dom.js";
-import { colourDot } from "./colour-picker.js";
 import { dateLocale, t } from "../../shared/i18n/index.js";
 
 export const shortDay = (day) => new Intl.DateTimeFormat(dateLocale(), { day: "numeric", month: "short", weekday: "short", timeZone: "UTC" })
@@ -70,9 +70,9 @@ export function taskRow(task, { settings, today, actions, surface }, checkbox) {
   const link = nameLink(task, title);
   if (link && colour) link.style.setProperty("--task-colour", surface ? hoverColour(colour, surface) : colour);
 
-  const dot = settings.singleTaskColours ? colourDot({
+  const dot = settings.singleTaskColours ? colourPicker({
     id: `colour-${task.id}`, label: t("lists.colourOf", { name: title }), value: colour,
-    resetLabel: t("task.useListColour"), draw: actions.draw,
+    resetLabel: t("task.useListColour"), bare: "dot", isTyped: true,
     onPick: (next) => actions.run("setTaskColour", {
       taskId: task.id, colour: !settings.taskColours[task.id] && next === colour ? null : next,
     }),
