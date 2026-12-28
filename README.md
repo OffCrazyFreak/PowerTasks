@@ -62,7 +62,7 @@ Right-click a page, a link or selected text and choose **Add to Google Tasks**.
 
 ### Priorities and deadlines
 
-Open a task in Calendar to give it a priority (Low, Medium, High, Urgent, shown as bars) or a deadline. Use the priority dropdown and expand Task colour for the palette. PowerTasks supplies a deadline field when it cannot find Calendar’s own. Google Tasks has no priorities, so they are kept by PowerTasks and do not show in Google's own apps. A repeating task cannot have a deadline.
+Edit a task in Calendar (the pencil) to give it a priority (Low, Medium, High, Urgent, shown as bars), a colour from the button beside its list, or a deadline. What you pick shows on the task at once and is kept when you press Save; closing drops it. The details card shows only what is set. PowerTasks supplies a deadline field when it cannot find Calendar’s own. Google Tasks has no priorities, so they are kept by PowerTasks and do not show in Google's own apps. A repeating task cannot have a deadline.
 
 **Priority mark** in settings shows a priority as bars, as a coloured left edge or not at all. A task with bars leaves out the "↩" day it started unless you ask for both.
 
