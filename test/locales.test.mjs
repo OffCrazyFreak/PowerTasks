@@ -24,7 +24,8 @@ for (const code of LOCALES) {
 
     assert.deepEqual(Object.keys(catalogue), Object.keys(english));
     for (const [key, value] of Object.entries(catalogue)) {
-      assert.deepEqual(placeholders(value), placeholders(english[key]), key);
+      // Every plural form on its own, so none can lose a placeholder behind the others.
+      for (const form of forms(value)) assert.deepEqual(placeholders(form), placeholders(english[key]), key);
       for (const form of forms(value)) assert.ok(form.trim() && !/[\u2013\u2014]/.test(form), key);
       if (typeof english[key] === "object") assert.equal(typeof value, "object", key);
       // A language may pick other categories than "other" only when it has them.

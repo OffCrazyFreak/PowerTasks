@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { other: "이 페이지의 할 일 {count}개에 색이 없어요. Google Calendar가 변경됐을 수 있어요." },
   "warning.unpainted": "이 페이지의 할 일에 색을 입힐 수 없어요. Google Calendar가 변경됐을 수 있어요.",
-  "warning.noChips": "이 날짜에 할 일이 있는데 페이지에서 찾지 못했어요. Calendar 사이드바에서 할 일가 선택됐는지 확인해 주세요.",
+  "warning.noChips": "이 날짜에 할 일이 있는데 페이지에서 찾지 못했어요. Calendar 사이드바에서 '할 일'이 선택됐는지 확인해 주세요.",
 
   "change.done": { other: "할 일 {count}개 완료 처리됨" },
   "change.reopen": { other: "할 일 {count}개 다시 열림" },

@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { one: "{count} attività in questa pagina non ha colore. Google Calendar potrebbe essere cambiato.", many: "{count} di attività in questa pagina non hanno colore. Google Calendar potrebbe essere cambiato.", other: "{count} attività in questa pagina non hanno colore. Google Calendar potrebbe essere cambiato." },
   "warning.unpainted": "Impossibile colorare le attività in questa pagina. Google Calendar potrebbe essere cambiato.",
-  "warning.noChips": "Per questo giorno ci sono attività pianificate, ma nella pagina non se ne trovano. Controlla che Attività sia spuntato nella barra laterale del calendario.",
+  "warning.noChips": "Per questo giorno ci sono attività pianificate, ma nella pagina non se ne trovano. Controlla che «Attività» sia spuntato nella barra laterale del calendario.",
 
   "change.done": { one: "{count} attività segnata come completata", many: "{count} di attività segnate come completate", other: "{count} attività segnate come completate" },
   "change.reopen": { one: "{count} attività riaperta", many: "{count} di attività riaperte", other: "{count} attività riaperte" },

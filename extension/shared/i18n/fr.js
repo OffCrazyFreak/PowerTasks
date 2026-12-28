@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { one: "{count} tâche de cette page n’a pas de couleur. Google Calendar a peut-être changé.", many: "{count} de tâches de cette page n’ont pas de couleur. Google Calendar a peut-être changé.", other: "{count} tâches de cette page n’ont pas de couleur. Google Calendar a peut-être changé." },
   "warning.unpainted": "Impossible de colorer les tâches de cette page. Google Calendar a peut-être changé.",
-  "warning.noChips": "Des tâches sont prévues ce jour, mais aucune n’a été trouvée sur la page. Vérifie que Tâches est coché dans la barre latérale de l’agenda.",
+  "warning.noChips": "Des tâches sont prévues ce jour, mais aucune n’a été trouvée sur la page. Vérifie que « Tâches » est coché dans la barre latérale de l’agenda.",
 
   "change.done": { one: "{count} tâche marquée terminée", many: "{count} de tâches marquées terminées", other: "{count} tâches marquées terminées" },
   "change.reopen": { one: "{count} tâche rouverte", many: "{count} de tâches rouvertes", other: "{count} tâches rouvertes" },

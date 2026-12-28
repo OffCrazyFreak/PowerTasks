@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { other: "{count} tugas di halaman ini tidak berwarna. Google Calendar mungkin sudah berubah." },
   "warning.unpainted": "Tugas di halaman ini tidak bisa diwarnai. Google Calendar mungkin sudah berubah.",
-  "warning.noChips": "Ada tugas terjadwal di hari ini, tetapi tidak ditemukan di halaman. Pastikan Tugas dicentang di sidebar Calendar.",
+  "warning.noChips": "Ada tugas terjadwal di hari ini, tetapi tidak ditemukan di halaman. Pastikan \"Tugas\" dicentang di sidebar Calendar.",
 
   "change.done": { other: "{count} tugas ditandai selesai" },
   "change.reopen": { other: "{count} tugas dibuka lagi" },

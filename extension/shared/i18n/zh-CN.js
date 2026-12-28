@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { other: "本页有 {count} 个任务没有颜色。Google Calendar 可能已改版。" },
   "warning.unpainted": "无法为本页任务着色。Google Calendar 可能已改版。",
-  "warning.noChips": "这一天安排了任务，但页面上未找到。请检查 Calendar 侧边栏中是否勾选了 任务。",
+  "warning.noChips": "这一天安排了任务，但页面上未找到。请检查 Calendar 侧边栏中是否勾选了“任务”。",
 
   "change.done": { other: "已将 {count} 个任务标为完成" },
   "change.reopen": { other: "已重新打开 {count} 个任务" },

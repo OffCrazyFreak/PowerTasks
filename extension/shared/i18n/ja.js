@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { other: "このページの {count} 件のタスクに色がありません。Google Calendar が変更された可能性があります。" },
   "warning.unpainted": "このページのタスクを色分けできません。Google Calendar が変更された可能性があります。",
-  "warning.noChips": "この日にはタスクがありますが、ページに見つかりません。Calendar のサイドバーで タスク にチェックが入っているか確認してください。",
+  "warning.noChips": "この日にはタスクがありますが、ページに見つかりません。Calendar のサイドバーで「タスク」にチェックが入っているか確認してください。",
 
   "change.done": { other: "{count} 件のタスクを完了にしました" },
   "change.reopen": { other: "{count} 件のタスクを未完了に戻しました" },

@@ -16,7 +16,7 @@ After a refusal, check the dashboard first. To retry the latest published packag
 ## Words and languages
 
 - A sentence the extension shows goes into `extension/shared/i18n/en.js` and then into every other catalogue; `npm test` fails on a missing key, a changed `{placeholder}` or a key nothing uses.
-- A new language needs its catalogue, a line in `shared/i18n/index.js` and `extension/_locales/<code>/messages.json` (description and shortcut names, which follow the browser, not the setting).
+- A new language needs its catalogue, a line in `shared/i18n/index.js` and `extension/_locales/<code>/messages.json` (description and shortcut names, which follow the browser, not the setting). Check that `resolveLocale` picks it for its regional variants, such as `pt-PT`.
 - Keep wording a person has corrected: never regenerate a whole catalogue over it.
 
 ## Before changing these

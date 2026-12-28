@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { one: "{count} tarefa nesta página está sem cor. O Google Calendar pode ter mudado.", many: "{count} de tarefas nesta página estão sem cor. O Google Calendar pode ter mudado.", other: "{count} tarefas nesta página estão sem cor. O Google Calendar pode ter mudado." },
   "warning.unpainted": "Não dá para colorir as tarefas desta página. O Google Calendar pode ter mudado.",
-  "warning.noChips": "Há tarefas planejadas para este dia, mas nenhuma foi encontrada na página. Confira se Tarefas está marcado na barra lateral da agenda.",
+  "warning.noChips": "Há tarefas planejadas para este dia, mas nenhuma foi encontrada na página. Confira se “Tarefas” está marcado na barra lateral da agenda.",
 
   "change.done": { one: "{count} tarefa marcada como concluída", many: "{count} de tarefas marcadas como concluídas", other: "{count} tarefas marcadas como concluídas" },
   "change.reopen": { one: "{count} tarefa reaberta", many: "{count} de tarefas reabertas", other: "{count} tarefas reabertas" },

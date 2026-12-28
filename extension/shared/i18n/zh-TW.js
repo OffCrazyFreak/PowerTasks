@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { other: "本頁有 {count} 項工作沒有顏色。Google Calendar 可能已變更。" },
   "warning.unpainted": "無法為本頁工作上色。Google Calendar 可能已變更。",
-  "warning.noChips": "這天有安排工作，但頁面上找不到。請確認 Calendar 側欄已勾選 工作。",
+  "warning.noChips": "這天有安排工作，但頁面上找不到。請確認 Calendar 側欄已勾選「工作」。",
 
   "change.done": { other: "已將 {count} 項工作標示為完成" },
   "change.reopen": { other: "已重新開啟 {count} 項工作" },
