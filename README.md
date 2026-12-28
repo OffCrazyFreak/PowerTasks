@@ -8,9 +8,7 @@
 
 ## Description
 
-PowerTasks automatically colours tasks by list so you can tell work, studies and hobbies apart. Use the toolbar or side panel to find tasks, check deadlines and edit several tasks at once.
-
-The toolbar, side panel, New task window and Settings follow your browser’s light or dark theme. On narrow screens, scroll the Settings tabs sideways to reach all eight sections.
+PowerTasks colours Google Tasks by list inside Google Calendar, so you can tell work, studies and hobbies apart. A toolbar menu and side panel help you find tasks, check deadlines and edit several at once.
 
 It is a browser extension with no dependencies and no build step, plus a small sign-in server. The code is source-available under BUSL-1.1. PowerTasks is not made or endorsed by Google.
 
@@ -25,71 +23,43 @@ It is a browser extension with no dependencies and no build step, plus a small s
 
 ## Features
 
-### List colours
+- **List colours**: each task list gets its own colour, and you can hide a list.
+- **Move to today**: move unfinished tasks by hand with a preview, or once a day, and Undo takes it back.
+- **Priorities and deadlines**: four priority levels, deadline tags and a colour per task.
+- **Today, search and Select**: late and due tasks from every list, with bulk changes.
+- **Add from any page**: right-click a page, link or selected text.
+- **Side panel**: your tasks beside any website.
+- **Your way**: task styles, hiding, progress, sync and backup, keyboard shortcuts.
+- **16 languages**, in light and dark.
 
-Each Google Tasks list gets its own colour, so work, studies and home are told apart at a glance. A list can also be hidden from Calendar.
+The [guide](docs/GUIDE.md) explains each one, including your own Google client and moving tasks with the computer off.
 
-<img src="docs/screenshots/1-list-colours.png" alt="A week of tasks, each in the colour of its list: Work, Studies, Home and Hobbies" width="100%">
+## Visuals
 
-### Move to today
+<p align="center">
+  <img width="49%" src="docs/screenshots/1-list-colours.png" alt="A week of tasks, each in the colour of its list: Work, Studies, Home and Hobbies">
+  <img width="49%" src="docs/screenshots/2-move-to-today.png" alt="Five unfinished tasks moved to today, with an Undo button">
+</p>
 
-Unfinished tasks move to today from the toolbar menu, with a preview and Undo, or with Alt+Shift+M. When this browser observes a task move forward, it remembers the first scheduled day. Moving Tuesday to Thursday and then Friday keeps ↩ Tue. Returning to Tuesday or earlier clears it. Calendar shows the new date immediately when it can read the destination and checks Google Tasks after edits. If two quick moves cross the original date, this browser keeps the intermediate date locally for up to a day while it waits for Google to confirm the final date. Check its time after moving it because Google can drop the time.
+<p align="center">
+  <img width="49%" src="docs/screenshots/3-priorities.png" alt="Today's tasks sorted from Urgent to Low, each with its priority bars">
+  <img width="49%" src="docs/screenshots/4-deadlines.png" alt="Two tasks with red tags saying they are three days and one day past their deadline">
+</p>
 
-<img src="docs/screenshots/2-move-to-today.png" alt="Five unfinished tasks moved to today, with an Undo button" width="100%">
-<img src="docs/screenshots/move-to-today.gif" alt="A week before and after unfinished tasks move to today" width="100%">
+<p align="center">
+  <img width="49%" src="docs/screenshots/5-today-and-search.png" alt="The toolbar menu finding two tasks for the word plan">
+  <img width="49%" src="docs/screenshots/6-add-from-any-page.png" alt="Selected text on a page added as a task for today">
+</p>
 
-- **Daily move**: does it once a day while the browser is running, optionally not on weekends or before an hour you pick. Lists can opt out, and tasks older than 30 days (your choice) stay.
-- **Repeating tasks**: the overdue copy moves and the repeat keeps its days. You can instead restart the repeat from today, which deletes its earlier copies in Google Tasks for good (Undo cannot bring them back: it moves the task back to its old day, while the repeat keeps its new days from the restart), or leave repeating tasks alone.
+<p align="center">
+  <img width="49%" src="docs/screenshots/7-side-panel.png" alt="The side panel listing today's tasks beside a recipe">
+  <img width="49%" src="docs/screenshots/8-task-looks.png" alt="The task style setting on Outline, beside outlined tasks">
+</p>
 
-### Deadline flags
-
-An unfinished task scheduled after its deadline shows the number of days between the two dates, and Calendar's "Due:" entry takes the list colour.
-
-<img src="docs/screenshots/4-deadlines.png" alt="Two tasks with red tags saying they are three days and one day past their deadline" width="100%">
-
-### Today, search and several at once
-
-The toolbar menu opens on **Today**: late and due tasks from every list, search, and a button to add one. **Select** marks several tasks done, gives them another day or list, or deletes them, with Undo for all but deleting. **Side panel** keeps the same view beside any website.
-
-Click a task name to open it on its day in Google Calendar; a task without a date opens in Google Tasks. With single-task colours enabled, click the coloured dot to choose a colour, type a hex code or return to the list colour. In **Lists**, use the dot to recolour a list, the eye to show or hide it, and the list name to change whether unfinished tasks move.
-
-<img src="docs/screenshots/5-today-and-search.png" alt="The toolbar menu finding two tasks for the word plan" width="100%">
-<img src="docs/screenshots/7-side-panel.png" alt="The side panel listing today's tasks beside a recipe" width="100%">
-
-Right-click a page, a link or selected text and choose **Add to Google Tasks**.
-
-<img src="docs/screenshots/6-add-from-any-page.png" alt="Selected text on a page added as a task for today" width="100%">
-
-### Priorities and deadlines
-
-Edit a task in Calendar (the pencil) to give it a priority (Low, Medium, High, Urgent, shown as bars), a colour from the button beside its list, or a deadline. What you pick shows on the task at once and is kept when you press Save; closing drops it. The details card shows only what is set. PowerTasks supplies a deadline field when it cannot find Calendar’s own. Google Tasks has no priorities, so they are kept by PowerTasks and do not show in Google's own apps. A repeating task cannot have a deadline.
-
-**Priority mark** in settings shows a priority as bars, as a coloured left edge or not at all. A task with bars leaves out the "↩" day it started unless you ask for both.
-
-<img src="docs/screenshots/3-priorities.png" alt="Today's tasks sorted from Urgent to Low, each with its priority bars" width="100%">
-
-### Long names
-
-A name that does not fit scrolls under the pointer (or always, or never), and a label shows it in full.
-
-<img src="docs/screenshots/long-names.gif" alt="A long task name scrolling inside its day column">
-
-### Make it yours
-
-<img src="docs/screenshots/8-task-looks.png" alt="The task style setting on Outline, beside outlined tasks" width="100%">
-
-- **Task style**: solid, faded or outlined, with finished tasks faded and struck through.
-- **Task colour**: give a single task its own colour when you edit it in Calendar. The task changes colour at once and keeps it when you press Save. The list dropdown there shows each list's colour.
-- **Hiding**: hide finished tasks or past events.
-- **Progress**: finished tasks counted over 12 weeks, with an optional daily goal.
-- **Sync and backup**: settings synced through a hidden folder in your Google Drive if you switch it on, or exported to a file.
-- **Move button**: when something is late, Calendar's top bar offers to move it to today.
-- **Only what you use**: the move button, the priority and deadline fields on a task, right-click add and the side panel button can each be switched off, and the toolbar menu can open on Lists instead of Today.
-- **Shortcuts**: Hold Alt+Shift and press O to open PowerTasks, L to toggle colours, H to show or hide hidden items, or M to move unfinished tasks to today immediately. Browsers can keep existing shortcuts or leave a conflicting key unassigned. Check **Settings > More > Keyboard shortcuts** for your actual keys.
-- **Languages**: English, German, French, Spanish, Portuguese (Brazil), Japanese, Russian, Polish, Italian, Simplified and Traditional Chinese, Dutch, Turkish, Indonesian, Korean and Croatian. PowerTasks follows your browser's language, or the one you pick under **Settings > More**.
-- If switched on, a moved task's deadline shifts by the same days, and an event keeps its end when you change its start.
-
-PowerTasks warns you when tasks stay without a colour, and "Disconnect" takes back its Google access and clears the local task copies. Your tasks stay in Google Tasks.
+<p align="center">
+  <img width="100%" src="docs/screenshots/move-to-today.gif" alt="A week before and after unfinished tasks move to today">
+  <img src="docs/screenshots/long-names.gif" alt="A long task name scrolling inside its day column">
+</p>
 
 ## Install
 
@@ -99,44 +69,16 @@ PowerTasks warns you when tasks stay without a colour, and "Disconnect" takes ba
 
 Then press "Connect Google Tasks" in the toolbar menu and allow Google Tasks access. PowerTasks starts in open Calendar tabs when installed or updated. If a tab still has no colours after a few seconds, save any edits and reload it once. Until Google has verified the app, sign-in shows a "Google hasn't verified this app" screen and only 100 people can use it.
 
-Under **More**, use **Help** to write a review in the store you installed PowerTasks from. The link appears for Chrome Web Store and Microsoft Edge Add-ons installs.
-
-### Your own Google client (optional)
-
-Most people can skip this. Your own Google Cloud client lets you sign in directly with Google without routing sign-in through the PowerTasks server. Your account and tasks stay the same.
-
-To set it up: in Google Cloud, create a personal-mode "Web application" OAuth client with the redirect address shown in **Settings > More > Help > Advanced Google sign-in (optional)**, enable the Google Tasks API and the Google Tasks MCP API (and the Google Drive API for settings sync), enter the client ID and secret there, and press Save. Saving both fields empty goes back to one-click sign-in. After switching, reconnect Google Tasks under **Lists**.
-
-A developer can instead run `python3 -I scripts/make-config.py <downloaded client file>`.
-
-### Moving with the computer off (optional)
-
-[apps-script](apps-script/README.md) has a small script for your own Google account that moves unfinished tasks every night.
-
 ## Privacy
 
 Your tasks stay in your browser's extension storage and travel only between your browser and Google. Calendar's page scripts never receive task titles. With one-click sign-in, sign-in requests pass through our server, which adds the app's secret and stores nothing. The extension has no analytics or ads; the website counts visits without cookies, outside the EEA, the UK and Switzerland. See the [privacy policy](https://powertasks.app/privacy-policy) and [terms](https://powertasks.app/terms-of-use).
 
-## How it works
+## Documentation
 
-The background worker reads Google Tasks (changes only, everything once a day) and keeps them in `chrome.storage.local`, which page scripts cannot read. The content script gets task ids, lists, dates and finished state by message, never titles, and writes one style block for the chips on the page. Chips whose id matches no task are matched by title and day in the background. Google hands out only one copy of a repeating task, so its other copies take the list and colour of a task with the same title, when one list owns that title.
-
-Moving uses Google's Tasks MCP server (`tasksmcp.googleapis.com`), because the Tasks API cannot change a task's day without dropping its time. It has its own task and list ids, so tasks are tied to the stored ones by their web link. Daily moving is off until switched on in settings.
-
-| Folder | Content |
-|---|---|
-| `extension/background` | sign-in, reading tasks, storage, messages |
-| `extension/content` | everything that runs on the Calendar page |
-| `extension/shared` | logic without browser state, covered by tests |
-| `extension/ui`, `extension/pages` | toolbar menu, settings page and their parts |
-| `server` | the sign-in server, home page and privacy policy |
-| `apps-script` | the optional Google script that moves tasks nightly with the computer off |
-
-Everything that depends on how Calendar labels its page is in `extension/shared/calendar-format.js`, apart from the `[role="dialog"]` checks in `extension/content/details-popup.js`, and the `/agenda` address and watched attribute in `extension/content/main.js`.
-
-## Sign-in server
-
-`server/worker.js` is a Cloudflare Pages worker at `powertasks.app`. It serves the home page with its fonts, the terms of use, the privacy policy and the page shown after removal, forwards those pages from `powertasks.pages.dev`, hands Chrome's and Edge's sign-in answer back to the extension (`/oauth/callback`) and adds the app's Google secret to token requests, for people without their own client. It reads `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `ALLOWED_REDIRECTS` (comma separated redirect addresses) and stores nothing. `python3 -I server/bundle.py <name> <contact address> <output folder>/_worker.js` builds the single file to deploy; the home page's animated tour is in `server/home`, one file per scene, and needs no build of its own. Anyone can start their own Google sign-in through it under the PowerTasks name, and the user still has to allow it on Google's screen; a flood of requests can use up Cloudflare's free daily limit. `extension/shared/broker.js` points the extension at it; it answers any origin, so the manifest needs no permission for it. A client of your own takes precedence.
+- [Guide](docs/GUIDE.md): every feature and optional setup
+- [How it works](docs/HOW-IT-WORKS.md): parts of the code and the sign-in server
+- [Maintaining](docs/MAINTAINING.md): releases and upkeep
+- [Changelog](CHANGELOG.md)
 
 ## Development
 

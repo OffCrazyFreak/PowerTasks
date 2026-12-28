@@ -1,6 +1,6 @@
 # AGENTS.md
 
-PowerTasks is a browser extension (Chrome, Edge, Firefox) with no dependencies and no build step, a small Cloudflare Pages sign-in server and an optional Google Apps Script. The readme explains how it works; `docs/MAINTAINING.md` covers releases and upkeep.
+PowerTasks is a browser extension (Chrome, Edge, Firefox) with no dependencies and no build step, a small Cloudflare Pages sign-in server and an optional Google Apps Script. `docs/HOW-IT-WORKS.md` explains how it works; `docs/MAINTAINING.md` covers releases and upkeep.
 
 ## Checks
 
@@ -11,7 +11,7 @@ PowerTasks is a browser extension (Chrome, Edge, Firefox) with no dependencies a
 ## Rules
 
 - Add no dependencies.
-- Put new code that depends on Google Calendar's page in `extension/shared/calendar-format.js`; the readme lists the existing exceptions.
+- Put new code that depends on Google Calendar's page in `extension/shared/calendar-format.js`; `docs/HOW-IT-WORKS.md` lists the existing exceptions.
 - Settings and task copies outlive updates: keep old saves loading, or add a migration.
 - A new permission or host can switch the extension off for users; treat it as a release decision.
 - Change the moving rules in the extension and in `apps-script/Code.js` together.
