@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.13.0
 
 - The task's details card in Calendar shows only what is set. Priority, colour and deadline are changed when you edit the task, in dropdowns that look like Google's.
 - A new colour, priority or list shows on the task at once. It is kept when you press Save and dropped when you close the window.
