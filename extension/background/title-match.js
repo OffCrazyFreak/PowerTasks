@@ -9,7 +9,8 @@ const DATE_FORMATS = [
 ];
 
 function clean(text) {
-  return text.replace(/\s+/g, " ").trim().toLowerCase();
+  // Japanese Calendar spaces the parts of a date, which the date formatter does not.
+  return text.replace(/\s+/g, " ").replace(/(?<=[年月]) (?=\d)/g, "").trim().toLowerCase();
 }
 
 // "January 1" must not match inside "January 12", nor "Buy" inside "Buyer".
@@ -26,7 +27,8 @@ function hasWhole(text, part) {
 // The title has to be a whole part of the label, so "Call" does not match "Call mom".
 function withoutTitle(label, title) {
   const escaped = title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const segment = new RegExp(`(?<=(?:^|[,:;.])\\s*)${escaped}(?=\\s*(?:$|[,;]|\\.(?:\\s|$)))`, "gu");
+  // Japanese and Chinese separate with their own marks and put a title in corner brackets.
+  const segment = new RegExp(`(?<=(?:^|[,:;.、，：；。「])\\s*)${escaped}(?=\\s*(?:$|[,;、，；。」]|\\.(?:\\s|$)))`, "gu");
   const rest = label.replace(segment, "");
 
   return rest === label ? null : rest;

@@ -1,13 +1,16 @@
-// "14:30", "14.30", "2:30pm" or nothing for an all-day event, as minutes into the day.
+import { DAY_HALF, toMinutes } from "./calendar-format.js";
+
+const CLOCK = new RegExp(`(?:(${DAY_HALF})\\s?)?(\\d{1,2})(?:[:.](\\d{2}))?\\s*([ap])?`, "i");
+
+// "14:30", "14.30", "2:30pm", "下午2:30" or nothing for an all-day event, as minutes into the day.
 export function clockMinutes(text) {
-  const found = text.match(/(\d{1,2})(?:[:.](\d{2}))?\s*([ap])?/i);
+  const found = text.match(CLOCK);
 
   if (!found) return 0;
 
-  const [, hour, minute = "0", half] = found;
-  const hours = half ? (Number(hour) % 12) + (half.toLowerCase() === "p" ? 12 : 0) : Number(hour);
+  const [, before, hour, minute, after] = found;
 
-  return hours * 60 + Number(minute);
+  return toMinutes(hour, minute, after ?? before);
 }
 
 // A moment is Calendar's own day, "20261224", and the time as shown.

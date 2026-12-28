@@ -165,11 +165,16 @@ export function dayFromKey(dateKey) {
   return parts.map((part) => String(part).padStart(2, "0")).join("-");
 }
 
-const CLOCK = /(\d{1,2})(?::(\d{2}))?(?:\s?([ap])\.?m(?![a-z])\.?)?/.source;
-const TIME_RANGE = new RegExp(`${CLOCK}\\s*(?:–|-|to)\\s*${CLOCK}`, "i");
+// Chinese, Japanese, Korean and Turkish name the half of the day before the time.
+export const DAY_HALF = "午前|午後|上午|下午|凌晨|晚上|中午|오전|오후|ÖÖ|ÖS";
+const AFTERNOON = /^(p|午後|下午|晚上|中午|오후|ÖS)/i;
+const CLOCK = `(?:(${DAY_HALF})\\s?)?(\\d{1,2})(?::(\\d{2}))?(?:\\s?([ap])\\.?\\s?m(?![a-z])\\.?)?`;
+// What Calendar puts between two times in each of its languages.
+const UNTIL = "–|-|~|～|〜|至|до|(?<![a-z])(?:to|bis|à|a|do|tot|ile|sampai)(?![a-z])";
+const TIME_RANGE = new RegExp(`${CLOCK}\\s*(?:${UNTIL})\\s*${CLOCK}`, "i");
 
-function toMinutes(hour, minute = "0", half) {
-  const hours = half ? (Number(hour) % 12) + (half.toLowerCase() === "p" ? 12 : 0) : Number(hour);
+export function toMinutes(hour, minute = "0", half) {
+  const hours = half ? (Number(hour) % 12) + (AFTERNOON.test(half) ? 12 : 0) : Number(hour);
 
   return hours * 60 + Number(minute);
 }
@@ -180,7 +185,10 @@ export function endMinutes(text) {
 
   if (!range) return null;
 
-  const [, fromHour, fromMinute, fromHalf, hour, minute, half] = range;
+  const [, fromBefore, fromHour, fromMinute, fromAfter, before, hour, minute, after] = range;
+  const fromHalf = fromAfter ?? fromBefore;
+  // "午後2:00～3:30" names the half once, for both.
+  const half = after ?? before ?? fromBefore;
 
   // "Shifts 8-10" in a title is not a time.
   if (!minute && !half) return null;
@@ -199,8 +207,8 @@ export function isOver({ day, ends }, { today, minutes }, { keepTodayEvents = fa
 }
 
 // Google's editor and its read-only details card have different button bars.
-const SAVE = /^(save|spremi|shrani|speichern|enregistrer|guardar|salva|salvar|opslaan|zapisz|保存|저장|сохранить)$/i;
-const DEADLINE = /^(?:(?:add|edit|set|change|remove) (?:a )?)?deadline(?=$|[,:]|\s+\d)|(?<!\p{L})(rok|frist|scadenza|fecha límite|échéance|fälligkeitsdatum|data limite|termin ostateczny)(?!\p{L})|期限|마감|срок/iu;
+const SAVE = /^(save|spremi|shrani|speichern|enregistrer|guardar|salva|salvar|opslaan|zapisz|kaydet|simpan|保存|儲存|저장|сохранить)$/i;
+const DEADLINE = /^(?:(?:add|edit|set|change|remove) (?:a )?)?deadline(?=$|[,:]|\s+\d)|(?<!\p{L})(rok|frist|scadenza|fecha límite|échéance|date limite|fälligkeitsdatum|data limite|prazo|termin ostateczny|son tarih|batas waktu)(?!\p{L})|^(dodaj|edytuj|usuń|zmień) termin(?!\p{L})|^deadline (toevoegen|bewerken|verwijderen|wijzigen)|期限|截止时间|截止時間|마감|срок/iu;
 
 export function editorControls(dialog) {
   let save;
