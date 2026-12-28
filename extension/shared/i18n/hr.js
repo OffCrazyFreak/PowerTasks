@@ -71,6 +71,7 @@ export default {
   "priority.high": "Visok",
   "priority.medium": "Srednji",
   "priority.low": "Nizak",
+  "priority.noneChosen": "Bez prioriteta",
   "priority.mark.urgent": "Hitan prioritet",
   "priority.mark.high": "Visok prioritet",
   "priority.mark.medium": "Srednji prioritet",

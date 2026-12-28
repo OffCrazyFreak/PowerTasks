@@ -71,6 +71,7 @@ export default {
   "priority.high": "Tinggi",
   "priority.medium": "Sedang",
   "priority.low": "Rendah",
+  "priority.noneChosen": "Tanpa prioritas",
   "priority.mark.urgent": "Prioritas mendesak",
   "priority.mark.high": "Prioritas tinggi",
   "priority.mark.medium": "Prioritas sedang",

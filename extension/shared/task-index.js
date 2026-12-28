@@ -13,6 +13,8 @@ export function taskForChip(key, tasksByForm) {
 // A borrowed copy lends its list and colour; its state belongs to another day.
 function titleTask(found, byId) {
   const task = byId.get(found?.id);
+  // A remembered chip has no task left, only the list it was in.
+  if (!task && found?.list) return { id: "", list: found.list, due: "", done: false, deadline: "", since: "", isCopy: true };
 
   return task && found.isCopy ? { ...task, done: false, deadline: "", since: "", isCopy: true } : task;
 }

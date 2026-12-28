@@ -7,6 +7,7 @@ import { retry } from "../shared/retry.js";
 import { indexTasks, resolveChips, taskForChip } from "../shared/task-index.js";
 import { warningFor } from "../shared/warning.js";
 import { createDetailsPopup } from "./details-popup.js";
+import { withDraft } from "./task-draft.js";
 import { createMoveButton } from "./move-button.js";
 import { keepEventEnd } from "./keep-end.js";
 import { createNameScroll } from "./name-scroll.js";
@@ -81,11 +82,27 @@ function reconcileEdit() {
   }, 250);
 }
 
-const updatePopup = createDetailsPopup({
+// The list is left to Google, which has just saved it.
+function saveDraft(id, { colour, priority, deadline }) {
+  if (colour !== undefined) ask("setTaskColour", { taskId: id, colour }).catch(() => {});
+  if (priority !== undefined) ask("setPriority", { id, priority }).catch(() => {});
+  if (deadline !== undefined) ask("setDeadline", { id, day: deadline }).catch(() => {});
+}
+
+let isDrawQueued = false;
+
+const popup = createDetailsPopup({
   signal,
-  onPick: (taskId, colour) => ask("setTaskColour", { taskId, colour }).catch(() => {}),
-  onPriority: (id, priority) => ask("setPriority", { id, priority }).catch(() => {}),
-  onDeadline: (id, day) => ask("setDeadline", { id, day }),
+  save: saveDraft,
+  // Picked during a draw, so drawn once that one is done.
+  onPreview: () => {
+    if (isDrawQueued) return;
+    isDrawQueued = true;
+    queueMicrotask(() => {
+      isDrawQueued = false;
+      render(true);
+    });
+  },
   onClose: reconcileEdit,
 });
 
@@ -107,10 +124,10 @@ function render(isForced = false) {
   const surface = surfaceColour();
   const labels = chips.map(chipText);
   const days = chips.map(chip => chip.kind === "deadline" ? "" : scheduledDay(chip.element));
-  const signature = JSON.stringify([locale(), pathname, dayKey(new Date()), surface, chips.map(({ key }) => key), labels, days]);
+  const signature = JSON.stringify([locale(), pathname, dayKey(new Date()), surface, chips.map(({ key }) => key), labels, days, popup.draft.current]);
   unknown.invalidate(chips, labels);
 
-  updatePopup({ settings: data.settings, findTask: (key, id) => {
+  popup.update({ settings: data.settings, findTask: (key, id) => {
     if (id) return byId.get(id);
 
     const found = unknown.byTitle.get(key);
@@ -152,7 +169,18 @@ function render(isForced = false) {
   const today = dayKey(new Date());
   const view = viewedDay(pathname, today);
   const isSchedule = chips.some(isScheduleChip);
-  const css = buildCss({ matched, settings: data.settings, today, surface, isSchedule });
+  // What is picked in the editor shows on the page before it is saved.
+  let { settings } = data;
+  const drawnTasks = new Map(matched);
+
+  for (const [key, task] of matched) {
+    const next = withDraft(task, data.settings, popup.draft.current);
+
+    if (next.task === task) continue;
+    drawnTasks.set(key, next.task);
+    settings = next.settings;
+  }
+  const css = buildCss({ matched: drawnTasks, settings, today, surface, isSchedule });
   const lost = isOtherAccount ? [] : unknown.lostAmong(unmatched);
 
   if (colours.textContent !== css) colours.textContent = css;
@@ -198,6 +226,7 @@ function use(next) {
     if (!task?.due || task.done || confirmed) earlierDays.delete(id);
   }
   tooltips.update();
+  popup.draft.settle(byId.get(popup.draft.sentId), next.settings);
   render(true);
   moveButton.update();
   unknown.rematch();

@@ -71,6 +71,7 @@ export default {
   "priority.high": "높음",
   "priority.medium": "보통",
   "priority.low": "낮음",
+  "priority.noneChosen": "우선순위 없음",
   "priority.mark.urgent": "긴급 우선순위",
   "priority.mark.high": "높은 우선순위",
   "priority.mark.medium": "보통 우선순위",

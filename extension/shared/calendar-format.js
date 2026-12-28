@@ -228,3 +228,37 @@ export function editorControls(dialog) {
   }
   return { save, hasDeadline };
 }
+
+// The task list dropdown of the editor. Each option's value is the list's API id decoded; the default list's is "~default".
+const LIST_OPTION = '[role="listbox"] [role="option"][data-value]';
+const DEFAULT_LIST = "~default";
+
+export const listValue = (listId) => (decodeId(listId).endsWith(":0:0") ? DEFAULT_LIST : decodeId(listId));
+export const listIdFor = (value, listIds) => listIds.find((id) => listValue(id) === value);
+export const listOption = (listId) => `${LIST_OPTION}[data-value=${quote(listValue(listId))}]`;
+
+// The editor's list row: the row itself, the column its dropdown sits in, and the list picked now.
+export function listRow(dialog, listIds) {
+  const option = [...dialog.querySelectorAll(`${LIST_OPTION}[aria-selected="true"]`)]
+    .find((node) => listIdFor(node.dataset.value, listIds));
+
+  if (!option) return null;
+
+  for (let row = option.parentElement; row && row !== dialog; row = row.parentElement) {
+    const [icon, column] = row.children;
+
+    if (column?.querySelector('[role="combobox"]') && icon.querySelector("i,svg")) {
+      return { row, column, list: listIdFor(option.dataset.value, listIds) };
+    }
+  }
+
+  return null;
+}
+
+// The small colour square beside the title of a task's details card.
+export function titleSquare(dialog) {
+  const heading = dialog.querySelector('[role="heading"]');
+
+  return [...dialog.querySelectorAll('div[style*="background-color"]:empty')]
+    .find((node) => node.offsetWidth <= 20 && heading && node.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING);
+}

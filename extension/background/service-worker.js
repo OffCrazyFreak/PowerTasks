@@ -12,6 +12,7 @@ import { readLate } from "./late-count.js";
 import { syncSettings } from "./drive-sync.js";
 import { syncTasks } from "./sync.js";
 import { matchByTitle } from "./title-match.js";
+import { withRemembered } from "./chip-memory.js";
 import { dismissMoveError, readMoveState } from "./move-state.js";
 import { moveIfDue, moveNow, undoMove } from "./mover.js";
 import { setLocale, t } from "../shared/i18n/index.js";
@@ -48,7 +49,7 @@ async function refresh() {
 async function matchChips({ chips, language }) {
   const { tasks } = await readCache();
 
-  return matchByTitle(chips, tasks, language);
+  return withRemembered(chips, matchByTitle(chips, tasks, language), tasks);
 }
 
 async function setTaskColour({ taskId, colour }) {

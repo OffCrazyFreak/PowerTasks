@@ -1,4 +1,4 @@
-import { chipSelector, EVENT_ONLY, FILL, LINE, parseChipKey, TITLE_CONTENT, TITLE_BOX } from "./calendar-format.js";
+import { chipSelector, EVENT_ONLY, FILL, LINE, listOption, parseChipKey, TITLE_CONTENT, TITLE_BOX } from "./calendar-format.js";
 import { dimTextOn, mix, strongestTextOn, textOn } from "./colours.js";
 import { daysBetween, sinceLabel } from "./dates.js";
 import { PRIORITIES, priorityMarkUrl } from "./priority.js";
@@ -144,6 +144,11 @@ function titleRule(selector) {
     + `mask-image:linear-gradient(90deg,transparent,#000 var(--powertasks-fade,0px),#000 calc(100% - 14px),transparent)}}}`;
 }
 
+// Each list's colour beside its name in the editor's dropdown.
+export function listDots(lists) {
+  return Object.entries(lists).map(([id, { colour }]) => `${listOption(id)}::after{content:"";order:-1;flex:none;width:12px;height:12px;border-radius:50%;margin-inline-end:12px;background:${colour}}`).join("\n");
+}
+
 // `matched` maps the chip ids on the page to their tasks, so the rules stay small with thousands of tasks.
 export function buildCss({ matched, settings, today, surface, isSchedule = false }) {
   if (!settings.enabled) return "";
@@ -162,6 +167,7 @@ export function buildCss({ matched, settings, today, surface, isSchedule = false
   rules.push(...late.map(([days, keys]) => lateRule(chipSelector(keys), { days, look: settings.lateStyle, surface, isSchedule })));
   if (!isSchedule) rules.push(...ranked.map(([priority, keys]) => priorityRule(chipSelector(keys), priority, settings.priorityMark)));
   if (!isSchedule) rules.push(...due.map(([colour, keys]) => dueRule(chipSelector(keys), colour)));
+  rules.push(listDots(settings.lists));
   if (hidden.length) rules.push(`${chipSelector(hidden)}{display:none!important}`);
 
   return rules.join("\n");

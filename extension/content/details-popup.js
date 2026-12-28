@@ -1,12 +1,14 @@
-import { editorControls, CHIP_KEY_ATTRIBUTE, DETAILS_MARK, parseChipKey, EVENT_CHIP, QUESTION_FIELD } from "../shared/calendar-format.js";
+import { editorControls, CHIP_KEY_ATTRIBUTE, DETAILS_MARK, listRow, parseChipKey, titleSquare, EVENT_CHIP, QUESTION_FIELD } from "../shared/calendar-format.js";
 import { colourFor } from "../shared/settings.js";
-import { createColourMenu } from "../ui/colour-menu.js";
 import { element } from "../ui/dom.js";
-import { taskFields } from "./task-fields.js";
+import { colourButton, deadlineLine, deadlinePicker, priorityLine, priorityPicker } from "./task-fields.js";
+import { createDraft, withDraft } from "./task-draft.js";
 import { locale, t } from "../shared/i18n/index.js";
 
 const ROW = "powertasks-row";
 const COPY_MARK = "data-powertasks-copy";
+const COLOUR = "powertasks-colour";
+const SQUARE = "data-powertasks-square";
 const CLICK_AGE = 5000;
 
 const isQuestion = (dialog) => Boolean(dialog.querySelector(QUESTION_FIELD));
@@ -54,46 +56,58 @@ function forget(dialog) {
   dialog.removeAttribute(DETAILS_MARK);
   dialog.removeAttribute(COPY_MARK);
   dialog.querySelector(`.${ROW}`)?.remove();
+  dialog.querySelector(`.${COLOUR}`)?.remove();
+  dialog.querySelector(`[${SQUARE}]`)?.removeAttribute(SQUARE);
 }
 
 function forgetAll() {
   document.querySelectorAll(`[${DETAILS_MARK}]`).forEach(forget);
 }
 
-function colourPicker(task, colour, onPick) {
-  const dot = element("i");
-  const menu = createColourMenu({ id: "details", value: colour, resetLabel: t("task.useListColour"), onPick: (next) => onPick(task.id, next) });
-  const toggle = element("button", {
-    type: "button",
-    "aria-expanded": "false",
-    onclick: () => {
-      menu.hidden = !menu.hidden;
-      toggle.setAttribute("aria-expanded", String(!menu.hidden));
-    },
-  }, dot, element("span", { text: t("details.colour") }));
+// Calendar hides its own deadline on repeating tasks, so once it has been seen ours is never offered.
+const GOOGLE_DEADLINE = "powertasks-google-deadline";
 
-  dot.style.background = colour ?? "";
-  menu.hidden = true;
+// The details card only shows what is set; the editor is where it is changed.
+function cardLines(task, settings) {
+  if (!settings.taskFields || task.isCopy) return [];
 
-  return [toggle, menu];
+  const priority = settings.priorities[task.id];
+
+  return [priority && priorityLine(priority), task.deadline && !localStorage.getItem(GOOGLE_DEADLINE) && deadlineLine(task.deadline)];
 }
 
-function buildRow(task, settings, handlers, signature) {
-  const colour = colourFor(task, settings);
-  const row = element("div", { class: ROW, "data-task": signature },
-    settings.taskFields && !task.isCopy && taskFields(task, settings.priorities[task.id], handlers),
-    ...(settings.singleTaskColours ? colourPicker(task, colour, handlers.onPick) : []));
+function editorLines(task, settings, { onPick, hasDeadline }) {
+  if (!settings.taskFields || task.isCopy) return [];
 
-  // Calendar's own shortcuts must not take what is typed here; Escape still closes the box.
-  row.onkeydown = (event) => event.key !== "Escape" && event.stopPropagation();
+  const offersDeadline = !hasDeadline && !localStorage.getItem(GOOGLE_DEADLINE);
 
-  return row;
+  return [priorityPicker(settings.priorities[task.id], (value) => onPick("priority", value)),
+    offersDeadline && deadlinePicker(task.deadline, (value) => onPick("deadline", value))];
 }
 
-export function createDetailsPopup({ signal, onPick, onPriority, onDeadline, onClose }) {
+// The colour sits beside Google's list dropdown, or on its own row where there is none.
+function placeColour(dialog, found, row, task, settings, onPick) {
+  const old = dialog.querySelector(`.${COLOUR}`);
+  const signature = [locale(), task.id, colourFor(task, settings)].join(" ");
+  const host = found?.column ?? row.querySelector(".powertasks-own-colour");
+
+  if (!settings.singleTaskColours || !host) return old?.remove();
+  if (old?.dataset.task === signature && old.parentElement === host) return;
+
+  const button = colourButton(colourFor(task, settings), (value) => onPick("colour", value));
+
+  button.classList.add(COLOUR);
+  button.dataset.task = signature;
+  old?.remove();
+  found?.column.classList.add("powertasks-beside");
+  host.append(button);
+}
+
+export function createDetailsPopup({ signal, save: saveDraft, onPreview, onClose }) {
   let clicked = null;
   let openCount = 0;
-
+  let saveButton = null;
+  const draft = createDraft({ save: saveDraft, onChange: onPreview });
   function noteClick(event) {
     const target = event.target.closest?.(`[${CHIP_KEY_ATTRIBUTE}]`);
 
@@ -117,15 +131,29 @@ export function createDetailsPopup({ signal, onPick, onPriority, onDeadline, onC
     return own ?? (clicked && Date.now() - clicked.at < CLICK_AGE ? clicked.key : null);
   }
 
+  // Google's Save keeps the picks; closing any other way drops them.
+  function noteSave(event) {
+    if (saveButton?.contains(event.target)) draft.noteSave(true);
+    else if (event.target.closest?.('[role="dialog"] button') && !event.target.closest(`.${ROW},.${COLOUR}`)) draft.noteSave(false);
+  }
+
   document.addEventListener("click", noteClick, { capture: true, signal });
+  document.addEventListener("click", noteSave, { capture: true, signal });
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") draft.noteSave(false);
+    // Enter in the title field saves as the button does.
+    if (event.key === "Enter" && event.target.matches?.('[role="dialog"] input[type="text"]:not([role="combobox"])')) draft.noteSave(true);
+  }, { capture: true, signal });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") noteClick(event);
   }, { capture: true, signal });
 
-  return function update({ settings, findTask }) {
+  function update({ settings, findTask }) {
     // A dialog that lists chips is "+N more", not the details of one task.
     const dialogs = [...document.querySelectorAll('[role="dialog"]')].filter((dialog) => !dialog.querySelector(EVENT_CHIP));
+    const listIds = Object.keys(settings.lists);
     let count = 0;
+    let isEditing = false;
 
     for (const dialog of dialogs) {
       if (!isVisible(dialog) || isQuestion(dialog)) {
@@ -137,41 +165,75 @@ export function createDetailsPopup({ signal, onPick, onPriority, onDeadline, onC
       const byKey = findTask(key);
       const marked = byKey ?? findTask(null, dialog.getAttribute(DETAILS_MARK));
       // Once the click is forgotten, the box itself remembers that it shows a copy.
-      const task = marked && !byKey && dialog.hasAttribute(COPY_MARK) ? { ...marked, isCopy: true } : marked;
-      const row = dialog.querySelector(`.${ROW}`);
+      const stored = marked && !byKey && dialog.hasAttribute(COPY_MARK) ? { ...marked, isCopy: true } : marked;
 
-      if (!task || !settings.enabled) {
-        row?.remove();
+      if (!stored || !settings.enabled) {
+        forget(dialog);
         continue;
       }
 
-      const colour = settings.singleTaskColours ? colourFor(task, settings) : "";
       const { save, hasDeadline } = editorControls(dialog);
-      const signature = [locale(), hasDeadline, task.id, task.isCopy, settings.taskFields, colour, settings.priorities[task.id], task.deadline].join(" ");
+      const found = save ? listRow(dialog, listIds) : null;
+
+      if (save) {
+        const values = draft.start(stored.id);
+
+        isEditing = true;
+        saveButton = save;
+        if (hasDeadline) localStorage.setItem(GOOGLE_DEADLINE, "1");
+        // Google's own dropdown says which list the task is going to.
+        if (found) {
+          const list = found.list === stored.list ? undefined : found.list;
+
+          if (values.list !== list) draft.set("list", list);
+        }
+      }
+
+      const { task, settings: shown } = withDraft(stored, settings, draft.current);
+      const colour = colourFor(task, shown);
+      const signature = [locale(), Boolean(save), Boolean(found), hasDeadline, task.id, task.isCopy, shown.taskFields, shown.singleTaskColours, colour, shown.priorities[task.id], task.deadline].join(" ");
+      let row = dialog.querySelector(`.${ROW}`);
 
       count += 1;
       dialog.setAttribute(DETAILS_MARK, task.id);
       dialog.toggleAttribute(COPY_MARK, Boolean(task.isCopy));
-      // With everything in it switched off there is no row, but closing the box still counts.
-      if (!(settings.singleTaskColours || (settings.taskFields && !task.isCopy))) {
+
+      if (row?.dataset.task !== signature) {
+        const focused = dialog.contains(document.activeElement) ? document.activeElement.dataset.focus : undefined;
+        const lines = save
+          ? [!found && shown.singleTaskColours && element("div", { class: "powertasks-line powertasks-own-colour" }, element("span")),
+            ...editorLines(task, shown, { onPick: (field, value) => draft.set(field, value), hasDeadline })]
+          : cardLines(task, shown);
+        const next = element("div", { class: `${ROW}${save ? " powertasks-editor" : ""}`, "data-task": signature }, ...lines);
+
+        // Calendar's own shortcuts must not take what is typed here; Escape still closes the box.
+        next.onkeydown = (event) => event.key !== "Escape" && event.stopPropagation();
         row?.remove();
-        continue;
-      }
-      if (row?.dataset.task === signature) {
-        insertIntoCard(dialog, row, save);
-        continue;
+        row = next;
+        // Keeps focus inside the box, so Escape still closes it.
+        if (focused !== undefined) queueMicrotask(() => dialog.querySelector(`[data-focus="${focused}"],[data-focus="${focused.split("-")[0]}"]`)?.focus());
       }
 
-      const focused = row?.contains(document.activeElement) ? document.activeElement.dataset.focus ?? "" : null;
-      const next = buildRow(task, settings, { onPick, onPriority, onDeadline, hasDeadline }, signature);
+      if (found) {
+        if (found.row.nextElementSibling !== row) found.row.after(row);
+      } else insertIntoCard(dialog, row, save);
+      if (save) placeColour(dialog, found, row, task, shown, (field, value) => draft.set(field, value));
 
-      row?.remove();
-      insertIntoCard(dialog, next, save);
-      // Keeps focus inside the box, so Escape still closes it.
-      if (focused !== null) (next.querySelector(`[data-focus="${focused}"]`) ?? next.querySelector("select,button"))?.focus();
+      const square = !save && titleSquare(dialog);
+
+      if (square && colour) {
+        square.setAttribute(SQUARE, "");
+        dialog.style.setProperty("--powertasks-colour", colour);
+      }
     }
 
+    if (!isEditing) {
+      saveButton = null;
+      draft.close();
+    }
     if (count < openCount) onClose();
     openCount = count;
-  };
+  }
+
+  return { update, draft };
 }
