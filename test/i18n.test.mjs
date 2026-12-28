@@ -14,6 +14,8 @@ test("a browser language we lack falls back to the closest one", () => {
 
   for (const [given, expected] of cases) assert.equal(resolveLocale("auto", [given], ALL), expected, given);
   assert.equal(resolveLocale("auto", ["sv", "de-AT"], ALL), "de");
+  // A named script counts before the region.
+  assert.equal(resolveLocale("auto", ["zh-Hans-HK"], ALL), "zh-CN");
   assert.equal(resolveLocale("hr", ["de"], ALL), "hr");
   assert.equal(resolveLocale("xx", ["de"], ALL), "de");
 });

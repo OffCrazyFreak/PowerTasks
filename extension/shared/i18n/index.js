@@ -38,7 +38,8 @@ function closest(language, available) {
   const [primary, ...rest] = String(language).replaceAll("_", "-").split("-");
   const name = primary.toLowerCase();
   // Chinese is split by script, which the region usually stands for.
-  const isTraditional = name === "zh" && rest.some((part) => ["hant", "tw", "hk", "mo"].includes(part.toLowerCase()));
+  const tags = rest.map((part) => part.toLowerCase());
+  const isTraditional = name === "zh" && !tags.includes("hans") && tags.some((part) => ["hant", "tw", "hk", "mo"].includes(part));
   const wanted = name === "zh" ? [isTraditional ? "zh-TW" : "zh-CN"] : name === "pt" ? ["pt-BR"] : [[name, ...rest].join("-"), name];
 
   return wanted.find((code) => available.includes(code));

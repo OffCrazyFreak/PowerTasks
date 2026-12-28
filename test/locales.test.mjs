@@ -20,7 +20,10 @@ test("every language has a catalogue and browser messages", () => {
 for (const code of LOCALES) {
   test(`${code} matches English`, async () => {
     const catalogue = await load(code);
-    const categories = new Intl.PluralRules(code).resolvedOptions().pluralCategories;
+    const rules = new Intl.PluralRules(code);
+    // The forms whole numbers up to a few hundred can reach, which every plural text must carry.
+    const needed = new Set(Array.from({ length: 200 }, (_, count) => rules.select(count)));
+    const categories = rules.resolvedOptions().pluralCategories;
 
     assert.deepEqual(Object.keys(catalogue), Object.keys(english));
     for (const [key, value] of Object.entries(catalogue)) {
@@ -29,7 +32,7 @@ for (const code of LOCALES) {
       for (const form of forms(value)) assert.ok(form.trim() && !/[\u2013\u2014]/.test(form), key);
       if (typeof english[key] === "object") assert.equal(typeof value, "object", key);
       // A language may pick other categories than "other" only when it has them.
-      if (typeof value === "object") assert.ok("other" in value && Object.keys(value).every((form) => categories.includes(form)), key);
+      if (typeof value === "object") assert.ok([...needed, "other"].every((form) => form in value) && Object.keys(value).every((form) => categories.includes(form)), key);
       // These end up inside a CSS string on Calendar.
       if (key.startsWith("chip.") || key === "task.since") assert.doesNotMatch(forms(value).join(""), /["\\]/, key);
     }
