@@ -1,0 +1,6 @@
+{
+  "extDescription": { "message": "Colore Google Tasks par liste dans Google Calendar, définis des priorités, cherche et reporte les tâches non finies à ce jour." },
+  "commandColours": { "message": "Activer/désactiver les couleurs" },
+  "commandHidden": { "message": "Afficher/masquer le masqué" },
+  "commandMove": { "message": "Reporter les tâches à aujourd’hui" }
+}

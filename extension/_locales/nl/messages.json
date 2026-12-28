@@ -1,0 +1,14 @@
+{
+  "extDescription": {
+    "message": "Kleur Google Tasks per lijst in Google Calendar, stel prioriteiten in, zoek in lijsten en zet onvoltooide taken op vandaag."
+  },
+  "commandColours": {
+    "message": "Taakkleuren aan of uit"
+  },
+  "commandHidden": {
+    "message": "Verborgen items tonen of verbergen"
+  },
+  "commandMove": {
+    "message": "Onvoltooide taken naar vandaag"
+  }
+}

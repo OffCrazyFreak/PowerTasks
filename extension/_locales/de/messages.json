@@ -1,0 +1,6 @@
+{
+  "extDescription": { "message": "Google Tasks in Google Calendar nach Liste färben, Prioritäten setzen, Listen durchsuchen und Offenes auf heute verschieben." },
+  "commandColours": { "message": "Aufgabenfarben ein oder aus" },
+  "commandHidden": { "message": "Ausgeblendetes zeigen/ausblenden" },
+  "commandMove": { "message": "Offene Aufgaben auf heute" }
+}

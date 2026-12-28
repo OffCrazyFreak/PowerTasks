@@ -1,0 +1,14 @@
+{
+  "extDescription": {
+    "message": "Google Calendar'da Google Tasks'i listeye göre renklendir, öncelik ver, listelerde ara ve bitmemiş görevleri bugüne taşı."
+  },
+  "commandColours": {
+    "message": "Görev renklerini aç veya kapat"
+  },
+  "commandHidden": {
+    "message": "Gizli öğeleri göster veya gizle"
+  },
+  "commandMove": {
+    "message": "Bitmemiş görevleri bugüne taşı"
+  }
+}

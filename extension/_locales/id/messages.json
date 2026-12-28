@@ -1,0 +1,6 @@
+{
+  "extDescription": { "message": "Warnai Google Tasks per daftar di Google Calendar, atur prioritas, cari di semua daftar, pindahkan tugas tersisa ke hari ini." },
+  "commandColours": { "message": "Aktif/nonaktifkan warna tugas" },
+  "commandHidden": { "message": "Tampil/sembunyikan item" },
+  "commandMove": { "message": "Pindahkan tugas ke hari ini" }
+}

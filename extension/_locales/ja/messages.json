@@ -1,0 +1,6 @@
+{
+  "extDescription": { "message": "Google Calendar で Google Tasks をリストごとに色分け。優先度の設定、全リスト検索、未完了タスクを今日へ移動。" },
+  "commandColours": { "message": "タスクの色のオン/オフ" },
+  "commandHidden": { "message": "非表示の項目の表示/非表示" },
+  "commandMove": { "message": "未完了タスクを今日に移動" }
+}

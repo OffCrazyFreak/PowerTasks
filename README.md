@@ -86,6 +86,7 @@ A name that does not fit scrolls under the pointer (or always, or never), and a 
 - **Move button**: when something is late, Calendar's top bar offers to move it to today.
 - **Only what you use**: the move button, the priority and deadline fields on a task, right-click add and the side panel button can each be switched off, and the toolbar menu can open on Lists instead of Today.
 - **Shortcuts**: Hold Alt+Shift and press O to open PowerTasks, L to toggle colours, H to show or hide hidden items, or M to move unfinished tasks to today immediately. Browsers can keep existing shortcuts or leave a conflicting key unassigned. Check **Settings > More > Keyboard shortcuts** for your actual keys.
+- **Languages**: English, German, French, Spanish, Portuguese (Brazil), Japanese, Russian, Polish, Italian, Simplified and Traditional Chinese, Dutch, Turkish, Indonesian, Korean and Croatian. PowerTasks follows your browser's language, or the one you pick under **Settings > More**.
 - If switched on, a moved task's deadline shifts by the same days, and an event keeps its end when you change its start.
 
 PowerTasks warns you when tasks stay without a colour, and "Disconnect" takes back its Google access and clears the local task copies. Your tasks stay in Google Tasks.

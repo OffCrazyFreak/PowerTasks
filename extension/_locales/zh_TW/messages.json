@@ -1,0 +1,6 @@
+{
+  "extDescription": { "message": "在 Google Calendar 中依清單為 Google Tasks 上色、設定優先順序、跨清單搜尋，並將未完成工作移到今天。" },
+  "commandColours": { "message": "開啟或關閉工作顏色" },
+  "commandHidden": { "message": "顯示或隱藏隱藏項目" },
+  "commandMove": { "message": "將未完成工作移到今天" }
+}

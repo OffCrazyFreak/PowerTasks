@@ -1,0 +1,14 @@
+{
+  "extDescription": {
+    "message": "Цвета Google Tasks по спискам в Google Calendar, приоритеты, поиск по спискам и перенос невыполненных задач на сегодня."
+  },
+  "commandColours": {
+    "message": "Вкл. или выкл. цвета задач"
+  },
+  "commandHidden": {
+    "message": "Показать или скрыть скрытое"
+  },
+  "commandMove": {
+    "message": "Перенести невыполненные на сегодня"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "extDescription": { "message": "Google Calendar에서 Google Tasks를 목록별 색으로 표시하고, 우선순위 설정, 전체 검색, 미완료 할 일을 오늘로 옮겨요." },
+  "commandColours": { "message": "할 일 색상 켜기/끄기" },
+  "commandHidden": { "message": "숨긴 항목 표시/숨기기" },
+  "commandMove": { "message": "미완료 할 일 오늘로 이동" }
+}

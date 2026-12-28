@@ -1,7 +1,22 @@
 // One catalogue per language, loaded together so t() can answer at once and the picker can override the browser.
+import de from "./de.js";
 import en from "./en.js";
+import es from "./es.js";
+import fr from "./fr.js";
+import hr from "./hr.js";
+import id from "./id.js";
+import it from "./it.js";
+import ja from "./ja.js";
+import ko from "./ko.js";
+import nl from "./nl.js";
+import pl from "./pl.js";
+import ptBR from "./pt-BR.js";
+import ru from "./ru.js";
+import tr from "./tr.js";
+import zhCN from "./zh-CN.js";
+import zhTW from "./zh-TW.js";
 
-const CATALOGUES = { en };
+const CATALOGUES = { en, de, fr, es, "pt-BR": ptBR, ja, ru, pl, it, "zh-CN": zhCN, "zh-TW": zhTW, nl, tr, id, ko, hr };
 
 export const LOCALES = Object.keys(CATALOGUES);
 
