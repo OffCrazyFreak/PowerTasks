@@ -15,6 +15,7 @@ import { matchByTitle } from "./title-match.js";
 import { dismissMoveError, readMoveState } from "./move-state.js";
 import { moveIfDue, moveNow, undoMove } from "./mover.js";
 import { setLocale, t } from "../shared/i18n/index.js";
+import { siteUrl } from "../shared/site.js";
 
 // The refresh token must never be readable from a page script.
 // Firefox has no access levels; only this extension's own scripts can reach its storage there.
@@ -102,7 +103,9 @@ const pageHandlers = {
 
 // Messages the background writes, such as errors, use the chosen language too.
 // A failed read must not leave every message waiting on a rejected promise.
-const applyLanguage = () => readSettings().then(({ language }) => setLocale(language)).catch(() => {});
+// Removing the extension cannot sign out or stop the nightly script, so the page says how, in the chosen language.
+const applyLanguage = () => readSettings().then(({ language }) => setLocale(language)).catch(() => {})
+  .then(() => chrome.runtime.setUninstallURL(siteUrl("/uninstalled")));
 let languageSet = applyLanguage();
 
 function handlerFor(type, sender) {
@@ -170,8 +173,6 @@ async function scheduleDailyMove() {
 
 chrome.alarms.onAlarm.addListener(({ name }) => name === DAILY && tryDailyMove());
 chrome.runtime.onStartup.addListener(tryDailyMove);
-// Removing the extension cannot sign out or stop the nightly script, so the page says how.
-chrome.runtime.setUninstallURL("https://powertasks.app/uninstalled");
 // A new version may keep more about each task than the old one stored.
 chrome.runtime.onInstalled.addListener(({ reason }) => {
   attachCalendarTabs(reason).catch(() => {});

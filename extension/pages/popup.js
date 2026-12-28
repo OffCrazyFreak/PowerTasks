@@ -16,6 +16,7 @@ import { createSelectView } from "./views/select.js";
 import { searchView, todayView } from "./views/today.js";
 import { applyPage } from "../shared/i18n/apply-page.js";
 import { setLocale, t, tNodes } from "../shared/i18n/index.js";
+import { siteUrl } from "../shared/site.js";
 
 const TABS = ["today", "lists", "select"];
 const isPanel = new URLSearchParams(location.search).has("panel");
@@ -35,7 +36,7 @@ function note(text, label, onclick, kind = "") {
 }
 
 function termsNote() {
-  const terms = element("a", { href: "https://powertasks.app/terms-of-use", target: "_blank", rel: "noreferrer", text: t("popup.termsLink") });
+  const terms = element("a", { href: siteUrl("/terms-of-use"), target: "_blank", rel: "noreferrer", text: t("popup.termsLink") });
 
   return element("div", { class: "note", role: "status" }, element("p", {}, ...tNodes("popup.newTerms", { terms })),
     element("button", { type: "button", class: "text", "data-focus": "terms", text: t("popup.ok"), onclick: () => actions.run("dismissTerms") }));

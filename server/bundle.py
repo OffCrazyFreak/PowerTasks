@@ -53,6 +53,9 @@ def main(name, contact, output):
     assert "</" + "script" not in parts["script"].lower()
     assets = {address: base64.b64encode(file.read_bytes()).decode() for address, file in ASSETS.items()}
     worker = joined(HERE / "worker.js", set())
+    translations = {file.stem: json.loads(file.read_text()) for file in sorted((HERE / "locales").glob("*.json"))}
+    # Before the rest is filled in: the page script carries its own empty copy of this line.
+    worker = fill(worker, "const TRANSLATIONS = {};", f"const TRANSLATIONS = {json.dumps(translations)};")
     # The name and address are filled in only here, so they never enter the repository.
     worker = fill(fill(worker, "CONTROLLER-NAME-TO-BE-SET", inside(name)), "CONTACT-ADDRESS-TO-BE-SET", inside(contact))
     worker = fill(worker, 'const PARTS = { style: "", script: "" };', f"const PARTS = {json.dumps(parts)};")

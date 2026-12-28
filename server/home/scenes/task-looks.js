@@ -2,13 +2,14 @@ import { chipsAt, layout, travel } from "../layout.js";
 import { add, at, fade, INK, LIGHT, pointer, popIn, spotOf } from "../parts.js";
 import { TASKS } from "../tasks.js";
 import { EASE } from "../timeline.js";
+import { say } from "../../words.js";
 
-const STYLES = ["Solid", "Faded", "Outline"];
+const STYLES = [say("Solid"), say("Faded"), say("Outline")];
 const [FADED, OUTLINE, HIDE] = [950, 2000, 3100];
 
 function controls({ width, isPhone }) {
-  const node = add(`abs looks${isPhone ? " flat" : ""}`, `<h4>Task style</h4><div class="choice"><i></i>${STYLES.map((style) => `<span>${style}</span>`).join("")}</div>
-<div class="switch-row"><span>Hide finished tasks</span><div class="switch"><i></i></div></div>`);
+  const node = add(`abs looks${isPhone ? " flat" : ""}`, `<h4>${say("Task style")}</h4><div class="choice"><i></i>${STYLES.map((style) => `<span>${style}</span>`).join("")}</div>
+<div class="switch-row"><span>${say("Hide finished tasks")}</span><div class="switch"><i></i></div></div>`);
 
   node.style.width = `${isPhone ? width : width * 0.41}px`;
 
@@ -27,9 +28,9 @@ function restyle(timeline, node) {
 }
 
 export const taskLooks = {
-  name: "Task looks",
-  title: "Choose how tasks look",
-  text: "Solid, faded or outlined. Finished ones can fade, or hide.",
+  name: say("Task looks"),
+  title: say("Choose how tasks look"),
+  text: say("Solid, faded or outlined. Finished ones can fade, or hide."),
   build(timeline, box) {
     const { looks, openLooks, lookHeight } = layout(box);
     const card = controls(box);

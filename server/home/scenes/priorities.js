@@ -2,6 +2,7 @@ import { chipsAt, layout, travel } from "../layout.js";
 import { add, fade, popIn, signal } from "../parts.js";
 import { BY_PRIORITY, BY_TIME, LEVELS, TASKS } from "../tasks.js";
 import { EASE } from "../timeline.js";
+import { say } from "../../words.js";
 
 function raiseBars(timeline, tag, rank, start) {
   [...tag.children].slice(0, rank + 1).forEach((bar, index) => {
@@ -10,12 +11,12 @@ function raiseBars(timeline, tag, rank, start) {
 }
 
 export const priorities = {
-  name: "Priorities",
-  title: "Four levels of priority",
-  text: "Set one when you open a task. Today's list puts urgent ones first.",
+  name: say("Priorities"),
+  title: say("Four levels of priority"),
+  text: say("Set one when you open a task. Today's list puts urgent ones first."),
   build(timeline, box) {
     const { moved, rows, ranked, chipHeight, rowHeight } = layout(box);
-    const heading = add("abs big", "Today");
+    const heading = add("abs big", say("Today"));
     const start = Object.fromEntries(BY_TIME.map((id) => [id, moved[id]]));
     const chips = chipsAt(start, chipHeight, (id) => ({ tail: `<span class="tail"><span class="level">${LEVELS[TASKS[id].rank][0]}</span>${signal()}</span>` }));
 

@@ -1,9 +1,24 @@
 // PowerTasks' sign-in server: adds the app's Google secret to a token request and passes the answer back.
 // It stores nothing and logs nothing.
-import { HOME_PAGE } from "./home.js";
-import { SITE, PRIVACY_PAGE, TERMS_PAGE, UNINSTALLED_PAGE } from "./legal.js";
+import { homePage } from "./home.js";
+import { privacyPage, SITE, termsPage, uninstalledPage } from "./legal.js";
+import { addressPrefix, offered, speak } from "./words.js";
 
-const PAGES = { "/": HOME_PAGE, "/privacy-policy": PRIVACY_PAGE, "/terms-of-use": TERMS_PAGE, "/uninstalled": UNINSTALLED_PAGE };
+const PAGES = { "/": homePage, "/privacy-policy": privacyPage, "/terms-of-use": termsPage, "/uninstalled": uninstalledPage };
+// Every page in every language: "/de/terms-of-use" is the terms in German.
+const ADDRESSES = new Map(offered().flatMap((language) => Object.keys(PAGES).map((path) => [`${addressPrefix(language)}${path}`, { language, path }])));
+const written = new Map();
+
+function writtenPage(address) {
+  if (!written.has(address)) {
+    const { language, path } = ADDRESSES.get(address);
+
+    speak(language);
+    written.set(address, PAGES[path]());
+  }
+
+  return written.get(address);
+}
 
 // Filled in by bundle.py with the icon, share picture, browser logos and fonts, as the server is one file.
 const ASSETS = {};
@@ -11,7 +26,7 @@ const TYPES = { png: "image/png", ico: "image/png", woff2: "font/woff2", svg: "i
 const LEGACY = { "/privacy": "/privacy-policy", "/terms": "/terms-of-use" };
 const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${Object.keys(PAGES).filter((path) => path !== "/uninstalled").map((path) => `  <url><loc>${SITE}${path}</loc></url>`).join("\n")}
+${[...ADDRESSES].filter(([, { path }]) => path !== "/uninstalled").map(([address]) => `  <url><loc>${SITE}${address}</loc></url>`).join("\n")}
 </urlset>`;
 
 const GOOGLE = "https://oauth2.googleapis.com/token";
@@ -82,11 +97,12 @@ export default {
     if (Object.hasOwn(LEGACY, pathname)) return Response.redirect(`${SITE}${LEGACY[pathname]}${url.search}`, 301);
     if (pathname === "/sitemap.xml") return new Response(SITEMAP, { headers: { "Content-Type": "application/xml; charset=utf-8" } });
     if (pathname === "/robots.txt") return new Response(`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-    if (Object.hasOwn(PAGES, pathname)) {
+    if (ADDRESSES.has(`${pathname}/`)) return Response.redirect(`${SITE}${pathname}/${url.search}`, 301);
+    if (ADDRESSES.has(pathname)) {
       // Only the pages move: older extensions still sign in through the pages.dev address.
       if (url.hostname === "powertasks.pages.dev") return Response.redirect(`${SITE}${pathname}${url.search}`, 301);
 
-      return new Response(PAGES[pathname], { headers: { "Content-Type": "text/html; charset=utf-8" } });
+      return new Response(writtenPage(pathname), { headers: { "Content-Type": "text/html; charset=utf-8" } });
     }
 
     if (Object.hasOwn(ASSETS, pathname)) {

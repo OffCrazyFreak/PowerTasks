@@ -15,3 +15,4 @@ h1+p+p{border-left:3px solid var(--accent);padding-left:17px;margin-top:24px}
 h1+p+p strong,main a,nav a[aria-current]{color:var(--accent)}
 p+p,ul,ul+p,li+li{margin-top:12px}
 ul{padding-left:1.25em}
+.language{min-height:44px;margin-top:30px;border:0;background:var(--bg);color:var(--dim);font:inherit;font-size:15px;cursor:pointer}

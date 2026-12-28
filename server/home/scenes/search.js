@@ -3,8 +3,10 @@ import { add, at, fade, INK, LIGHT, popIn, signal, stage, taskTail } from "../pa
 import { BY_PRIORITY, TASKS } from "../tasks.js";
 import { menuTop, PLACEHOLDER } from "../tasks-menu.js";
 import { EASE } from "../timeline.js";
+import { say } from "../../words.js";
 
-const WORD = "plan";
+// Typed into the search box, so it must be part of a translated task name.
+const WORD = say("plan");
 const letter = (index) => 1500 + index * 240;
 // Search covers every list and day: open tasks by day, finished ones last.
 const SEARCHED = [...BY_PRIORITY, "sprint", "bills"];
@@ -22,7 +24,7 @@ function menuSpots({ width, height, isPhone }) {
 // A coloured task becomes a row of the menu: its colour draws back into a dot.
 function turnIntoRow(timeline, node, id, start) {
   const { rank } = TASKS[id];
-  const day = { sprint: "tomorrow", bills: "done" }[id] ?? "today";
+  const day = say({ sprint: "tomorrow", bills: "done" }[id] ?? "today");
   const end = add("tail row-end", `${rank === undefined ? "" : signal(rank)}<span>${day}</span>`, node);
 
   node.style.background = "none";
@@ -50,17 +52,17 @@ function filter(timeline, node, id, row, firstPlace) {
 }
 
 export const search = {
-  name: "Search",
-  title: "Today and search, in one place",
-  text: "Search across lists and open linked tasks in Google Tasks.",
+  name: say("Search"),
+  title: say("Today and search, in one place"),
+  text: say("Search across lists and open linked tasks in Google Tasks."),
   build(timeline, box) {
     const { flagged, rowHeight } = layout(box);
     const { menuWidth, left, top, step, row } = menuSpots(box);
     const last = letter(WORD.length - 1);
-    const menu = add(`abs tasks-menu${box.isPhone ? " short" : ""}`, menuTop('<span class="open-panel">Side panel</span>'));
+    const menu = add(`abs tasks-menu${box.isPhone ? " short" : ""}`, menuTop(`<span class="open-panel">${say("Side panel")}</span>`));
     const query = menu.querySelector(".menu-search span");
-    const heading = add("abs menu-heading", "Today");
-    const found = add("abs menu-heading", "2 tasks in all lists");
+    const heading = add("abs menu-heading", say("Today"));
+    const found = add("abs menu-heading", say("{count} tasks in all lists", { count: 2 }));
     const chips = chipsAt(flagged, rowHeight, taskTail);
     const height = step - 4;
     const rowFont = box.isPhone ? "14px" : "15px";
@@ -73,7 +75,7 @@ export const search = {
     timeline.step(letter(0), 240 * WORD.length, (share) => {
       query.style.color = share > 0 ? LIGHT : "";
       query.textContent = share > 0 ? WORD.slice(0, Math.min(WORD.length, Math.floor(share * WORD.length) + 1)) : PLACEHOLDER;
-      found.textContent = `${foundBy(Math.max(1, Math.min(WORD.length, Math.floor(share * WORD.length) + 1))).length} tasks in all lists`;
+      found.textContent = say("{count} tasks in all lists", { count: foundBy(Math.max(1, Math.min(WORD.length, Math.floor(share * WORD.length) + 1))).length });
     });
 
     BY_PRIORITY.forEach((id, index) => {
