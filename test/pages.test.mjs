@@ -4,25 +4,41 @@ import { test } from "node:test";
 import { createActions } from "../extension/pages/actions.js";
 import { latestOnly } from "../extension/pages/latest.js";
 import { retry } from "../extension/shared/retry.js";
+import { redraw } from "../extension/ui/controls.js";
 
-test("a background change redraws only for shown data and with no picker open", () => {
+test("a background change redraws only for shown data", () => {
   let listener;
-  let isPickerOpen = false;
   let draws = 0;
 
   globalThis.chrome = { storage: { onChanged: { addListener: (added) => { listener = added; } } } };
-  globalThis.document = { querySelector: () => (isPickerOpen ? {} : null) };
   createActions({ draw: () => { draws += 1; }, showError() {} });
 
   listener({ somethingElse: {} }, "local");
   listener({ tasks: {} }, "session");
-  isPickerOpen = true;
-  listener({ tasks: {} }, "local");
   assert.equal(draws, 0);
 
-  isPickerOpen = false;
   listener({ sync: {} }, "local");
   assert.equal(draws, 1);
+});
+
+test("a redraw waits for an open menu to close, and keeps only the newest", () => {
+  let isOpen = true;
+  let close;
+  const container = {
+    querySelector: () => (isOpen ? { addEventListener: (name, listener) => { close = listener; } } : null),
+    cloneNode: () => ({ append: (...nodes) => drawn.push(...nodes), childNodes: [] }),
+    childNodes: [],
+  };
+  const drawn = [];
+
+  globalThis.document = {};
+  redraw(container, "older");
+  redraw(container, "newer");
+  assert.deepEqual(drawn, []);
+
+  isOpen = false;
+  close();
+  assert.deepEqual(drawn, ["newer"]);
 });
 
 test("an older redraw that finishes late is dropped", async () => {

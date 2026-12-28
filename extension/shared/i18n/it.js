@@ -37,7 +37,6 @@ export default {
   "common.apply": "Applica",
   "common.dismiss": "Ignora",
   "common.undo": "Annulla",
-  "common.none": "Nessuna",
   "common.working": "In corso…",
   "common.moveToToday": "Sposta a oggi",
   "common.notDate": "Non è una data.",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "Usa il colore dell’elenco",
 
   "priority.label": "Priorità",
-  "priority.urgent": "Urgente",
-  "priority.high": "Alta",
-  "priority.medium": "Media",
-  "priority.low": "Bassa",
   "priority.noneChosen": "Nessuna priorità",
   "priority.mark.urgent": "Priorità urgente",
   "priority.mark.high": "Priorità alta",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "Non è una priorità.",
   "change.unknownTask": "Questa attività non è ancora nota. Ricarica il calendario e riprova.",
   "change.noDeadline": "{error} Un’attività ripetuta non può avere una scadenza.",
-  "change.prioritySave": "L’attività è stata aggiunta, ma la priorità non è stata salvata.",
+  "change.looksSave": "L’attività è stata aggiunta, ma la priorità o il colore non sono stati salvati.",
+  "change.deadlineSave": "L’attività è stata aggiunta, ma la scadenza non è stata salvata.",
   "change.needsTitle": "Un’attività ha bisogno di un titolo.",
 
   "error.server": "il server ha risposto {status}",

@@ -37,7 +37,6 @@ export default {
   "common.apply": "적용",
   "common.dismiss": "닫기",
   "common.undo": "실행취소",
-  "common.none": "없음",
   "common.working": "처리 중…",
   "common.moveToToday": "오늘로 이동",
   "common.notDate": "날짜가 아니에요.",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "목록 색상 사용",
 
   "priority.label": "우선순위",
-  "priority.urgent": "긴급",
-  "priority.high": "높음",
-  "priority.medium": "보통",
-  "priority.low": "낮음",
   "priority.noneChosen": "우선순위 없음",
   "priority.mark.urgent": "긴급 우선순위",
   "priority.mark.high": "높은 우선순위",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "올바른 우선순위가 아니에요.",
   "change.unknownTask": "아직 알 수 없는 할 일이에요. Calendar를 새로고침하고 다시 시도해 주세요.",
   "change.noDeadline": "{error} 반복 할 일에는 기한을 설정할 수 없어요.",
-  "change.prioritySave": "할 일은 추가됐지만 우선순위는 저장되지 않았어요.",
+  "change.looksSave": "할 일은 추가됐지만 우선순위나 색상은 저장되지 않았어요.",
+  "change.deadlineSave": "할 일은 추가됐지만 기한은 저장되지 않았어요.",
   "change.needsTitle": "할 일에는 제목이 필요해요.",
 
   "error.server": "서버 응답: {status}",

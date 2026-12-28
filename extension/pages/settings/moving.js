@@ -1,6 +1,7 @@
 import { CHOICES, isNumberFor, NUMBERS } from "../../shared/settings.js";
 import { segmented } from "../../ui/controls.js";
 import { element } from "../../ui/dom.js";
+import { selectField } from "../../ui/select-field.js";
 import { chip, sampleColours } from "./preview.js";
 import { settingRow, subRows, toggleRow } from "./setting-row.js";
 import { dateLocale, t } from "../../shared/i18n/index.js";
@@ -11,8 +12,11 @@ export function movingSection(overview, actions) {
   const toggle = (...row) => toggleRow(overview, actions, ...row);
   const { settings } = overview;
   const [first, last] = NUMBERS.moveHour;
-  const hour = element("select", { class: "field", "data-focus": "moveHour", "aria-label": t("moving.notBefore"), onchange: (event) => actions.change({ moveHour: Number(event.target.value) }) },
-    ...Array.from({ length: last - first + 1 }, (_, value) => element("option", { value: String(value), selected: value === settings.moveHour, text: clock(value) })));
+  const hour = selectField({
+    id: "moveHour", label: t("moving.notBefore"), value: settings.moveHour,
+    options: Array.from({ length: last - first + 1 }, (_, value) => ({ value, label: clock(value) })),
+    onPick: (moveHour) => actions.change({ moveHour }),
+  });
   const age = element("input", {
     type: "number", class: "field", min: NUMBERS.maxAge[0], max: NUMBERS.maxAge[1], value: String(settings.maxAge),
     "data-focus": "maxAge", "aria-label": t("moving.days"),

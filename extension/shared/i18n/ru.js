@@ -37,7 +37,6 @@ export default {
   "common.apply": "Применить",
   "common.dismiss": "Скрыть",
   "common.undo": "Отменить",
-  "common.none": "Нет",
   "common.working": "Выполняется…",
   "common.moveToToday": "Перенести на сегодня",
   "common.notDate": "Это не дата.",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "Цвет списка",
 
   "priority.label": "Приоритет",
-  "priority.urgent": "Срочный",
-  "priority.high": "Высокий",
-  "priority.medium": "Средний",
-  "priority.low": "Низкий",
   "priority.noneChosen": "Без приоритета",
   "priority.mark.urgent": "Срочный приоритет",
   "priority.mark.high": "Высокий приоритет",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "Это не приоритет.",
   "change.unknownTask": "Эта задача пока неизвестна. Обнови Календарь и попробуй снова.",
   "change.noDeadline": "{error} У повторяющейся задачи не может быть срока.",
-  "change.prioritySave": "Задача добавлена, но приоритет не сохранился.",
+  "change.looksSave": "Задача добавлена, но приоритет или цвет не сохранился.",
+  "change.deadlineSave": "Задача добавлена, но срок не сохранился.",
   "change.needsTitle": "Задаче нужно название.",
 
   "error.server": "сервер ответил: {status}",

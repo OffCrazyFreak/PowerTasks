@@ -20,6 +20,9 @@ let isOffline = false;
 // Times the tool server holds, by task.
 let times = {};
 
+// Google refuses a change to a task.
+let isRefused = false;
+
 globalThis.fetch = async (url, { method = "GET", body } = {}) => {
   if (url.includes("tasksmcp")) {
     const found = remote.map(({ id }) => ({ id, link: `https://tasks.google.com/task/w${id}`, ...(times[id] && { scheduledTime: times[id] }) }));
@@ -33,10 +36,10 @@ globalThis.fetch = async (url, { method = "GET", body } = {}) => {
   }
   writes.push([method, new URL(url).pathname.split("/").at(-1), body && JSON.parse(body)]);
 
-  return { ok: true, status: 200, json: async () => ({}) };
+  return { ok: !(isRefused && method === "PATCH"), status: 200, json: async () => ({ id: "new" }) };
 };
 
-const { changeTasks, undoChanges } = await import("../extension/background/task-actions.js");
+const { changeTasks, createTask, undoChanges } = await import("../extension/background/task-actions.js");
 const onGoogle = (days) => Object.entries(days).map(([id, due]) => ({ id, title: tasks[id].title, ...(due && { due: `${due}T00:00:00.000Z` }), webViewLink: `https://tasks.google.com/task/w${id}` }));
 
 test("giving an undated task a day can be undone, unless it was changed again", async () => {
@@ -81,4 +84,24 @@ test("a task given a time since keeps its day when the change is undone", async 
 
   assert.deepEqual(writes, []);
   assert.match(session.lastChange.text, /has a time now/);
+});
+
+test("a new task keeps its deadline, colour and priority", async () => {
+  writes.length = 0;
+  const answer = await createTask({ title: "New", list: "1", day: "2026-12-26", deadline: "2026-12-30", colour: "#8e24aa", priority: "high" });
+
+  assert.deepEqual(answer, { warning: "" });
+  assert.deepEqual(writes, [
+    ["POST", "tasks", { title: "New", notes: "", due: "2026-12-26T00:00:00.000Z" }],
+    ["PATCH", "new", { deadline: { date: { year: 2026, month: 12, day: 30 } } }],
+  ]);
+  assert.equal(local.settings.taskColours.new, "#8e24aa");
+  assert.equal(local.settings.priorities.new, "high");
+});
+
+test("a refused deadline warns, as the task is there already", async () => {
+  isRefused = true;
+  const { warning } = await createTask({ title: "New", list: "1", deadline: "2026-12-30" });
+
+  assert.match(warning, /deadline was not saved/);
 });

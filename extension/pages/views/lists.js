@@ -1,7 +1,7 @@
+import { colourPicker } from "../../ui/colour-picker.js";
 import { element } from "../../ui/dom.js";
 import { switchControl } from "../../ui/controls.js";
 import { eyeIcon } from "../eye-icon.js";
-import { colourDot } from "./colour-picker.js";
 import { t } from "../../shared/i18n/index.js";
 
 let expanded = "";
@@ -9,9 +9,9 @@ let expanded = "";
 function listRow(list, settings, actions) {
   const { colour, shown, move = true } = settings.lists[list.id] ?? { shown: true };
   const open = expanded === list.id;
-  const dot = colourDot({
-    id: `list-${list.id}`, label: t("lists.colourOf", { name: list.title }), value: colour,
-    onPick: (next) => actions.changeList(list.id, { colour: next }), draw: actions.draw,
+  const dot = colourPicker({
+    id: `list-${list.id}`, label: t("lists.colourOf", { name: list.title }), value: colour, bare: "dot", isTyped: true,
+    onPick: (next) => actions.changeList(list.id, { colour: next }),
   });
   const eye = element("button", {
     type: "button", class: "eye", "data-focus": `eye-${list.id}`,

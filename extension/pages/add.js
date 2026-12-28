@@ -1,15 +1,15 @@
 import { askToSendLink } from "../shared/data-consent.js";
-import { dayKey } from "../shared/dates.js";
 import { ask } from "../shared/messages.js";
-import { PRIORITIES } from "../shared/priority.js";
-import { element } from "../ui/dom.js";
+import { addUiStyles } from "../ui/styles.js";
+import { createTaskFields } from "./add-fields.js";
 import { applyPage } from "../shared/i18n/apply-page.js";
 import { setLocale, t } from "../shared/i18n/index.js";
 
 const form = document.getElementById("add");
-const { title, notes, link, list, day, priority } = form.elements;
+const { title, notes, link } = form.elements;
 const problem = form.querySelector(".problem");
 let draft = {};
+let readPicks;
 
 function fail(message) {
   problem.textContent = message;
@@ -29,9 +29,7 @@ async function fill() {
   title.value = draft.title ?? "";
   notes.value = draft.notes ?? "";
   link.closest("label").hidden = !draft.link;
-  list.append(...lists.map((entry) => element("option", { value: entry.id, text: entry.title })));
-  priority.append(...Object.keys(PRIORITIES).map((value) => element("option", { value, text: t(`priority.${value}`) })));
-  day.value = dayKey(new Date());
+  readPicks = createTaskFields(form, { lists, settings });
   if (!isConnected) return fail(t("add.connectFirst"));
   form.querySelector("fieldset").disabled = false;
   title.focus();
@@ -40,7 +38,7 @@ async function fill() {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const button = form.querySelector("button");
+  const button = form.querySelector('button[type="submit"]');
   // Firefox asks only straight from the click, before anything is awaited.
   const mayLink = draft.link && link.checked ? askToSendLink() : Promise.resolve(false);
 
@@ -51,7 +49,7 @@ form.addEventListener("submit", async (event) => {
     // Google keeps 8192 characters, and cutting would break the link at the end.
     if (withLink.length > 8192) throw new Error(t("add.tooLong"));
 
-    const { warning } = await ask("createTask", { title: title.value, notes: withLink, list: list.value, day: day.value, priority: priority.value });
+    const { warning } = await ask("createTask", { title: title.value, notes: withLink, ...readPicks() });
 
     // The button stays off: the task is there already.
     if (warning) return fail(warning);
@@ -62,4 +60,5 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
+addUiStyles();
 fill().catch((error) => fail(error.message));

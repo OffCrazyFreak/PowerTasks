@@ -8,6 +8,14 @@ PowerTasks is a browser extension (Chrome, Edge, Firefox) with no dependencies a
 - `npx web-ext lint --source-dir extension`
 - The undefined-name check in `.github/workflows/ci.yml`
 
+## Same thing in several places
+
+Change the twins together:
+
+- Task forms: the New task window (`extension/pages/add*`) and Calendar's editor (`extension/content/task-fields.js`); declare fields in `extension/shared/task-fields.js`.
+- Selects, colour pickers, priority and date fields: build them only in `extension/ui/`, used by every surface.
+- Pictures and words: the website tour drawings (`server/home/scenes`), store listings (`docs/store-listing*`), screenshots (`docs/screenshots`), locales (extension and `server/locales`), and the project and profile READMEs.
+
 ## Rules
 
 - Add no dependencies.

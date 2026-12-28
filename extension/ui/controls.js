@@ -25,8 +25,28 @@ export function segmented({ id, label, options, value, onChange, labels = {} }) 
   return element("div", { class: "segmented", role: "group", "aria-label": label }, ...buttons);
 }
 
+// The newest redraw held back by each open menu.
+const waiting = new WeakMap();
+
+// Redrawing would move or close an open menu, so it happens once the menu has closed.
+function holdBack(menu, container, children) {
+  if (!waiting.has(menu)) {
+    menu.addEventListener("toggle", () => {
+      const latest = waiting.get(menu);
+
+      waiting.delete(menu);
+      redraw(container, ...latest);
+    }, { once: true });
+  }
+  waiting.set(menu, children);
+}
+
 // Nodes are kept where they can be, so focus stays and changes can animate.
 export function redraw(container, ...children) {
+  const open = container.querySelector(":popover-open");
+
+  if (open) return holdBack(open, container, children);
+
   const { dataset } = document.activeElement ?? {};
   const built = container.cloneNode(false);
 

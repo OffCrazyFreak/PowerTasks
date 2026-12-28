@@ -37,7 +37,6 @@ export default {
   "common.apply": "套用",
   "common.dismiss": "忽略",
   "common.undo": "復原",
-  "common.none": "無",
   "common.working": "處理中…",
   "common.moveToToday": "移到今天",
   "common.notDate": "這不是日期。",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "使用清單顏色",
 
   "priority.label": "優先順序",
-  "priority.urgent": "緊急",
-  "priority.high": "高",
-  "priority.medium": "中",
-  "priority.low": "低",
   "priority.noneChosen": "無優先順序",
   "priority.mark.urgent": "緊急優先順序",
   "priority.mark.high": "高優先順序",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "這不是有效的優先順序。",
   "change.unknownTask": "尚無法辨識此工作。請重新載入 Calendar 後再試。",
   "change.noDeadline": "{error} 重複工作不能設定截止日期。",
-  "change.prioritySave": "工作已新增，但優先順序未儲存。",
+  "change.looksSave": "工作已新增，但優先順序或顏色未儲存。",
+  "change.deadlineSave": "工作已新增，但截止日期未儲存。",
   "change.needsTitle": "工作需要標題。",
 
   "error.server": "伺服器回應 {status}",

@@ -1,3 +1,4 @@
+import { isColour } from "../shared/colours.js";
 import { isPriority } from "../shared/priority.js";
 import { getAccessToken } from "./auth.js";
 import { checkTime, expectTime, forgetCheck, setDay } from "./move-checks.js";
@@ -164,6 +165,15 @@ export async function setPriority({ id, priority }) {
   await updateSettings({ priorities: { [id]: priority } });
 }
 
+async function writeDeadline(list, id, day) {
+  const [year, month, date] = (day || "").split("-").map(Number);
+  // An empty object clears it.
+  const deadline = day ? { date: { year, month, day: date } } : {};
+
+  await paceWrite();
+  await patchTask(list, id, { deadline }, await getAccessToken());
+}
+
 export async function setDeadline({ id, day }) {
   if (day && !DAY.test(day)) throw new Error(t("common.notDate"));
 
@@ -172,19 +182,14 @@ export async function setDeadline({ id, day }) {
 
     if (!task) throw new Error(t("change.unknownTask"));
 
-    const [year, month, date] = (day || "").split("-").map(Number);
-    // An empty object clears it.
-    const deadline = day ? { date: { year, month, day: date } } : {};
-
-    await paceWrite();
-    await patchTask(task.list, id, { deadline }, await getAccessToken()).catch((error) => {
+    await writeDeadline(task.list, id, day).catch((error) => {
       throw new Error(t("change.noDeadline", { error: error.message }));
     });
     await refreshViews();
   });
 }
 
-export async function createTask({ title, notes, list, day, priority }) {
+export async function createTask({ title, notes, list, day, deadline, colour, priority }) {
   if (!title?.trim()) throw new Error(t("change.needsTitle"));
 
   const body = { title: title.trim().slice(0, 1024), notes: (notes ?? "").slice(0, 8192), ...(DAY.test(day) && { due: dueOf(day) }) };
@@ -192,11 +197,14 @@ export async function createTask({ title, notes, list, day, priority }) {
   await paceWrite();
 
   const { id } = await insertTask(list, body, await getAccessToken());
+  const own = { ...(isPriority(priority) && { priorities: { [id]: priority } }), ...(isColour(colour) && { taskColours: { [id]: colour } }) };
+  const unsaved = [];
 
   // The task exists by now, so a later failure must not invite adding it again.
-  const isSaved = !isPriority(priority) || (await updateSettings({ priorities: { [id]: priority } }).then(() => true, () => false));
+  if (Object.keys(own).length) await updateSettings(own).catch(() => unsaved.push(t("change.looksSave")));
+  if (DAY.test(deadline)) await writeDeadline(list, id, deadline).catch(() => unsaved.push(t("change.deadlineSave")));
 
   await refreshViews();
 
-  return { warning: isSaved ? "" : t("change.prioritySave") };
+  return { warning: unsaved.join(" ") };
 }

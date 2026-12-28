@@ -1,8 +1,8 @@
-import { COLOUR_MENU_CSS } from "../ui/colour-menu.js";
 import { dayKey } from "../shared/dates.js";
 import { todayGroups } from "../shared/task-groups.js";
 import { ask } from "../shared/messages.js";
 import { redraw, switchControl } from "../ui/controls.js";
+import { addUiStyles } from "../ui/styles.js";
 import { surfaceColour } from "../ui/surface.js";
 import { termsLine } from "../ui/terms-line.js";
 import { element } from "../ui/dom.js";
@@ -105,7 +105,7 @@ function tabs(current) {
 }
 
 async function addTask() {
-  await chrome.windows.create({ url: chrome.runtime.getURL("pages/add.html"), type: "popup", width: 400, height: 600 });
+  await chrome.windows.create({ url: chrome.runtime.getURL("pages/add.html"), type: "popup", width: 400, height: 660 });
 }
 
 function body(overview, views) {
@@ -170,7 +170,7 @@ function draw() {
 
 const redrawLatest = latestOnly(read, show);
 
-document.head.append(element("style", { text: COLOUR_MENU_CSS }));
+addUiStyles();
 document.documentElement.classList.toggle("panel", isPanel);
 draw();
 moveNotes.load();

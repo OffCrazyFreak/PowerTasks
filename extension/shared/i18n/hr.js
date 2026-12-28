@@ -37,7 +37,6 @@ export default {
   "common.apply": "Primijeni",
   "common.dismiss": "Odbaci",
   "common.undo": "Poništi",
-  "common.none": "Ništa",
   "common.working": "Radim…",
   "common.moveToToday": "Premjesti na danas",
   "common.notDate": "To nije datum.",
@@ -67,10 +66,6 @@ export default {
   "task.useListColour": "Koristi boju popisa",
 
   "priority.label": "Prioritet",
-  "priority.urgent": "Hitan",
-  "priority.high": "Visok",
-  "priority.medium": "Srednji",
-  "priority.low": "Nizak",
   "priority.noneChosen": "Bez prioriteta",
   "priority.mark.urgent": "Hitan prioritet",
   "priority.mark.high": "Visok prioritet",
@@ -357,7 +352,8 @@ export default {
   "change.notPriority": "To nije prioritet.",
   "change.unknownTask": "Ovaj zadatak još nije poznat. Ponovno učitaj Kalendar i pokušaj opet.",
   "change.noDeadline": "{error} Ponavljajući zadatak ne može imati rok.",
-  "change.prioritySave": "Zadatak je dodan, ali njegov prioritet nije spremljen.",
+  "change.looksSave": "Zadatak je dodan, ali njegov prioritet ili boja nisu spremljeni.",
+  "change.deadlineSave": "Zadatak je dodan, ali njegov rok nije spremljen.",
   "change.needsTitle": "Zadatku treba naslov.",
 
   "error.server": "poslužitelj je odgovorio: {status}",

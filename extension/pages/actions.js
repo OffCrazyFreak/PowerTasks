@@ -16,8 +16,7 @@ export function createActions({ draw, showError }) {
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "local" || !SHOWN_KEYS.some((key) => key in changes)) return;
-    // Redrawing would close a colour picker in use; closing it redraws.
-    if (!document.querySelector(".powertasks-menu:not([hidden])")) draw();
+    draw();
   });
 
   return {
