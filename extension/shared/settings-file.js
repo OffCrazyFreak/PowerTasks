@@ -8,7 +8,8 @@ const VERSION = 1;
 // What the first export format held. Anything added since may be left out of an older file.
 const FIRST = ["enabled", "fadeFinished", "deadlineWarning", "singleTaskColours", "style", "lists", "taskColours"];
 
-export function exportSettings(settings) {
+// The language stays on its computer, and a file must not fail on one this version lacks.
+export function exportSettings({ language, ...settings }) {
   return JSON.stringify({ app: APP, version: VERSION, settings }, null, 2);
 }
 
@@ -50,7 +51,7 @@ export function importSettings(text) {
   if (file.version !== VERSION) throw new Error(t("error.otherVersion"));
 
   const isLeftOut = (field) => !FIRST.includes(field) && file.settings[field] === undefined;
-  const broken = Object.keys(DEFAULTS).filter((field) => !isLeftOut(field) && !isValidField(field, file.settings[field]));
+  const broken = Object.keys(DEFAULTS).filter((field) => field !== "language" && !isLeftOut(field) && !isValidField(field, file.settings[field]));
 
   if (broken.length) throw new Error(t("error.unreadable", { fields: broken.join(", ") }));
 

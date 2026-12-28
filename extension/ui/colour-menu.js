@@ -20,7 +20,7 @@ export function createColourMenu({ id, value, resetLabel, onPick }) {
     const swatch = element("button", {
       type: "button",
       class: "swatch",
-      title: name,
+      title: t(`colour.${name}`),
       "aria-label": t(`colour.${name}`),
       "data-focus": `${id}-${colour}`,
       "aria-pressed": String(colour === value),

@@ -67,7 +67,7 @@ export async function updateSettings(patch) {
 }
 
 export async function replaceSettings(next, lists) {
-  await changeSettings(() => addNewLists(next, lists));
+  await changeSettings(({ language }) => addNewLists({ ...next, language }, lists));
   await stamp();
 }
 

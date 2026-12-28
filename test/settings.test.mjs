@@ -70,3 +70,8 @@ test("an old or unknown language follows the browser, and the choice stays on th
   assert.equal(normaliseSettings({ language: "en" }).language, "en");
   assert.ok(LOCAL_ONLY.includes("language"));
 });
+
+test("the language is neither exported nor a reason to refuse a file", () => {
+  assert.doesNotMatch(exportSettings({ ...settings, language: "en" }), /language/);
+  assert.equal(importSettings(fileWith((file) => { file.settings.language = "xx"; })).language, "auto");
+});

@@ -101,7 +101,8 @@ const pageHandlers = {
 };
 
 // Messages the background writes, such as errors, use the chosen language too.
-const applyLanguage = () => readSettings().then(({ language }) => setLocale(language));
+// A failed read must not leave every message waiting on a rejected promise.
+const applyLanguage = () => readSettings().then(({ language }) => setLocale(language)).catch(() => {});
 let languageSet = applyLanguage();
 
 function handlerFor(type, sender) {
