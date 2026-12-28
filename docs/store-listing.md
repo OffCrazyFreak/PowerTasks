@@ -1,6 +1,6 @@
 # Store listing texts
 
-Pasted into the stores' dashboards; the pictures are in `screenshots/`: all eight on Firefox, numbers 1, 2, 4, 7 and 6 on Chrome (five at most), and 8 as well on Edge (six at most). The website is https://powertasks.app, the contact address contact@powertasks.app and the support page this repository's issues. The short description comes from `manifest.json`.
+Pasted into the stores' dashboards; the pictures are in `screenshots/`: all eight on Firefox, numbers 1, 2, 4, 7 and 6 on Chrome (five at most), and 8 as well on Edge (six at most). The website is https://powertasks.app, the contact address contact@powertasks.app and the support page this repository's issues. The short description comes from `manifest.json` and `_locales`. This page is the English text; each other language has its own file in `store-listing/`, so change them together. Chrome and Edge offer a language only after they have a package with that language in `_locales`.
 
 ## Description (Chrome, Edge and Firefox)
 
@@ -29,6 +29,9 @@ Names that do not fit scroll under the pointer and show in full in a label.
 
 MAKE IT YOURS
 Solid, faded or outlined tasks, hiding of finished tasks and past events, progress counts with a daily goal, settings sync and export.
+
+LANGUAGES
+PowerTasks speaks 16 languages. It follows your browser, or you pick one in Settings under More.
 
 HOW TO START
 Press "Connect Google Tasks", then allow access. PowerTasks starts in open Calendar tabs. If a tab stays disconnected, save any edits and reload it once. Until Google has verified the app, you will see a "Google hasn't verified this app" screen.
