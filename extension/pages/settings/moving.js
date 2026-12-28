@@ -3,26 +3,19 @@ import { segmented } from "../../ui/controls.js";
 import { element } from "../../ui/dom.js";
 import { chip, sampleColours } from "./preview.js";
 import { settingRow, subRows, toggleRow } from "./setting-row.js";
+import { dateLocale, t } from "../../shared/i18n/index.js";
 
-const RESTART_WARNING = "Restart repeating tasks? Google deletes their earlier copies for good, ticked ones too. Undo cannot bring them back.";
-
-const REPEATING = {
-  missed: "Only the overdue copy moves; the repeat keeps its days",
-  series: "The repeat starts again today. Google deletes its earlier copies for good, ticked ones too",
-  off: "Repeating tasks stay where they are",
-};
-
-const clock = (hour) => (hour ? `${String(hour).padStart(2, "0")}:00` : "When the browser starts");
+const clock = (hour) => (hour ? `${String(hour).padStart(2, "0")}:00` : t("moving.atStart"));
 
 export function movingSection(overview, actions) {
   const toggle = (...row) => toggleRow(overview, actions, ...row);
   const { settings } = overview;
   const [first, last] = NUMBERS.moveHour;
-  const hour = element("select", { class: "field", "data-focus": "moveHour", "aria-label": "Not before", onchange: (event) => actions.change({ moveHour: Number(event.target.value) }) },
+  const hour = element("select", { class: "field", "data-focus": "moveHour", "aria-label": t("moving.notBefore"), onchange: (event) => actions.change({ moveHour: Number(event.target.value) }) },
     ...Array.from({ length: last - first + 1 }, (_, value) => element("option", { value: String(value), selected: value === settings.moveHour, text: clock(value) })));
   const age = element("input", {
     type: "number", class: "field", min: NUMBERS.maxAge[0], max: NUMBERS.maxAge[1], value: String(settings.maxAge),
-    "data-focus": "maxAge", "aria-label": "Days",
+    "data-focus": "maxAge", "aria-label": t("moving.days"),
     onchange: (event) => {
       const value = Number(event.target.value);
 
@@ -32,34 +25,34 @@ export function movingSection(overview, actions) {
   });
 
   return [
-    toggle("autoMove", "Move unfinished tasks every day", "Switch it on in one browser only."),
+    toggle("autoMove", t("moving.auto"), t("moving.autoHint")),
     subRows(settings.autoMove,
-      settingRow("Not before", "The earliest time of day to move", hour),
-      toggle("skipWeekends", "Skip weekends", "The daily move waits for Monday")),
-    settingRow("Leave tasks older than", "In days. Also counts for “Move to today”.", age),
-    settingRow("Repeating tasks", REPEATING[settings.repeating], segmented({
-      id: "repeating", label: "Repeating tasks", options: CHOICES.repeating, value: settings.repeating,
-      labels: { missed: "Move the copy", series: "Restart repeat", off: "Leave" },
+      settingRow(t("moving.notBefore"), t("moving.notBeforeHint"), hour),
+      toggle("skipWeekends", t("moving.weekends"), t("moving.weekendsHint"))),
+    settingRow(t("moving.age"), t("moving.ageHint"), age),
+    settingRow(t("moving.repeating"), t(`moving.hint.${settings.repeating}`), segmented({
+      id: "repeating", label: t("moving.repeating"), options: CHOICES.repeating, value: settings.repeating,
+      labels: Object.fromEntries(CHOICES.repeating.map((choice) => [choice, t(`moving.repeating.${choice}`)])),
       // The one choice that loses tasks for good is asked about first.
-      onChange: (repeating) => (repeating !== "series" || settings.repeating === "series" || confirm(RESTART_WARNING)) && actions.change({ repeating }),
+      onChange: (repeating) => (repeating !== "series" || settings.repeating === "series" || confirm(t("moving.restartWarning"))) && actions.change({ repeating }),
     })),
-    toggle("moveDeadline", "Move deadlines too", "A moved task’s deadline shifts by the same number of days"),
-    toggle("moveButton", "Move button in Calendar", "“Move to today” in the top bar while something is late"),
+    toggle("moveDeadline", t("moving.deadline"), t("moving.deadlineHint")),
+    toggle("moveButton", t("moving.button"), t("moving.buttonHint")),
   ];
 }
 
 export function movingPreview(overview) {
   const { autoMove, moveDeadline, maxAge, moveHour, skipWeekends, repeating } = overview.settings;
-  const when = autoMove
-    ? `Today, moved ${moveHour ? `from ${clock(moveHour)}` : "when the browser starts"}${skipWeekends ? ", not on weekends" : ""}`
-    : "Today, after “Move to today”";
+  const daily = moveHour ? t("moving.movedFrom", { time: clock(moveHour) }) : t("moving.movedAtStart");
+  const when = !autoMove ? t("moving.afterButton") : skipWeekends ? t("moving.noWeekends", { label: daily }) : daily;
   const [blue, green] = sampleColours(overview);
-  const task = (title, colour, isGone, note) => chip({ key: `move_${title}`, title, colour, isGone, note });
-  const weekly = task("Weekly review", green, false, { missed: "", series: "Now weekly from today", off: "" }[repeating]);
+  const task = (name, title, colour, isGone, note) => chip({ key: `move_${name}`, title, colour, isGone, note });
+  const weekly = task("weekly", t("sample.weekly"), green, false, repeating === "series" ? t("sample.weeklyNow") : "");
+  const due = (date) => t("sample.due", { day: new Intl.DateTimeFormat(dateLocale(), { weekday: "short", timeZone: "UTC" }).format(new Date(date)) });
   const day = (label, ...chips) => element("div", { class: "day", "aria-hidden": "true" }, element("p", { class: "dim", text: label }), ...chips);
 
   return element("div", { class: "days stacked" },
-    day("Earlier", task(`Older than ${maxAge} days, stays`, green, false), repeating === "off" && weekly),
-    day(when, task("Call the bank", blue, false, moveDeadline ? "Due Mon" : "Due Fri"), task("Already planned", green, false),
+    day(t("sample.earlier"), task("older", t("sample.older", { days: maxAge }), green, false), repeating === "off" && weekly),
+    day(when, task("bank", t("sample.bank"), blue, false, due(moveDeadline ? "2026-06-08" : "2026-06-12")), task("planned", t("sample.planned"), green, false),
       repeating !== "off" && weekly));
 }

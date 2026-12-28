@@ -9,6 +9,7 @@ import { undo } from "./move-undo.js";
 import { paceWrite } from "./write-pace.js";
 import { readCache, readSettings, writeWithOrigins } from "./store.js";
 import { syncTasks } from "./sync.js";
+import { t } from "../shared/i18n/index.js";
 
 // This many refusals and no success means Google or the connection is down, not one odd task.
 const GIVE_UP_AFTER = 3;
@@ -112,7 +113,7 @@ async function moveEach(batch, tasks) {
   }
   if (!failed.length) return;
 
-  const partial = new Error(`These tasks did not move. ${failed.join("; ")}`);
+  const partial = new Error(t("move.someFailed", { failures: failed.join("; ") }));
 
   // A run with refusals counts towards the daily cap.
   throw Object.assign(partial, { isPartial: moved > 0 || !errors.every(isOutage) });

@@ -1,5 +1,6 @@
 import { element } from "../../ui/dom.js";
 import { settingRow } from "./setting-row.js";
+import { t } from "../../shared/i18n/index.js";
 
 // Kept here, because a background change redraws the page while someone is typing.
 const typed = {};
@@ -14,32 +15,30 @@ function field(name, label, value, type, placeholder) {
 }
 
 function useHint({ hasServer }) {
-  const hint = "After switching, reconnect Google Tasks under Lists.";
+  const hint = t("client.afterSwitch");
 
-  return hasServer ? `${hint} Save both fields empty to use one-click sign-in.` : hint;
+  return hasServer ? t("client.saveEmpty", { hint }) : hint;
 }
 
 export function clientSection({ client }, actions) {
   const save = element("button", {
-    type: "button", class: "tonal", "data-focus": "saveClient", text: "Save",
+    type: "button", class: "tonal", "data-focus": "saveClient", text: t("client.save"),
     onclick: () => actions.run("saveClient", { clientId: typed.clientId ?? client.clientId, clientSecret: typed.clientSecret }),
   });
   const copy = element("button", {
-    type: "button", class: "text", text: "Copy",
+    type: "button", class: "text", text: t("common.copy"),
     onclick: async (event) => {
       await navigator.clipboard.writeText(client.redirectUri);
-      event.target.textContent = "Copied";
+      event.target.textContent = t("common.copied");
     },
   });
 
   return element("details", { open: isOpen ?? (!client.hasSecret && !client.hasServer), ontoggle: (event) => { isOpen = event.target.open; } },
-    element("summary", { text: client.hasServer ? "Advanced Google sign-in (optional)" : "Set up Google sign-in" }),
-    element("p", { text: client.hasServer
-      ? "Most people can leave this alone. Use it if you manage your own Google Cloud project and want to sign in directly with Google without using the PowerTasks sign-in server."
-      : "This build needs a Google Cloud web client to sign in. Enter its ID and secret below." }),
-    element("p", { text: "This changes how you sign in. It doesn’t change your Google account or move your tasks." }),
-    settingRow("Redirect address", `Add this to your Google client: ${client.redirectUri}`, copy),
-    settingRow("Client ID", "From your Google Cloud web client", field("clientId", "Client ID", client.clientId, "text", "")),
-    settingRow("Client secret", "Stays in this browser", field("clientSecret", "Client secret", "", "password", client.hasSecret ? "Saved" : "")),
-    settingRow("Use this client", useHint(client), save));
+    element("summary", { text: client.hasServer ? t("client.advanced") : t("client.setUp") }),
+    element("p", { text: client.hasServer ? t("client.optional") : t("client.required") }),
+    element("p", { text: t("client.changes") }),
+    settingRow(t("client.redirect"), t("client.redirectHint", { address: client.redirectUri }), copy),
+    settingRow(t("client.id"), t("client.idHint"), field("clientId", t("client.id"), client.clientId, "text", "")),
+    settingRow(t("client.secret"), t("client.secretHint"), field("clientSecret", t("client.secret"), "", "password", client.hasSecret ? t("client.saved") : "")),
+    settingRow(t("client.use"), useHint(client), save));
 }

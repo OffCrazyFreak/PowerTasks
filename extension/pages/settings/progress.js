@@ -2,14 +2,15 @@ import { isNumberFor, NUMBERS } from "../../shared/settings.js";
 import { switchControl } from "../../ui/controls.js";
 import { element } from "../../ui/dom.js";
 import { settingRow, subRows } from "./setting-row.js";
+import { dateLocale, t } from "../../shared/i18n/index.js";
 
-const shortDay = (day) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })
+const shortDay = (day) => new Intl.DateTimeFormat(dateLocale(), { day: "numeric", month: "short", timeZone: "UTC" })
   .format(new Date(`${day}T00:00:00Z`));
 
 function weekChart(weeks) {
   const most = Math.max(...weeks.map(({ count }) => count), 1);
   const bars = weeks.map(({ start, count }, index) => {
-    const label = `Week of ${shortDay(start)}: ${count} done`;
+    const label = t("progress.weekLabel", { day: shortDay(start), count });
     const bar = element("i");
     // Only this week and the best one carry a number, so the chart stays quiet.
     const isNamed = index === weeks.length - 1 || count === most;
@@ -21,7 +22,7 @@ function weekChart(weeks) {
       element("small", { text: index % 3 === 2 ? shortDay(start) : "" }));
   });
 
-  return element("ol", { class: "chart", "aria-label": "Tasks finished each week, last 12 weeks" }, ...bars);
+  return element("ol", { class: "chart", "aria-label": t("progress.chart") }, ...bars);
 }
 
 function listSplit(lists, settings, byList) {
@@ -36,7 +37,7 @@ function listSplit(lists, settings, byList) {
       element("b", { text: String(byList[id]) }));
   });
 
-  return rows.length > 0 && element("ul", { class: "split", "aria-label": "Finished by list, last 12 weeks" }, ...rows);
+  return rows.length > 0 && element("ul", { class: "split", "aria-label": t("progress.split") }, ...rows);
 }
 
 function goalMeter(done, goal) {
@@ -44,14 +45,14 @@ function goalMeter(done, goal) {
 
   bar.style.width = `${Math.min(done / goal, 1) * 100}%`;
 
-  return element("div", { class: "goal" }, element("p", { text: done >= goal ? `${done} done today, goal reached` : `${done} of ${goal} today` }),
+  return element("div", { class: "goal" }, element("p", { text: done >= goal ? t("progress.reached", { done }) : t("popup.goalToday", { today: done, goal }) }),
     element("span", {}, bar));
 }
 
 export function progressSection({ settings, lists, progress }, actions) {
   const goal = element("input", {
     type: "number", class: "field", min: NUMBERS.dailyGoal[0], max: NUMBERS.dailyGoal[1], value: String(settings.dailyGoal),
-    "data-focus": "dailyGoal", "aria-label": "Tasks a day",
+    "data-focus": "dailyGoal", "aria-label": t("progress.perDay"),
     onchange: (event) => {
       const value = Number(event.target.value);
 
@@ -60,17 +61,17 @@ export function progressSection({ settings, lists, progress }, actions) {
     },
   });
   const toggle = switchControl({
-    id: "showProgress", label: "Count finished tasks", isOn: settings.showProgress,
+    id: "showProgress", label: t("progress.count"), isOn: settings.showProgress,
     onChange: (showProgress) => actions.change({ showProgress }),
   });
 
   return [
-    settingRow("Count finished tasks", "Today’s and this week’s count in the toolbar menu, and the charts below", toggle),
+    settingRow(t("progress.count"), t("progress.countHint"), toggle),
     subRows(settings.showProgress,
-      settingRow("Daily goal", settings.dailyGoal ? "Tasks a day; 0 turns the goal off" : "No goal set; type a number of tasks a day", goal),
+      settingRow(t("progress.goal"), settings.dailyGoal ? t("progress.goalHint") : t("progress.noGoal"), goal),
       settings.dailyGoal > 0 && goalMeter(progress.today, settings.dailyGoal),
       weekChart(progress.weeks),
       listSplit(lists, settings, progress.byList),
-      element("small", { class: "dim", text: "Last 12 weeks. A repeating task counts once, and deleted tasks drop out." })),
+      element("small", { class: "dim", text: t("progress.note") })),
   ];
 }

@@ -1,27 +1,27 @@
 import { element } from "../../ui/dom.js";
 import { settingRow } from "./setting-row.js";
+import { t } from "../../shared/i18n/index.js";
 
 function whereToChange(agent) {
-  if (agent.includes("Firefox")) return "Change it in Add-ons, under the gear, Manage Extension Shortcuts";
+  if (agent.includes("Firefox")) return t("shortcuts.firefox");
 
   const scheme = agent.includes("OPR/") ? "opera" : agent.includes("Edg/") ? "edge" : "chrome";
 
-  return `Change it in ${scheme}://extensions/shortcuts`;
+  return t("shortcuts.chrome", { address: `${scheme}://extensions/shortcuts` });
 }
 
-export async function shortcutsSection() {
-  const commands = await chrome.commands.getAll();
+export function shortcutsSection(commands) {
   const row = (command, title) => {
     const { shortcut } = commands.find(({ name }) => name === command) ?? {};
 
     return settingRow(title, "",
-      element("span", { class: "field", text: shortcut || "Not set" }));
+      element("span", { class: "field", text: shortcut || t("shortcuts.unset") }));
   };
 
   return [
-    row("_execute_action", "Open PowerTasks"),
-    row("toggle-colours", "List colours on or off"),
-    row("toggle-hidden", "Show or hide hidden items"),
-    row("move-now", "Move unfinished tasks to today"),
+    row("_execute_action", t("shortcuts.open")),
+    row("toggle-colours", t("shortcuts.colours")),
+    row("toggle-hidden", t("shortcuts.hidden")),
+    row("move-now", t("shortcuts.move")),
     element("small", { class: "dim after", text: whereToChange(navigator.userAgent) })];
 }

@@ -1,3 +1,5 @@
+import { t } from "../shared/i18n/index.js";
+
 const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 const TASKS_SCOPE = "https://www.googleapis.com/auth/tasks";
 export const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.appdata";
@@ -39,8 +41,8 @@ export function readAuthCode(responseUrl, state) {
   const params = new URL(responseUrl).searchParams;
 
   // A different state means the answer does not belong to the request we made.
-  if (params.get("state") !== state) throw new Error("Sign-in answer did not match the request.");
-  if (params.get("error")) throw new Error(`Google refused sign-in: ${params.get("error")}`);
+  if (params.get("state") !== state) throw new Error(t("error.mismatch"));
+  if (params.get("error")) throw new Error(t("error.refused", { error: params.get("error") }));
 
   return params.get("code");
 }

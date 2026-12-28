@@ -1,6 +1,7 @@
 import { createColourMenu } from "../../ui/colour-menu.js";
 import { element } from "../../ui/dom.js";
 import { isColour } from "../../shared/colours.js";
+import { t } from "../../shared/i18n/index.js";
 
 function pickColour({ id, label, value, resetLabel, onPick, draw }) {
   const dialog = element("dialog", { class: "picker", "aria-label": label });
@@ -12,16 +13,16 @@ function pickColour({ id, label, value, resetLabel, onPick, draw }) {
   const menu = createColourMenu({ id, value, resetLabel, onPick: choose });
   // A native system colour dialog can close the toolbar popup before the selection returns.
   const input = element("input", { type: "text", value: value || "", placeholder: "#4285f4",
-    maxlength: 7, "aria-label": "Hex colour", pattern: "#[0-9a-fA-F]{6}", required: true });
+    maxlength: 7, "aria-label": t("picker.hex"), pattern: "#[0-9a-fA-F]{6}", required: true });
   const form = element("form", { onsubmit: (event) => {
     event.preventDefault();
     const colour = input.value.toLowerCase();
     if (isColour(colour)) choose(colour);
-  } }, input, element("button", { class: "text", text: "Apply" }));
+  } }, input, element("button", { class: "text", text: t("common.apply") }));
 
   menu.querySelector("label").replaceWith(form);
   dialog.append(element("header", {}, element("b", { text: label }),
-    element("button", { class: "text", text: "Close", onclick: () => dialog.close() })), menu);
+    element("button", { class: "text", text: t("common.close"), onclick: () => dialog.close() })), menu);
   dialog.onclose = () => {
     dialog.remove();
     draw();

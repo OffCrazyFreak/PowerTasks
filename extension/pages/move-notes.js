@@ -1,8 +1,7 @@
 import { sinceLabel, dayKey } from "../shared/dates.js";
 import { ask } from "../shared/messages.js";
 import { element } from "../ui/dom.js";
-
-const count = (number) => `${number} ${number === 1 ? "task" : "tasks"}`;
+import { dateLocale, t } from "../shared/i18n/index.js";
 
 function taskList(tasks) {
   const today = dayKey(new Date());
@@ -13,7 +12,7 @@ function taskList(tasks) {
 
 function note(text, buttons, list, kind = "") {
   return element("div", { class: `note ${kind}`, role: "status" }, element("p", { text }),
-    ...buttons.map(([label, onclick]) => element("button", { type: "button", class: label === "Move to today" ? "tonal" : "text", text: label, "data-focus": label, onclick })),
+    ...buttons.map(([key, onclick]) => element("button", { type: "button", class: key === "common.moveToToday" ? "tonal" : "text", text: t(key), "data-focus": key, onclick })),
     list);
 }
 
@@ -56,30 +55,30 @@ export function createMoveNotes({ draw, actions }) {
   const isAllListed = (listed) => Boolean(state?.preview?.moves.length) && state.preview.moves.every(({ webId }) => listed.has(webId));
 
   function render({ listed = new Set() } = {}) {
-    if (isBusy) return [note("Working…", [])];
+    if (isBusy) return [note(t("common.working"), [])];
 
     const { lastMove, preview } = state ?? {};
     const notes = [];
 
-    if (failure) notes.push(note(failure, [["Dismiss", () => run("dismissMoveError")]], null, "warning"));
+    if (failure) notes.push(note(failure, [["common.dismiss", () => run("dismissMoveError")]], null, "warning"));
     if (lastMove) {
-      const time = new Date(lastMove.at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      const time = new Date(lastMove.at).toLocaleTimeString(dateLocale(), { hour: "2-digit", minute: "2-digit" });
 
-      notes.push(note(`Moved ${count(lastMove.moves.length)} to today at ${time}`, [["Undo", () => run("undoMove")]]));
+      notes.push(note(t("move.moved", { count: lastMove.moves.length, time }), [["common.undo", () => run("undoMove")]]));
     }
     // Left out only when the list above shows all of it; hidden lists move too.
     if (preview?.moves.length && !isAllListed(listed)) {
       const isOpen = opened === "moves";
 
-      notes.push(note(`${count(preview.moves.length)} unfinished from earlier days`,
-        isOpen ? [["Move to today", () => run("moveNow")], ["Close", toggle("moves")]] : [["Review", toggle("moves")]],
+      notes.push(note(t("move.unfinished", { count: preview.moves.length }),
+        isOpen ? [["common.moveToToday", () => run("moveNow")], ["common.close", toggle("moves")]] : [["move.review", toggle("moves")]],
         isOpen && taskList(preview.moves)));
     }
     if (preview?.older.length) {
       const isOpen = opened === "older";
 
-      notes.push(note(`${preview.older.length}${preview.hasMoreOlder ? "+ tasks" : preview.older.length === 1 ? " task" : " tasks"} older than ${preview.maxAge} days not moved`,
-        [[isOpen ? "Close" : "Review", toggle("older")]], isOpen && taskList(preview.older)));
+      notes.push(note(t(preview.hasMoreOlder ? "move.olderMore" : "move.older", { count: preview.older.length, days: preview.maxAge }),
+        [[isOpen ? "common.close" : "move.review", toggle("older")]], isOpen && taskList(preview.older)));
     }
 
     return notes;

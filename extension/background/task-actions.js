@@ -7,16 +7,15 @@ import { syncTasks } from "./sync.js";
 import { deleteTask, insertTask, moveToList, patchTask } from "./tasks-api.js";
 import { findToolTask } from "./tool-find.js";
 import { paceWrite } from "./write-pace.js";
+import { t } from "../shared/i18n/index.js";
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const WORDS = { done: "marked done", reopen: "reopened", date: "moved to another day", list: "moved to another list", delete: "deleted" };
 
 const dueOf = (day) => (day ? `${day}T00:00:00.000Z` : null);
-const count = (number) => `${number} ${number === 1 ? "task" : "tasks"}`;
 
 // Clearing a day would also drop a time added to it since.
 async function checkUntimed(task) {
-  if ((await findToolTask(task)).scheduledTime) throw Object.assign(new Error("It has a time now, so it kept its day."), { isKept: true });
+  if ((await findToolTask(task)).scheduledTime) throw Object.assign(new Error(t("change.hasTime")), { isKept: true });
 }
 
 // Writing a day through the public API drops the time, so a dated task goes through the tool server.
@@ -52,7 +51,7 @@ const CHANGES = {
     record({ action: "done" });
   },
   date: async (task, day, record) => {
-    if (day && !DAY.test(day)) throw new Error("That is not a date.");
+    if (day && !DAY.test(day)) throw new Error(t("common.notDate"));
     await changeDay(task, day, () => record({ action: "date", value: task.due, expect: day }));
   },
   list: async (task, list, record) => {
@@ -107,7 +106,7 @@ async function apply(steps, isUndo) {
   if (!isUndo) await chrome.storage.session.set({ lastChange: null });
   // Without a fresh read nothing can be told apart from a later change, so Undo waits.
   if (isUndo && !(await syncTasks({ isForced: true }).then(() => true, () => false))) {
-    const note = { text: "Google could not be reached, so nothing was put back yet.", undo: steps, isWarning: true };
+    const note = { text: t("change.offline"), undo: steps, isWarning: true };
 
     return saveNote({ ...note, batch });
   }
@@ -122,7 +121,7 @@ async function apply(steps, isUndo) {
       await CHANGES[action]({ ...task, id }, value, (back) => undo.push({ id, ...back }));
       changed += 1;
       // Saved as it goes, so a stopped worker loses no way back.
-      await saveNote({ batch, text: `${count(changed)} changed`, undo: isUndo ? [...left, ...steps.slice(index + 1)] : undo });
+      await saveNote({ batch, text: t("change.changed", { count: changed }), undo: isUndo ? [...left, ...steps.slice(index + 1)] : undo });
     } catch (error) {
       failed.push(`${task.title}: ${error.message}`);
       // Offering it again would only fail the same way.
@@ -132,21 +131,21 @@ async function apply(steps, isUndo) {
         const rest = steps.slice(index + 1);
 
         if (isUndo) left.push(...rest);
-        if (rest.length) failed.push(`${count(rest.length)} not changed`);
+        if (rest.length) failed.push(t("change.notChanged", { count: rest.length }));
         break;
       }
     }
   }
   await refreshViews();
 
-  const done = isUndo ? `${count(changed)} put back` : `${count(changed)} ${WORDS[steps[0]?.action]}`;
+  const done = t(isUndo ? "change.putBack" : `change.${steps[0]?.action}`, { count: changed });
   const note = { text: failed.length ? failed.join("; ") : done, undo: isUndo ? left : undo, isWarning: failed.length > 0 };
 
   await saveNote({ ...note, batch });
 }
 
 export function changeTasks({ ids, action, value }) {
-  if (!Object.hasOwn(CHANGES, action) || !Array.isArray(ids)) throw new Error("That is not a change.");
+  if (!Object.hasOwn(CHANGES, action) || !Array.isArray(ids)) throw new Error(t("change.invalid"));
 
   return inTurn(() => apply(ids.map((id) => ({ id, action, value })), false));
 }
@@ -161,17 +160,17 @@ export function undoChanges({ batch } = {}) {
 }
 
 export async function setPriority({ id, priority }) {
-  if (priority !== null && !isPriority(priority)) throw new Error("That is not a priority.");
+  if (priority !== null && !isPriority(priority)) throw new Error(t("change.notPriority"));
   await updateSettings({ priorities: { [id]: priority } });
 }
 
 export async function setDeadline({ id, day }) {
-  if (day && !DAY.test(day)) throw new Error("That is not a date.");
+  if (day && !DAY.test(day)) throw new Error(t("common.notDate"));
 
   return inTurn(async () => {
     const task = (await readCache()).tasks[id];
 
-    if (!task) throw new Error("This task is not known yet. Reload Calendar and try again.");
+    if (!task) throw new Error(t("change.unknownTask"));
 
     const [year, month, date] = (day || "").split("-").map(Number);
     // An empty object clears it.
@@ -179,14 +178,14 @@ export async function setDeadline({ id, day }) {
 
     await paceWrite();
     await patchTask(task.list, id, { deadline }, await getAccessToken()).catch((error) => {
-      throw new Error(`${error.message} A repeating task cannot have a deadline.`);
+      throw new Error(t("change.noDeadline", { error: error.message }));
     });
     await refreshViews();
   });
 }
 
 export async function createTask({ title, notes, list, day, priority }) {
-  if (!title?.trim()) throw new Error("A task needs a title.");
+  if (!title?.trim()) throw new Error(t("change.needsTitle"));
 
   const body = { title: title.trim().slice(0, 1024), notes: (notes ?? "").slice(0, 8192), ...(DAY.test(day) && { due: dueOf(day) }) };
 
@@ -199,5 +198,5 @@ export async function createTask({ title, notes, list, day, priority }) {
 
   await refreshViews();
 
-  return { warning: isSaved ? "" : "The task was added, but its priority was not saved." };
+  return { warning: isSaved ? "" : t("change.prioritySave") };
 }

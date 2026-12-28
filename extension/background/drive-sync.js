@@ -2,6 +2,7 @@ import { maySendSettings } from "../shared/data-consent.js";
 import { exportSettings, importSettings } from "../shared/settings-file.js";
 import { getAccessToken } from "./auth.js";
 import { adoptSettings, readSettings, readStamp } from "./store.js";
+import { t } from "../shared/i18n/index.js";
 
 const FILES = "https://www.googleapis.com/drive/v3/files";
 const UPLOAD = "https://www.googleapis.com/upload/drive/v3/files";
@@ -11,7 +12,7 @@ async function call(url, { headers, ...options } = {}) {
   const token = await getAccessToken();
   const response = await fetch(url, { ...options, headers: { Authorization: `Bearer ${token}`, ...headers } });
 
-  if (!response.ok) throw new Error(`Google Drive answered ${response.status}.`);
+  if (!response.ok) throw new Error(t("error.drive", { status: response.status }));
 
   return response;
 }
@@ -58,7 +59,7 @@ async function upload(id, remote, savedAt) {
 // The first time, the copy already in Drive wins, so turning sync on never wipes it.
 async function sync(isFirst) {
   if (!(await readSettings()).syncDrive) return;
-  if (!(await maySendSettings())) throw new Error("Firefox does not allow sending your settings. Allow it under PowerTasks' permissions in about:addons.");
+  if (!(await maySendSettings())) throw new Error(t("error.firefoxSettings"));
 
   // Read before the settings, so a change made meanwhile is never marked as sent.
   const since = await readStamp();

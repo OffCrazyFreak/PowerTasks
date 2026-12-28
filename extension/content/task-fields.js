@@ -1,23 +1,24 @@
 import { isTypedOut } from "../shared/dates.js";
 import { PRIORITIES, priorityMark } from "../shared/priority.js";
 import { element } from "../ui/dom.js";
+import { t } from "../shared/i18n/index.js";
 
 // A date field changes with every digit typed, so it is saved once typing pauses.
 const PAUSE_MS = 800;
 
 function priorityField(current, onPick) {
-  const choices = [...Object.entries(PRIORITIES), ["", { label: "None" }]];
+  const choices = [...Object.keys(PRIORITIES).map((value) => [value, t(`priority.${value}`)]), ["", t("common.none")]];
   const icon = current
     ? element("img", { alt: "", src: `data:image/svg+xml,${encodeURIComponent(priorityMark(current))}` })
     : element("span", { "aria-hidden": "true", text: "⚐" });
 
-  return element("label", {}, icon, element("span", { text: "Priority" }),
+  return element("label", {}, icon, element("span", { text: t("priority.label") }),
     element("select", {
       "data-focus": "priority",
       onchange: (event) => {
         if (event.isTrusted) onPick(event.target.value || null);
       },
-    }, ...choices.map(([value, { label }]) =>
+    }, ...choices.map(([value, label]) =>
       element("option", { value, text: label, selected: value === (current ?? "") }))));
 }
 
@@ -43,7 +44,7 @@ export function taskFields(task, priority, { onPriority, onDeadline, hasDeadline
   }
 
   const input = element("input", {
-    type: "date", min: "2000-01-01", "data-focus": "deadline", "aria-label": "Deadline", value: task.deadline,
+    type: "date", min: "2000-01-01", "data-focus": "deadline", "aria-label": t("details.deadline"), value: task.deadline,
     onchange: (event) => {
       if (!event.isTrusted) return;
       clearTimeout(timer);
@@ -53,5 +54,5 @@ export function taskFields(task, priority, { onPriority, onDeadline, hasDeadline
 
   return element("div", { class: "powertasks-fields" },
     field, element("label", {}, element("span", { "aria-hidden": "true", text: "◎" }),
-      element("span", { text: "Deadline" }), input), problem);
+      element("span", { text: t("details.deadline") }), input), problem);
 }

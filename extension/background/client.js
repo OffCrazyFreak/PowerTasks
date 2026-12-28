@@ -1,4 +1,5 @@
 import { BROKER } from "../shared/broker.js";
+import { t } from "../shared/i18n/index.js";
 
 // A client of your own (typed under Advanced, or in a local file) talks to Google directly.
 export async function readOwnClient() {
@@ -68,7 +69,7 @@ export async function saveClient({ clientId = "", clientSecret = "" }, broker = 
 
   // The saved secret is never shown, so an empty field next to the same ID means no change.
   if (!secret && id && current?.clientId === id) return;
-  if (!id || !secret) throw new Error("Fill in both the client ID and the client secret.");
+  if (!id || !secret) throw new Error(t("error.bothFields"));
 
   const isSame = current?.clientId === id && current.clientSecret === secret;
 

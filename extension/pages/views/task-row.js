@@ -2,28 +2,28 @@ import { dayUrl } from "../../shared/calendar-format.js";
 import { contrast, mix, strongestTextOn } from "../../shared/colours.js";
 import { daysBetween, sinceLabel } from "../../shared/dates.js";
 import { ask } from "../../shared/messages.js";
-import { PRIORITIES, priorityMark } from "../../shared/priority.js";
+import { priorityMark } from "../../shared/priority.js";
 import { colourFor } from "../../shared/settings.js";
 import { element } from "../../ui/dom.js";
 import { colourDot } from "./colour-picker.js";
+import { dateLocale, t } from "../../shared/i18n/index.js";
 
-const FORMAT = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", weekday: "short", timeZone: "UTC" });
-
-export const shortDay = (day) => FORMAT.format(new Date(`${day}T00:00:00Z`));
+export const shortDay = (day) => new Intl.DateTimeFormat(dateLocale(), { day: "numeric", month: "short", weekday: "short", timeZone: "UTC" })
+  .format(new Date(`${day}T00:00:00Z`));
 
 export function dayLabel({ due, done, since }, today) {
-  if (done) return "done";
+  if (done) return t("task.done");
   if (!due) return "";
   if (since && due === today) return sinceLabel(since, today, "↩");
   if (due < today) return sinceLabel(due, today);
 
   const ahead = daysBetween(today, due);
 
-  return ahead === 0 ? "today" : ahead === 1 ? "tomorrow" : shortDay(due);
+  return ahead === 0 ? t("task.today") : ahead === 1 ? t("task.tomorrow") : shortDay(due);
 }
 
 function mark(priority) {
-  const name = `${PRIORITIES[priority].label} priority`;
+  const name = t(`priority.mark.${priority}`);
 
   return element("img", { class: "mark", alt: name, title: name, src: `data:image/svg+xml,${encodeURIComponent(priorityMark(priority))}` });
 }
@@ -66,13 +66,13 @@ export function hoverColour(colour, surface) {
 export function taskRow(task, { settings, today, actions, surface }, checkbox) {
   const priority = settings.priorities[task.id];
   const colour = colourFor(task, settings);
-  const title = task.title || "(no title)";
+  const title = task.title || t("task.untitled");
   const link = nameLink(task, title);
   if (link && colour) link.style.setProperty("--task-colour", surface ? hoverColour(colour, surface) : colour);
 
   const dot = settings.singleTaskColours ? colourDot({
-    id: `colour-${task.id}`, label: `Colour of ${title}`, value: colour,
-    resetLabel: "Use the list colour", draw: actions.draw,
+    id: `colour-${task.id}`, label: t("lists.colourOf", { name: title }), value: colour,
+    resetLabel: t("task.useListColour"), draw: actions.draw,
     onPick: (next) => actions.run("setTaskColour", {
       taskId: task.id, colour: !settings.taskColours[task.id] && next === colour ? null : next,
     }),

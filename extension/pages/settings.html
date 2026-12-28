@@ -3,96 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>PowerTasks settings</title>
+  <title data-i18n="settings.title">PowerTasks settings</title>
   <link rel="stylesheet" href="../ui/theme.css">
   <link rel="stylesheet" href="settings.css">
 </head>
 <body>
-  <header><img src="../icons/icon-48.png" width="30" height="30" alt="">PowerTasks <span>Settings</span></header>
-  <nav aria-label="Settings">
+  <header><img src="../icons/icon-48.png" width="30" height="30" alt="">PowerTasks <span data-i18n="settings.heading">Settings</span></header>
+  <nav aria-label="Settings" data-i18n-label="settings.heading">
     <a href="#lists">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/></svg>
-      <span>Lists</span><small></small></a>
+      <span data-i18n="settings.nav.lists">Lists</span><small></small></a>
     <a href="#look">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c5 0-1-6 4-6h2c5 0 3-12-6-12M7 11h.5M11 7h.5M16 9h.5"/></svg>
-      <span>Task look</span><small></small></a>
+      <span data-i18n="settings.nav.look">Task look</span><small></small></a>
     <a href="#deadlines">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-8-8M12 12 21 3m-4 0v4h4M16 12a4 4 0 1 1-4-4"/></svg>
-      <span>Deadlines</span><small></small></a>
+      <span data-i18n="settings.nav.deadlines">Deadlines</span><small></small></a>
     <a href="#hiding">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18M3 9l-2 3q10 13 19 3M7 6q9-4 16 6"/></svg>
-      <span>Hiding</span><small></small></a>
+      <span data-i18n="settings.nav.hiding">Hiding</span><small></small></a>
     <a href="#moving">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
-      <span>Moving</span><small></small></a>
+      <span data-i18n="settings.nav.moving">Moving</span><small></small></a>
     <a href="#progress">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19v-7m7 7V4m7 15V9"/></svg>
-      <span>Progress</span><small></small></a>
+      <span data-i18n="settings.nav.progress">Progress</span><small></small></a>
     <a href="#sync">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 15-1l1 2m0-5v5h-5M20 15a8 8 0 0 1-15 1l-1-2m0 5v-5h5"/></svg>
-      <span>Sync and backup</span><small></small></a>
+      <span data-i18n="settings.nav.sync">Sync and backup</span><small></small></a>
     <a href="#more">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h1m5 0h1m5 0h1"/></svg>
-      <span>More</span><small></small></a>
+      <span data-i18n="settings.nav.more">More</span><small></small></a>
   </nav>
   <main>
     <p id="message" class="note warning" role="alert" hidden></p>
     <section id="lists" hidden>
-      <h2>Lists</h2>
-      <p class="lead">Which task lists show, their colours and which ones move.</p>
+      <h2 data-i18n="settings.nav.lists">Lists</h2>
+      <p class="lead" data-i18n="settings.lead.lists">Which task lists show, their colours and which ones move.</p>
       <div class="one">
         <div class="options"></div>
       </div>
     </section>
     <section id="look" hidden>
-      <h2>Task look</h2>
-      <p class="lead">How tasks are drawn in Calendar.</p>
+      <h2 data-i18n="settings.nav.look">Task look</h2>
+      <p class="lead" data-i18n="settings.lead.look">How tasks are drawn in Calendar.</p>
       <div class="cols">
         <div class="options"></div>
-        <aside><div class="demo"></div><small class="dim">Example</small></aside>
+        <aside><div class="demo"></div><small class="dim" data-i18n="settings.example">Example</small></aside>
       </div>
     </section>
     <section id="deadlines" hidden>
-      <h2>Deadlines</h2>
-      <p class="lead">How tasks scheduled after their deadline appear.</p>
+      <h2 data-i18n="settings.nav.deadlines">Deadlines</h2>
+      <p class="lead" data-i18n="settings.lead.deadlines">How tasks scheduled after their deadline appear.</p>
       <div class="cols">
         <div class="options"></div>
-        <aside><div class="demo"></div><small class="dim">Example</small></aside>
+        <aside><div class="demo"></div><small class="dim" data-i18n="settings.example">Example</small></aside>
       </div>
     </section>
     <section id="hiding" hidden>
-      <h2>Hiding</h2>
-      <p class="lead">Clear what is done or over out of the way.</p>
+      <h2 data-i18n="settings.nav.hiding">Hiding</h2>
+      <p class="lead" data-i18n="settings.lead.hiding">Clear what is done or over out of the way.</p>
       <div class="cols">
         <div class="options"></div>
-        <aside><div class="demo"></div><small class="dim">Example</small></aside>
+        <aside><div class="demo"></div><small class="dim" data-i18n="settings.example">Example</small></aside>
       </div>
     </section>
     <section id="moving" hidden>
-      <h2>Moving</h2>
-      <p class="lead">Bring unfinished tasks to today.</p>
+      <h2 data-i18n="settings.nav.moving">Moving</h2>
+      <p class="lead" data-i18n="settings.lead.moving">Bring unfinished tasks to today.</p>
       <div class="cols">
         <div class="options"></div>
-        <aside><div class="demo"></div><small class="dim">Example</small></aside>
+        <aside><div class="demo"></div><small class="dim" data-i18n="settings.example">Example</small></aside>
       </div>
     </section>
     <section id="progress" hidden>
-      <h2>Progress</h2>
-      <p class="lead">What you have finished.</p>
+      <h2 data-i18n="settings.nav.progress">Progress</h2>
+      <p class="lead" data-i18n="settings.lead.progress">What you have finished.</p>
       <div class="one">
         <div class="options"></div>
       </div>
     </section>
     <section id="sync" hidden>
-      <h2>Sync and backup</h2>
-      <p class="lead">Take your settings to another browser.</p>
+      <h2 data-i18n="settings.nav.sync">Sync and backup</h2>
+      <p class="lead" data-i18n="settings.lead.sync">Take your settings to another browser.</p>
       <div class="one">
         <div class="options"></div>
       </div>
     </section>
     <section id="more" hidden>
-      <h2>More</h2>
-      <p class="lead">Events, shortcuts and help.</p>
+      <h2 data-i18n="settings.nav.more">More</h2>
+      <p class="lead" data-i18n="settings.lead.more">Events, shortcuts and help.</p>
       <div class="one">
         <div class="options"></div>
       </div>

@@ -20,6 +20,7 @@ import { showTask, showTaskWhenDrawn } from "./show-task.js";
 import { removeFromPage } from "./teardown.js";
 import { createUnknownChips } from "./unknown-chips.js";
 import { createWarningWatch } from "./warning-watch.js";
+import { locale, setLocale } from "../shared/i18n/index.js";
 
 const REFRESH_EVERY = 5 * 60 * 1000;
 
@@ -106,7 +107,7 @@ function render(isForced = false) {
   const surface = surfaceColour();
   const labels = chips.map(chipText);
   const days = chips.map(chip => chip.kind === "deadline" ? "" : scheduledDay(chip.element));
-  const signature = JSON.stringify([pathname, dayKey(new Date()), surface, chips.map(({ key }) => key), labels, days]);
+  const signature = JSON.stringify([locale(), pathname, dayKey(new Date()), surface, chips.map(({ key }) => key), labels, days]);
   unknown.invalidate(chips, labels);
 
   updatePopup({ settings: data.settings, findTask: (key, id) => {
@@ -188,6 +189,7 @@ function status() {
 
 function use(next) {
   data = next;
+  setLocale(next.settings.language);
   byForm = indexTasks(next.tasks);
   byId = new Map(next.tasks.map((task) => [task.id, task]));
   for (const [id, move] of earlierDays) {

@@ -1,12 +1,13 @@
 import { BANNER, BANNER_HEADING } from "../shared/calendar-format.js";
 import { element } from "../ui/dom.js";
+import { t } from "../shared/i18n/index.js";
 
 const ID = "powertasks-move";
 
 // "Move 4 to today" beside Calendar's own date heading, only while something is late.
 export function createMoveButton({ countLate, move }) {
   let count = 0;
-  let failure = "";
+  let failure = false;
   let isMoving = false;
   let asked = 0;
 
@@ -16,7 +17,7 @@ export function createMoveButton({ countLate, move }) {
 
     if (!(count || isMoving) || !heading) return shown?.remove();
 
-    const text = isMoving ? "Moving…" : failure || `Move ${count} to today`;
+    const text = isMoving ? t("move.moving") : failure ? t("move.failed") : t("move.button", { count });
 
     if (shown) {
       if (shown.textContent !== text) shown.textContent = text;
@@ -36,9 +37,9 @@ export function createMoveButton({ countLate, move }) {
       // Nor may one asked during the move bring the button back.
       asked += 1;
       count = 0;
-      failure = "";
+      failure = false;
     } catch {
-      failure = "Not moved, see PowerTasks";
+      failure = true;
     }
     isMoving = false;
     draw();
@@ -53,7 +54,7 @@ export function createMoveButton({ countLate, move }) {
     // A newer question has been asked since.
     if (mine !== asked) return;
     count = next;
-    failure = "";
+    failure = false;
     draw();
   }
 

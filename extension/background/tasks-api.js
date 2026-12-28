@@ -1,3 +1,5 @@
+import { t } from "../shared/i18n/index.js";
+
 const BASE = "https://tasks.googleapis.com/tasks/v1";
 
 async function request(path, token, { method = "GET", body } = {}) {
@@ -5,7 +7,7 @@ async function request(path, token, { method = "GET", body } = {}) {
   const response = await fetch(`${BASE}${path}`, { method, headers, ...(body && { body: JSON.stringify(body) }) });
 
   if (response.status === 401) await chrome.storage.session.remove(["accessToken", "expiresAt"]);
-  if (!response.ok) throw new Error(`Google Tasks answered ${response.status}.`);
+  if (!response.ok) throw new Error(t("error.tasks", { status: response.status }));
 
   return response.status === 204 ? null : response.json();
 }

@@ -14,6 +14,8 @@ import { movingPreview, movingSection } from "./settings/moving.js";
 import { scrollPreview } from "./settings/preview.js";
 import { progressSection } from "./settings/progress.js";
 import { shortcutsSection } from "./settings/shortcuts.js";
+import { applyPage } from "../shared/i18n/apply-page.js";
+import { setLocale, t } from "../shared/i18n/index.js";
 
 const message = document.getElementById("message");
 const actions = createActions({
@@ -37,13 +39,13 @@ function summaries({ settings: chosen, lists, isConnected }) {
   const hidden = [chosen.hideDone, chosen.hidePast].filter(Boolean).length;
 
   return {
-    lists: isConnected ? `${lists.length} ${lists.length === 1 ? "list" : "lists"}` : "Not connected",
-    look: chosen.enabled ? chosen.style[0].toUpperCase() + chosen.style.slice(1) : "Off",
-    deadlines: chosen.deadlineWarning ? "Flagged" : "Off",
-    hiding: hidden ? `${hidden} on` : "Off",
-    moving: chosen.autoMove ? "Daily" : "By hand",
-    progress: chosen.showProgress ? "Counting" : "Off",
-    sync: chosen.syncDrive ? "Syncing" : "This browser only",
+    lists: isConnected ? t("summary.lists", { count: lists.length }) : t("summary.notConnected"),
+    look: chosen.enabled ? t(`look.style.${chosen.style}`) : t("summary.off"),
+    deadlines: chosen.deadlineWarning ? t("summary.flagged") : t("summary.off"),
+    hiding: hidden ? t("summary.on", { count: hidden }) : t("summary.off"),
+    moving: chosen.autoMove ? t("summary.daily") : t("summary.byHand"),
+    progress: chosen.showProgress ? t("summary.counting") : t("summary.off"),
+    sync: chosen.syncDrive ? t("summary.syncing") : t("summary.browserOnly"),
   };
 }
 
@@ -71,11 +73,14 @@ function showCurrent() {
 }
 
 async function read() {
-  return Promise.all([ask("readOverview"), shortcutsSection(), ask("describeClient")]);
+  return Promise.all([ask("readOverview"), chrome.commands.getAll(), ask("describeClient")]);
 }
 
-function show([overview, shortcuts, client]) {
+function show([overview, commands, client]) {
   settings = overview.settings;
+  setLocale(settings.language);
+  applyPage(document);
+  const shortcuts = shortcutsSection(commands);
   fill("lists", listsSection(overview, actions));
   fill("look", lookSection(overview, actions), lookPreview(overview));
   fill("deadlines", deadlinesSection(overview, actions), deadlinesPreview(overview));

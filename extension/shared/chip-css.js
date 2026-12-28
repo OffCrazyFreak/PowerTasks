@@ -3,6 +3,7 @@ import { dimTextOn, mix, strongestTextOn, textOn } from "./colours.js";
 import { daysBetween, sinceLabel } from "./dates.js";
 import { PRIORITIES, priorityMarkUrl } from "./priority.js";
 import { colourFor } from "./settings.js";
+import { t } from "./i18n/index.js";
 
 // The reds of Calendar's own "Due:" entry, and its target icon.
 const LATE = { light: "#b3261e", dark: "#8c1d18" };
@@ -50,9 +51,9 @@ function lateRule(selector, { days, look, surface, isSchedule }) {
   if (isSchedule) return `${selector}{&${FILL},& ${FILL},&${LINE},& ${LINE}{outline:2px solid ${red}!important;outline-offset:2px}}`;
   // Around the whole entry, never half inside it.
   if (look === "outline") return `${selector}{outline:2px solid ${red}!important;border-radius:8px}`;
-  if (look === "text") return `${selector}{&${FILL}::after,& ${FILL}::after{content:"${days}d late" var(--powertasks-start,"");margin-left:auto;flex:none;padding:0 6px;font-size:11px;white-space:nowrap}}`;
+  if (look === "text") return `${selector}{&${FILL}::after,& ${FILL}::after{content:"${t("chip.daysLate", { days })}" var(--powertasks-start,"");margin-left:auto;flex:none;padding:0 6px;font-size:11px;white-space:nowrap}}`;
 
-  return `${selector}{&${FILL}::after,& ${FILL}::after{content:"${days}d" var(--powertasks-start,"");margin-left:auto;flex:none;height:14px;line-height:14px;`
+  return `${selector}{&${FILL}::after,& ${FILL}::after{content:"${t("chip.days", { days })}" var(--powertasks-start,"");margin-left:auto;flex:none;height:14px;line-height:14px;`
     + `padding:0 5px 0 18px;border-radius:6px;font-size:11px;white-space:nowrap;opacity:1;color:#fff;background:${TARGET} 5px center/10px no-repeat ${red}}}`;
 }
 

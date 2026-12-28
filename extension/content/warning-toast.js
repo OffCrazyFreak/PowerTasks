@@ -1,4 +1,5 @@
 import { element } from "../ui/dom.js";
+import { t } from "../shared/i18n/index.js";
 
 export function createToast(readDiagnostics) {
   let toast = null;
@@ -6,14 +7,14 @@ export function createToast(readDiagnostics) {
 
   async function copy(button) {
     await navigator.clipboard.writeText(readDiagnostics());
-    button.textContent = "Copied";
+    button.textContent = t("common.copied");
   }
 
   function build({ kind, message }) {
-    const copyButton = element("button", { type: "button", text: "Copy diagnostics", onclick: () => copy(copyButton) });
+    const copyButton = element("button", { type: "button", text: t("common.copyDiagnostics"), onclick: () => copy(copyButton) });
     const dismiss = element("button", {
       type: "button",
-      text: "Dismiss",
+      text: t("common.dismiss"),
       onclick: () => {
         dismissed = kind;
         toast.remove();

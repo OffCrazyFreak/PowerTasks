@@ -1,5 +1,6 @@
 import { updateSettings } from "./store.js";
 import { callTool } from "./tool-api.js";
+import { t } from "../shared/i18n/index.js";
 
 const GIVE_UP_CHECKING_AFTER = 7 * 24 * 60 * 60 * 1000;
 
@@ -30,7 +31,7 @@ export async function checkTime(task, changed) {
   if (!task.time || changed.scheduledTime === task.time) return;
 
   await updateSettings({ autoMove: false });
-  const lost = new Error(`Google changed the time of "${task.title}" (it was ${task.time.slice(0, 5)}), so daily moving is now off.`);
+  const lost = new Error(t("move.lostTime", { title: task.title, time: task.time.slice(0, 5) }));
 
   throw Object.assign(lost, { isLostTime: true });
 }
