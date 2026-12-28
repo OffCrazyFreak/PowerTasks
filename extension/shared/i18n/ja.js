@@ -266,7 +266,7 @@ export default {
   "progress.chart": "週ごとの完了タスク数 (過去 12 週間)",
   "progress.split": "リスト別の完了数 (過去 12 週間)",
   "progress.reached": "今日 {done} 件完了、目標達成",
-  "progress.perDay": "件/日",
+  "progress.perDay": "1日のタスク数",
   "progress.count": "完了タスクを数える",
   "progress.countHint": "ツールバーメニューの今日と今週の件数、下のグラフ",
   "progress.goal": "1 日の目標",
@@ -296,7 +296,7 @@ export default {
   "more.panel": "サイドパネルボタン",
   "more.quickAdd": "右クリックで追加",
   "more.quickAddHint": "ページ、リンク、選択テキストに「Google Tasks に追加」",
-  "more.calendar": "カレンダー",
+  "more.calendar": "Calendar",
   "more.keepEnd": "予定の終了時刻を固定",
   "more.keepEndHint": "Calendar の予定編集で開始を変えても終了は変わりません",
   "more.warnings": "不具合を知らせる",
@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { other: "このページの {count} 件のタスクに色がありません。Google Calendar が変更された可能性があります。" },
   "warning.unpainted": "このページのタスクを色分けできません。Google Calendar が変更された可能性があります。",
-  "warning.noChips": "この日にはタスクがありますが、ページに見つかりません。Calendar のサイドバーで Tasks にチェックが入っているか確認してください。",
+  "warning.noChips": "この日にはタスクがありますが、ページに見つかりません。Calendar のサイドバーで タスク にチェックが入っているか確認してください。",
 
   "change.done": { other: "{count} 件のタスクを完了にしました" },
   "change.reopen": { other: "{count} 件のタスクを未完了に戻しました" },

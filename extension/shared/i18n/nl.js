@@ -69,11 +69,11 @@ export default {
   "priority.label": "Prioriteit",
   "priority.urgent": "Dringend",
   "priority.high": "Hoog",
-  "priority.medium": "Normaal",
+  "priority.medium": "Gemiddeld",
   "priority.low": "Laag",
   "priority.mark.urgent": "Dringende prioriteit",
   "priority.mark.high": "Hoge prioriteit",
-  "priority.mark.medium": "Normale prioriteit",
+  "priority.mark.medium": "Gemiddelde prioriteit",
   "priority.mark.low": "Lage prioriteit",
 
   "select.date": "Datum wijzigen",

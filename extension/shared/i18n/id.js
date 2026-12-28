@@ -296,7 +296,7 @@ export default {
   "more.panel": "Tombol panel samping",
   "more.quickAdd": "Tambah lewat klik kanan",
   "more.quickAddHint": "“Tambahkan ke Google Tasks” pada halaman, link, atau teks terpilih",
-  "more.calendar": "Kalender",
+  "more.calendar": "Calendar",
   "more.keepEnd": "Pertahankan waktu selesai acara",
   "more.keepEndHint": "Mengubah waktu mulai di editor acara Calendar tidak menggeser waktu selesai",
   "more.warnings": "Beri tahu jika ada masalah",
@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { other: "{count} tugas di halaman ini tidak berwarna. Google Calendar mungkin sudah berubah." },
   "warning.unpainted": "Tugas di halaman ini tidak bisa diwarnai. Google Calendar mungkin sudah berubah.",
-  "warning.noChips": "Ada tugas terjadwal di hari ini, tetapi tidak ditemukan di halaman. Pastikan Tasks dicentang di sidebar Calendar.",
+  "warning.noChips": "Ada tugas terjadwal di hari ini, tetapi tidak ditemukan di halaman. Pastikan Tugas dicentang di sidebar Calendar.",
 
   "change.done": { other: "{count} tugas ditandai selesai" },
   "change.reopen": { other: "{count} tugas dibuka lagi" },
@@ -396,7 +396,7 @@ export default {
   "colour.Basil": "Kemangi",
   "colour.Sage": "Sage",
   "colour.Mint": "Mint",
-  "colour.Eucalyptus": "Kayu putih",
+  "colour.Eucalyptus": "Eukaliptus",
   "colour.Peacock": "Merak",
   "colour.Sky": "Langit",
   "colour.Azure": "Biru cerah",

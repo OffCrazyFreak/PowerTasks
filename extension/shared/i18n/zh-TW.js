@@ -266,7 +266,7 @@ export default {
   "progress.chart": "近 12 週每週完成的工作",
   "progress.split": "近 12 週各清單完成情形",
   "progress.reached": "今天完成 {done} 項，已達成目標",
-  "progress.perDay": "項/天",
+  "progress.perDay": "每天工作數",
   "progress.count": "統計已完成工作",
   "progress.countHint": "工具列選單中的今日與本週數量，以及下方圖表",
   "progress.goal": "每日目標",
@@ -296,7 +296,7 @@ export default {
   "more.panel": "側邊面板按鈕",
   "more.quickAdd": "按右鍵新增",
   "more.quickAddHint": "在網頁、連結或選取文字上「新增到 Google Tasks」",
-  "more.calendar": "日曆",
+  "more.calendar": "Calendar",
   "more.keepEnd": "保留活動結束時間",
   "more.keepEndHint": "在 Calendar 活動編輯器改開始時間，結束時間不變",
   "more.warnings": "發生問題時通知我",
@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { other: "本頁有 {count} 項工作沒有顏色。Google Calendar 可能已變更。" },
   "warning.unpainted": "無法為本頁工作上色。Google Calendar 可能已變更。",
-  "warning.noChips": "這天有安排工作，但頁面上找不到。請確認 Calendar 側欄已勾選 Tasks。",
+  "warning.noChips": "這天有安排工作，但頁面上找不到。請確認 Calendar 側欄已勾選 工作。",
 
   "change.done": { other: "已將 {count} 項工作標示為完成" },
   "change.reopen": { other: "已重新開啟 {count} 項工作" },

@@ -15,7 +15,7 @@ export default {
   "popup.coloursOff": "Couleurs désactivées",
   "popup.openCalendar": "Ouvrir ou recharger Google Calendar",
   "popup.settings": "Paramètres",
-  "popup.doneToday": "{today} terminées aujourd’hui",
+  "popup.doneToday": "Terminées aujourd’hui : {today}",
   "popup.goalToday": "{today} sur {goal} aujourd’hui",
   "popup.week": "{today}, {week} cette semaine",
   "popup.goalReached": "{line} · objectif atteint",
@@ -262,10 +262,10 @@ export default {
   "moving.noWeekends": "{label}, pas le week-end",
   "moving.afterButton": "Aujourd’hui, après « Reporter à aujourd’hui »",
 
-  "progress.weekLabel": "Semaine du {day} : {count} terminées",
+  "progress.weekLabel": "Semaine du {day}, terminées : {count}",
   "progress.chart": "Tâches terminées par semaine, 12 dernières semaines",
   "progress.split": "Terminées par liste, 12 dernières semaines",
-  "progress.reached": "{done} terminées aujourd’hui, objectif atteint",
+  "progress.reached": "Terminées aujourd’hui : {done}, objectif atteint",
   "progress.perDay": "Tâches par jour",
   "progress.count": "Compter les tâches terminées",
   "progress.countHint": "Total du jour et de la semaine dans le menu, et les graphiques ci-dessous",
@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { one: "{count} tâche de cette page n’a pas de couleur. Google Calendar a peut-être changé.", many: "{count} de tâches de cette page n’ont pas de couleur. Google Calendar a peut-être changé.", other: "{count} tâches de cette page n’ont pas de couleur. Google Calendar a peut-être changé." },
   "warning.unpainted": "Impossible de colorer les tâches de cette page. Google Calendar a peut-être changé.",
-  "warning.noChips": "Des tâches sont prévues ce jour, mais aucune n’a été trouvée sur la page. Vérifie que Tasks est coché dans la barre latérale de l’agenda.",
+  "warning.noChips": "Des tâches sont prévues ce jour, mais aucune n’a été trouvée sur la page. Vérifie que Tâches est coché dans la barre latérale de l’agenda.",
 
   "change.done": { one: "{count} tâche marquée terminée", many: "{count} de tâches marquées terminées", other: "{count} tâches marquées terminées" },
   "change.reopen": { one: "{count} tâche rouverte", many: "{count} de tâches rouvertes", other: "{count} tâches rouvertes" },

@@ -266,7 +266,7 @@ export default {
   "progress.chart": "最近 12 周每周完成的任务",
   "progress.split": "最近 12 周各列表完成情况",
   "progress.reached": "今天完成 {done} 个，已达成目标",
-  "progress.perDay": "个/天",
+  "progress.perDay": "每天任务数",
   "progress.count": "统计已完成任务",
   "progress.countHint": "工具栏菜单中的今日和本周数量，以及下方图表",
   "progress.goal": "每日目标",
@@ -296,7 +296,7 @@ export default {
   "more.panel": "侧边栏按钮",
   "more.quickAdd": "右键添加",
   "more.quickAddHint": "在网页、链接或所选文字上“添加到 Google Tasks”",
-  "more.calendar": "日历",
+  "more.calendar": "Calendar",
   "more.keepEnd": "保持活动结束时间",
   "more.keepEndHint": "在 Calendar 活动编辑器中改开始时间，结束时间不变",
   "more.warnings": "出问题时提醒我",
@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { other: "本页有 {count} 个任务没有颜色。Google Calendar 可能已改版。" },
   "warning.unpainted": "无法为本页任务着色。Google Calendar 可能已改版。",
-  "warning.noChips": "这一天安排了任务，但页面上未找到。请检查 Calendar 侧边栏中是否勾选了 Tasks。",
+  "warning.noChips": "这一天安排了任务，但页面上未找到。请检查 Calendar 侧边栏中是否勾选了 任务。",
 
   "change.done": { other: "已将 {count} 个任务标为完成" },
   "change.reopen": { other: "已重新打开 {count} 个任务" },

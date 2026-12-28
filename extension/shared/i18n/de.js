@@ -80,7 +80,7 @@ export default {
   "select.list": "In Liste verschieben",
   "select.delete": "Löschen",
   "select.deleteSure": { one: "{count} Aufgabe endgültig löschen?", other: "{count} Aufgaben endgültig löschen?" },
-  "select.moveTo": "Nach {target} verschieben",
+  "select.moveTo": "Verschieben: {target}",
   "select.picked": { one: "{count} ausgewählt", other: "{count} ausgewählt" },
   "select.assigned": { one: "{count} Aufgabe stammt aus Google Docs oder Chat und wird auch dort gelöscht.", other: "{count} Aufgaben stammen aus Google Docs oder Chat und werden auch dort gelöscht." },
   "select.done": "Fertig",
@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { one: "{count} Aufgabe auf dieser Seite hat keine Farbe. Google Calendar hat sich vielleicht geändert.", other: "{count} Aufgaben auf dieser Seite haben keine Farbe. Google Calendar hat sich vielleicht geändert." },
   "warning.unpainted": "Aufgaben auf dieser Seite können nicht gefärbt werden. Google Calendar hat sich vielleicht geändert.",
-  "warning.noChips": "Für diesen Tag sind Aufgaben geplant, aber auf der Seite wurden keine gefunden. Prüfe, ob Tasks in der Kalender-Seitenleiste angehakt ist.",
+  "warning.noChips": "Für diesen Tag sind Aufgaben geplant, aber auf der Seite wurden keine gefunden. Prüfe, ob Aufgaben in der Kalender-Seitenleiste angehakt ist.",
 
   "change.done": { one: "{count} Aufgabe als erledigt markiert", other: "{count} Aufgaben als erledigt markiert" },
   "change.reopen": { one: "{count} Aufgabe wieder geöffnet", other: "{count} Aufgaben wieder geöffnet" },

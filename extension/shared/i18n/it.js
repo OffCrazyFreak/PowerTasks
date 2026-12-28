@@ -15,7 +15,7 @@ export default {
   "popup.coloursOff": "Colori disattivati",
   "popup.openCalendar": "Apri o ricarica Google Calendar",
   "popup.settings": "Impostazioni",
-  "popup.doneToday": "{today} completate oggi",
+  "popup.doneToday": "Completate oggi: {today}",
   "popup.goalToday": "{today} di {goal} oggi",
   "popup.week": "{today}, {week} questa settimana",
   "popup.goalReached": "{line} · obiettivo raggiunto",
@@ -262,10 +262,10 @@ export default {
   "moving.noWeekends": "{label}, non nel weekend",
   "moving.afterButton": "Oggi, dopo “Sposta a oggi”",
 
-  "progress.weekLabel": "Settimana del {day}: {count} completate",
+  "progress.weekLabel": "Settimana del {day}, completate: {count}",
   "progress.chart": "Attività completate a settimana, ultime 12 settimane",
   "progress.split": "Completate per elenco, ultime 12 settimane",
-  "progress.reached": "{done} completate oggi, obiettivo raggiunto",
+  "progress.reached": "Completate oggi: {done}, obiettivo raggiunto",
   "progress.perDay": "Attività al giorno",
   "progress.count": "Conta le attività completate",
   "progress.countHint": "Il conteggio di oggi e della settimana nel menu e i grafici qui sotto",
@@ -340,7 +340,7 @@ export default {
 
   "warning.lost": { one: "{count} attività in questa pagina non ha colore. Google Calendar potrebbe essere cambiato.", many: "{count} di attività in questa pagina non hanno colore. Google Calendar potrebbe essere cambiato.", other: "{count} attività in questa pagina non hanno colore. Google Calendar potrebbe essere cambiato." },
   "warning.unpainted": "Impossibile colorare le attività in questa pagina. Google Calendar potrebbe essere cambiato.",
-  "warning.noChips": "Per questo giorno ci sono attività pianificate, ma nella pagina non se ne trovano. Controlla che Tasks sia spuntato nella barra laterale del calendario.",
+  "warning.noChips": "Per questo giorno ci sono attività pianificate, ma nella pagina non se ne trovano. Controlla che Attività sia spuntato nella barra laterale del calendario.",
 
   "change.done": { one: "{count} attività segnata come completata", many: "{count} di attività segnate come completate", other: "{count} attività segnate come completate" },
   "change.reopen": { one: "{count} attività riaperta", many: "{count} di attività riaperte", other: "{count} attività riaperte" },
