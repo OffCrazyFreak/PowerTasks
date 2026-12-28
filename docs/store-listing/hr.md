@@ -11,7 +11,7 @@ PRIORITETI I ROKOVI
 Dodijeli zadatku jedan od četiri prioriteta, prikazan u Kalendaru kao trake ili obojeni rub, ili mu postavi rok. Prioriteti su značajka samog PowerTasksa i ne vide se u Googleovim aplikacijama.
 
 DANAS, PRETRAŽIVANJE I SKUPNE IZMJENE
-Izbornik na alatnoj traci ili bočna ploča prikazuje zadatke koji kasne i koji su na redu, pretražuje sve popise te dovršava, pomiče na drugi datum, premješta ili briše više zadataka odjednom. Otvori povezane zadatke u Google Tasks. Klikni točku da promijeniš boju popisa ili, uz uključene boje pojedinih zadataka, boju zadatka. Klikni desnom tipkom na odabrani tekst ili poveznicu da to dodaš kao zadatak.
+Izbornik na alatnoj traci ili bočna ploča prikazuje zadatke koji kasne i koji su na redu, pretražuje sve popise te dovršava, pomiče na drugi datum, premješta ili briše više zadataka odjednom. Klikni zadatak da ga otvoriš na njegov dan u Google kalendaru; zadatak bez datuma otvara se u Google Tasks. Klikni točku da promijeniš boju popisa ili, uz uključene boje pojedinih zadataka, boju zadatka. Klikni desnom tipkom na odabrani tekst ili poveznicu da to dodaš kao zadatak.
 
 PREMJESTI NA DANAS
 Premjesti nedovršene zadatke na danas uz pregled i Poništi, tipkovničkim prečacem ili jednom dnevno. Svakodnevno premještanje nije obavezno i radi samo dok je preglednik pokrenut. Nakon premještanja zadataka provjeri vremena jer se vrijeme može izgubiti.

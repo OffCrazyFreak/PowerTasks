@@ -11,7 +11,7 @@ PRIORIDADES E PRAZOS
 Dê a uma tarefa uma de quatro prioridades, mostradas na Agenda como barras ou uma borda colorida, ou defina o prazo dela. As prioridades são do próprio PowerTasks e não aparecem nos apps do Google.
 
 HOJE, BUSCA E ALTERAÇÕES EM MASSA
-O menu da barra ou o painel lateral lista as tarefas atrasadas e as que vencem hoje, pesquisa em todas as listas e conclui, reagenda, move ou exclui várias de uma vez. Abra tarefas vinculadas no Google Tarefas. Clique em um ponto para mudar a cor de uma lista ou, com as cores por tarefa ativadas, de uma tarefa. Clique com o botão direito em um texto selecionado ou em um link para adicioná-lo como tarefa.
+O menu da barra ou o painel lateral lista as tarefas atrasadas e as que vencem hoje, pesquisa em todas as listas e conclui, reagenda, move ou exclui várias de uma vez. Clique em uma tarefa para abri-la no dia dela no Google Agenda; sem data, ela abre no Google Tarefas. Clique em um ponto para mudar a cor de uma lista ou, com as cores por tarefa ativadas, de uma tarefa. Clique com o botão direito em um texto selecionado ou em um link para adicioná-lo como tarefa.
 
 MOVER PARA HOJE
 Mova tarefas não concluídas para hoje com uma prévia e a opção Desfazer, com um atalho de teclado ou uma vez por dia. A movimentação diária é opcional e precisa do navegador aberto. Confira os horários depois de mover tarefas, porque um horário pode se perder.

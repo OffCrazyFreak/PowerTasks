@@ -11,7 +11,7 @@ PRIORITÀ E SCADENZE
 Assegna a un’attività una di quattro priorità, mostrate in Calendar come barre o bordo colorato, oppure imposta la sua scadenza. Le priorità sono una funzione di PowerTasks e non compaiono nelle app di Google.
 
 OGGI, RICERCA E MODIFICHE MULTIPLE
-Il menu della barra o il riquadro laterale elenca le attività in ritardo e in scadenza, cerca in tutti gli elenchi e ne completa, ripianifica, sposta o elimina diverse insieme. Apri le attività collegate in Google Tasks. Fai clic su un pallino per cambiare colore a un elenco o, con i colori per singola attività attivi, a un’attività. Fai clic destro su un testo selezionato o su un link per aggiungerlo come attività.
+Il menu della barra o il riquadro laterale elenca le attività in ritardo e in scadenza, cerca in tutti gli elenchi e ne completa, ripianifica, sposta o elimina diverse insieme. Fai clic su un’attività per aprirla nel suo giorno in Google Calendar; se non ha una data, si apre in Google Tasks. Fai clic su un pallino per cambiare colore a un elenco o, con i colori per singola attività attivi, a un’attività. Fai clic destro su un testo selezionato o su un link per aggiungerlo come attività.
 
 SPOSTA A OGGI
 Sposta a oggi le attività non completate con un’anteprima e la possibilità di annullare, con una scorciatoia da tastiera o una volta al giorno. Lo spostamento quotidiano è facoltativo e richiede il browser aperto. Controlla gli orari dopo aver spostato le attività, perché un orario può andare perso.

@@ -100,7 +100,7 @@
     "plan": "计划",
     "Search": "搜索",
     "Today and search, in one place": "今天与搜索，一处搞定",
-    "Search across lists and open linked tasks in Google Tasks.": "跨列表搜索，并在 Google Tasks 中打开链接的任务。",
+    "Search across lists and open a task on its day in Google Calendar.": "跨列表搜索，并在 Google 日历中打开任务所在的日期。",
     "Side panel": "侧边栏",
     "{count} tasks in all lists": "所有列表中共 {count} 个任务",
     "Your tasks beside any website": "任务常伴任何网站",

@@ -11,7 +11,7 @@ Her Google Görevler listesi kendi rengini alır. Bir listeyi gizle veya tek bir
 Bir göreve dört öncelikten birini ver (Takvim'de çubuklar veya renkli bir kenar olarak görünür) ya da son tarih belirle. Öncelikler PowerTasks'e özgüdür ve Google'ın uygulamalarında görünmez.
 
 BUGÜN, ARAMA VE TOPLU DEĞİŞİKLİKLER
-Araç çubuğu menüsü veya yan panel geciken ve günü gelen görevleri listeler, tüm listelerde arama yapar ve birden çok görevi aynı anda tamamlar, yeniden planlar, taşır veya siler. Bağlantılı görevleri Google Görevler'de aç. Bir listenin rengini, tek göreve özel renkler açıksa bir görevin rengini değiştirmek için noktaya tıkla. Seçili metni veya bir bağlantıyı görev olarak eklemek için sağ tıkla.
+Araç çubuğu menüsü veya yan panel geciken ve günü gelen görevleri listeler, tüm listelerde arama yapar ve birden çok görevi aynı anda tamamlar, yeniden planlar, taşır veya siler. Bir göreve tıklayınca Google Takvim'de kendi gününde açılır; tarihi olmayan görev Google Görevler'de açılır. Bir listenin rengini, tek göreve özel renkler açıksa bir görevin rengini değiştirmek için noktaya tıkla. Seçili metni veya bir bağlantıyı görev olarak eklemek için sağ tıkla.
 
 BUGÜNE TAŞI
 Bitmemiş görevleri önizleme ve Geri al seçeneğiyle, bir klavye kısayoluyla veya günde bir kez bugüne taşı. Günlük taşıma isteğe bağlıdır ve tarayıcının çalışıyor olmasını gerektirir. Görevleri taşıdıktan sonra saatleri kontrol et, çünkü bir saat kaybolabilir.

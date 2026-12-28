@@ -100,7 +100,7 @@
   "plan": "plan",
   "Search": "Pretraži",
   "Today and search, in one place": "Danas i pretraga na jednom mjestu",
-  "Search across lists and open linked tasks in Google Tasks.": "Pretraži sve popise i otvori povezane zadatke u usluzi Google Tasks.",
+  "Search across lists and open a task on its day in Google Calendar.": "Pretraži sve popise i otvori zadatak na njegov dan u Google kalendaru.",
   "Side panel": "Bočna ploča",
   "{count} tasks in all lists": "Zadataka na svim popisima: {count}",
   "Your tasks beside any website": "Tvoji zadaci uz svaku web-stranicu",

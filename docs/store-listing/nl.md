@@ -11,7 +11,7 @@ PRIORITEITEN EN DEADLINES
 Geef een taak een van vier prioriteiten, in Agenda getoond als balken of een gekleurde rand, of stel een deadline in. Prioriteiten zijn van PowerTasks zelf en zie je niet in de apps van Google.
 
 VANDAAG, ZOEKEN EN BULKWIJZIGINGEN
-Het werkbalkmenu of zijpaneel toont te late taken en taken voor vandaag, doorzoekt alle lijsten en voltooit, verzet, verplaatst of verwijdert er meerdere tegelijk. Open gekoppelde taken in Google Tasks. Klik op een stip om de kleur van een lijst te wijzigen of, als kleuren per taak aanstaan, van een taak. Klik met de rechtermuisknop op geselecteerde tekst of een link om die als taak toe te voegen.
+Het werkbalkmenu of zijpaneel toont te late taken en taken voor vandaag, doorzoekt alle lijsten en voltooit, verzet, verplaatst of verwijdert er meerdere tegelijk. Klik op een taak om die op zijn dag in Google Agenda te openen; een taak zonder datum opent in Google Tasks. Klik op een stip om de kleur van een lijst te wijzigen of, als kleuren per taak aanstaan, van een taak. Klik met de rechtermuisknop op geselecteerde tekst of een link om die als taak toe te voegen.
 
 NAAR VANDAAG
 Verplaats onvoltooide taken naar vandaag met een voorbeeld en de mogelijkheid om dit ongedaan te maken, met een sneltoets of eenmaal per dag. Dagelijks verplaatsen is optioneel en werkt alleen als de browser openstaat. Controleer de tijden na het verplaatsen van taken, want een tijd kan verloren gaan.

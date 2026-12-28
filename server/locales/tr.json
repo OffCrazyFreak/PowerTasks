@@ -100,7 +100,7 @@
   "plan": "plan",
   "Search": "Ara",
   "Today and search, in one place": "Bugün ve arama tek yerde",
-  "Search across lists and open linked tasks in Google Tasks.": "Listelerde ara ve bağlantılı görevleri Google Tasks'te aç.",
+  "Search across lists and open a task on its day in Google Calendar.": "Tüm listelerde ara ve bir görevi Google Takvim'de kendi gününde aç.",
   "Side panel": "Yan panel",
   "{count} tasks in all lists": "Tüm listelerdeki görev: {count}",
   "Your tasks beside any website": "Görevlerin her sitenin yanında",

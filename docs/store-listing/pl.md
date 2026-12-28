@@ -11,7 +11,7 @@ PRIORYTETY I TERMINY
 Nadaj zadaniu jeden z czterech priorytetów, widoczny w Kalendarzu jako paski lub kolorowa krawędź, albo ustaw jego termin. Priorytety to funkcja samego PowerTasks i nie pojawiają się w aplikacjach Google.
 
 DZIŚ, WYSZUKIWANIE I ZMIANY ZBIORCZE
-Menu na pasku narzędzi lub panel boczny pokazuje zadania zaległe i na dziś, przeszukuje wszystkie listy oraz pozwala ukończyć, przełożyć, przenieść lub usunąć kilka naraz. Otwieraj powiązane zadania w Google Tasks. Kliknij kropkę, aby zmienić kolor listy lub, przy włączonych kolorach pojedynczych zadań, zadania. Kliknij prawym przyciskiem zaznaczony tekst lub link, aby dodać go jako zadanie.
+Menu na pasku narzędzi lub panel boczny pokazuje zadania zaległe i na dziś, przeszukuje wszystkie listy oraz pozwala ukończyć, przełożyć, przenieść lub usunąć kilka naraz. Kliknij zadanie, aby otworzyć je w jego dniu w Kalendarzu Google; zadanie bez daty otworzy się w Google Tasks. Kliknij kropkę, aby zmienić kolor listy lub, przy włączonych kolorach pojedynczych zadań, zadania. Kliknij prawym przyciskiem zaznaczony tekst lub link, aby dodać go jako zadanie.
 
 PRZENIEŚ NA DZIŚ
 Przenoś nieukończone zadania na dziś z podglądem i opcją Cofnij, skrótem klawiszowym lub raz dziennie. Codzienne przenoszenie jest opcjonalne i wymaga uruchomionej przeglądarki. Po przeniesieniu zadań sprawdź godziny, ponieważ godzina może zostać utracona.

@@ -100,7 +100,7 @@
     "plan": "計画",
     "Search": "検索",
     "Today and search, in one place": "今日と検索をひとつに",
-    "Search across lists and open linked tasks in Google Tasks.": "全リストを検索し、リンクからタスクを Google Tasks で開けます。",
+    "Search across lists and open a task on its day in Google Calendar.": "全リストを検索し、タスクを Google カレンダーの該当日で開けます。",
     "Side panel": "サイドパネル",
     "{count} tasks in all lists": "全リストで {count} 件",
     "Your tasks beside any website": "どのサイトの横にもタスク",

@@ -11,7 +11,7 @@ PRIORIDADES Y FECHAS LÍMITE
 Asigna a una tarea una de cuatro prioridades, que se muestran en Calendar como barras o un borde de color, o ponle una fecha límite. Las prioridades son propias de PowerTasks y no aparecen en las aplicaciones de Google.
 
 HOY, BÚSQUEDA Y CAMBIOS EN BLOQUE
-El menú de la barra o el panel lateral muestra las tareas atrasadas y pendientes para hoy, busca en todas las listas y completa, reprograma, mueve o elimina varias a la vez. Abre las tareas vinculadas en Google Tasks. Haz clic en un punto para cambiar el color de una lista o, con los colores por tarea activados, de una tarea. Haz clic derecho en un texto seleccionado o en un enlace para añadirlo como tarea.
+El menú de la barra o el panel lateral muestra las tareas atrasadas y pendientes para hoy, busca en todas las listas y completa, reprograma, mueve o elimina varias a la vez. Haz clic en una tarea para abrirla en su día en Google Calendar; si no tiene fecha, se abre en Google Tasks. Haz clic en un punto para cambiar el color de una lista o, con los colores por tarea activados, de una tarea. Haz clic derecho en un texto seleccionado o en un enlace para añadirlo como tarea.
 
 PASAR A HOY
 Pasa las tareas sin terminar a hoy con vista previa y la opción Deshacer, con un atajo de teclado o una vez al día. El traslado diario es opcional y necesita que el navegador esté abierto. Revisa las horas después de mover tareas, porque una hora puede perderse.

@@ -11,7 +11,7 @@ PRIORITÄTEN UND FRISTEN
 Gib einer Aufgabe eine von vier Prioritäten, im Kalender als Balken oder farbiger Rand angezeigt, oder lege ihre Frist fest. Die Prioritäten sind eine eigene Funktion von PowerTasks und werden in den Apps von Google nicht angezeigt.
 
 HEUTE, SUCHE UND SAMMELÄNDERUNGEN
-Das Symbolleistenmenü oder die Seitenleiste listet verspätete und fällige Aufgaben auf, durchsucht alle Listen und erledigt, verlegt, verschiebt oder löscht mehrere auf einmal. Öffne verknüpfte Aufgaben in Google Tasks. Klicke auf einen Punkt, um die Farbe einer Liste oder, wenn Farben für einzelne Aufgaben aktiviert sind, einer Aufgabe zu ändern. Klicke mit der rechten Maustaste auf markierten Text oder einen Link, um ihn als Aufgabe hinzuzufügen.
+Das Symbolleistenmenü oder die Seitenleiste listet verspätete und fällige Aufgaben auf, durchsucht alle Listen und erledigt, verlegt, verschiebt oder löscht mehrere auf einmal. Klicke auf eine Aufgabe, um sie an ihrem Tag in Google Kalender zu öffnen; eine ohne Datum öffnet sich in Google Tasks. Klicke auf einen Punkt, um die Farbe einer Liste oder, wenn Farben für einzelne Aufgaben aktiviert sind, einer Aufgabe zu ändern. Klicke mit der rechten Maustaste auf markierten Text oder einen Link, um ihn als Aufgabe hinzuzufügen.
 
 AUF HEUTE VERSCHIEBEN
 Verschiebe unerledigte Aufgaben auf heute, mit Vorschau und Rückgängig, per Tastenkürzel oder einmal am Tag. Das tägliche Verschieben ist optional und setzt voraus, dass der Browser läuft. Prüfe nach dem Verschieben von Aufgaben die Uhrzeiten, denn eine Uhrzeit kann verloren gehen.
