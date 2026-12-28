@@ -1,12 +1,3 @@
-<p align="center">
-  <a href="https://powertasks.app">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/demo/powertasks-dark.svg">
-      <img src="docs/demo/powertasks-light.svg" alt="PowerTasks in Google Calendar: tasks take the colour of their list, unfinished ones move to today, priorities and late flags appear, and a task is added from a web page" width="100%">
-    </picture>
-  </a>
-</p>
-
 # PowerTasks
 
 **Colour Google Tasks by list in Google Calendar. Set priorities, search across lists and move unfinished tasks to today with a preview and Undo.**
@@ -22,6 +13,15 @@ PowerTasks automatically colours tasks by list so you can tell work, studies and
 The toolbar, side panel, New task window and Settings follow your browser’s light or dark theme. On narrow screens, scroll the Settings tabs sideways to reach all eight sections.
 
 It is a browser extension with no dependencies and no build step, plus a small sign-in server. The code is source-available under BUSL-1.1. PowerTasks is not made or endorsed by Google.
+
+<p align="center">
+  <a href="https://powertasks.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/demo/powertasks-dark.svg">
+      <img src="docs/demo/powertasks-light.svg" alt="PowerTasks in Google Calendar: tasks take the colour of their list, unfinished ones move to today, priorities and late flags appear, and a task is added from a web page" width="100%">
+    </picture>
+  </a>
+</p>
 
 ## Features
 
