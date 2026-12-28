@@ -2,6 +2,7 @@ import { frame, layout, chipsAt, spread, travel, weekGrid } from "../layout.js";
 import { add, at, fade, popIn, recolour } from "../parts.js";
 import { LISTS, TASKS } from "../tasks.js";
 import { EASE } from "../timeline.js";
+import { say } from "../../words.js";
 
 // Round again: the tasks fly back from the last scene to their days and lose their colour on the way.
 function flyBack(timeline, spots, chips) {
@@ -20,9 +21,9 @@ function flyBack(timeline, spots, chips) {
 }
 
 export const listColours = {
-  name: "List colours",
-  title: "Every list gets its own colour",
-  text: "Work, studies, home and hobbies, told apart at a glance.",
+  name: say("List colours"),
+  title: say("Every list gets its own colour"),
+  text: say("Work, studies, home and hobbies, told apart at a glance."),
   build(timeline, box, isFlowing) {
     const spots = layout(box);
     const grid = weekGrid(box, spots);

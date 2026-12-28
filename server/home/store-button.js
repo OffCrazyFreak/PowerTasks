@@ -1,20 +1,25 @@
 import { CHROME, EDGE, FIREFOX, FIREFOX_IS_LIVE } from "./stores.js";
+import { addressPrefix, say, speaking } from "../words.js";
 
 // The versions named in extension/manifest.json.
 const OLDEST = { chrome: 140, firefox: 142 };
-const RUNS_IN = `Chrome, Edge, Brave, Opera and Vivaldi${FIREFOX_IS_LIVE ? ", Firefox and Zen" : ""}`;
+const BROWSERS = ["Chrome", "Edge", "Brave", "Opera", "Vivaldi", ...(FIREFOX_IS_LIVE ? ["Firefox", "Zen"] : [])];
+// British English, so the English list has no comma before "and".
+const RUNS_IN = new Intl.ListFormat(speaking() === "en" ? "en-GB" : speaking()).format(BROWSERS);
+
+const installs = (browser) => say("Opens the Chrome Web Store, which {browser} installs from.", { browser });
 
 const LOOKS = {
-  chrome: { text: "Add to Chrome", href: CHROME },
-  brave: { text: "Add to Brave", href: CHROME, note: "Opens the Chrome Web Store, which Brave installs from." },
-  opera: { text: "Add to Opera", href: CHROME, note: "Opens the Chrome Web Store, which Opera installs from." },
-  edge: { text: "Add to Edge", href: EDGE },
+  chrome: { text: say("Add to Chrome"), href: CHROME },
+  brave: { text: say("Add to Brave"), href: CHROME, note: installs("Brave") },
+  opera: { text: say("Add to Opera"), href: CHROME, note: installs("Opera") },
+  edge: { text: say("Add to Edge"), href: EDGE },
   firefox: FIREFOX_IS_LIVE
-    ? { text: "Add to Firefox", href: FIREFOX }
-    : { text: "Firefox version in review", note: `Mozilla is checking it. Until then it runs in ${RUNS_IN}.` },
-  safari: { text: "Not available for Safari", note: `It runs in ${RUNS_IN} on a computer.` },
-  mobile: { text: "Send to my computer", isShare: true, note: "PowerTasks runs in desktop browsers. Send yourself the link." },
-  unknown: { text: "Get it for Chrome", href: CHROME, note: "Using another browser? Pick it below." },
+    ? { text: say("Add to Firefox"), href: FIREFOX }
+    : { text: say("Firefox version in review"), note: say("Mozilla is checking it. Until then it runs in {browsers}.", { browsers: RUNS_IN }) },
+  safari: { text: say("Not available for Safari"), note: say("It runs in {browsers} on a computer.", { browsers: RUNS_IN }) },
+  mobile: { text: say("Send to my computer"), isShare: true, note: say("PowerTasks runs in desktop browsers. Send yourself the link.") },
+  unknown: { text: say("Get it for Chrome"), href: CHROME, note: say("Using another browser? Pick it below.") },
 };
 
 // Vivaldi names itself Chrome and Zen names itself Firefox, so they get those buttons.
@@ -43,7 +48,7 @@ export function buttonFor({ id, isOld }) {
 
   if (!isOld || !look.href) return look;
 
-  return { ...look, note: id === "firefox" ? `Update Firefox first: PowerTasks needs version ${OLDEST.firefox} or newer.` : "Update your browser first. This version is too old for PowerTasks." };
+  return { ...look, note: id === "firefox" ? say("Update Firefox first: PowerTasks needs version {version} or newer.", { version: OLDEST.firefox }) : say("Update your browser first. This version is too old for PowerTasks.") };
 }
 
 // Any other visitor keeps the puzzle piece.
@@ -52,15 +57,15 @@ export function logoFor({ id }) {
 }
 
 async function sendLink(note) {
-  const url = "https://powertasks.app/";
+  const url = ["https://powertasks.app", addressPrefix(speaking()), "/"].join("");
 
   try {
     if (navigator.share) return await navigator.share({ title: "PowerTasks", url });
 
     await navigator.clipboard.writeText(url);
-    note.textContent = "Link copied. Open it on your computer.";
+    note.textContent = say("Link copied. Open it on your computer.");
   } catch (error) {
-    if (error.name !== "AbortError") note.textContent = "Open powertasks.app on your computer.";
+    if (error.name !== "AbortError") note.textContent = say("Open powertasks.app on your computer.");
   }
 }
 

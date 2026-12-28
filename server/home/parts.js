@@ -1,5 +1,6 @@
 import { LEVELS, TASKS } from "./tasks.js";
 import { EASE } from "./timeline.js";
+import { say } from "../words.js";
 
 const CURSOR = '<svg viewBox="0 0 24 24"><path d="M4 2l15 11.5-6.6.8L16 22l-3.2 1.4-3.6-7.6L4 20.4z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 const TARGET = '<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="6" cy="6" r="4.8"/><circle cx="6" cy="6" r="1.5" fill="#fff"/></svg>';
@@ -31,7 +32,7 @@ export function signal(rank = -1) {
 // What a row in a list shows after its name.
 export function taskTail(id) {
   const { rank, lateDays } = TASKS[id];
-  const flag = lateDays ? `<span class="late">${TARGET}<span>${lateDays}d</span></span>` : "";
+  const flag = lateDays ? `<span class="late">${TARGET}<span>${say("{days}d", { days: lateDays })}</span></span>` : "";
 
   return { tail: `${flag}<span class="level">${LEVELS[rank][0]}</span>${signal(rank)}` };
 }

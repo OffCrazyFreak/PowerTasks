@@ -2,9 +2,10 @@ import { browserWindow, windowSpots } from "../browser-window.js";
 import { chipsAt, frame } from "../layout.js";
 import { add, at, fade, pointer, popIn, press, spotOf } from "../parts.js";
 import { EASE } from "../timeline.js";
+import { say } from "../../words.js";
 
-const FORM = `<h4><i></i>New task</h4><label>Title<b>Book the campsite</b></label>
-<div><label>List<b>Home</b></label><label>Date<b>Today</b></label></div><em>Add task</em>`;
+const FORM = `<h4><i></i>${say("New task")}</h4><label>${say("Title")}<b>${say("Book the campsite")}</b></label>
+<div><label>${say("List")}<b>${say("Home")}</b></label><label>${say("Date")}<b>${say("Today")}</b></label></div><em>${say("Add task")}</em>`;
 const [RIGHT_CLICK, PICK, SUBMIT] = [900, 1500, 3000];
 
 // Today's column in short: beside the page, or under it on a phone.
@@ -17,18 +18,18 @@ function todaySpots({ width, height, isPhone }, page) {
 }
 
 export const addByRightClick = {
-  name: "Right-click",
-  title: "Add a task from any page",
-  text: "Select text, right-click and choose Add to Google Tasks. The words become the title.",
+  name: say("Right-click"),
+  title: say("Add a task from any page"),
+  text: say("Select text, right-click and choose Add to Google Tasks. The words become the title."),
   build(timeline, box) {
     const { half } = windowSpots(box);
     const today = todaySpots(box, half);
     const { node: page } = browserWindow(half);
     const picked = page.querySelector(".picked");
     const words = spotOf(picked);
-    const head = add(`abs ${box.isPhone ? "big small" : "day today"}`, box.isPhone ? "Today" : "Thu<b>24</b>");
+    const head = add(`abs ${box.isPhone ? "big small" : "day today"}`, box.isPhone ? say("Today") : `${say("Thu")}<b>24</b>`);
     const chips = chipsAt(today.spots, today.chipHeight);
-    const menu = add("abs menu", "<span>Copy</span><span>Print</span><span class=\"chosen\"><i></i>Add to Google Tasks</span>");
+    const menu = add("abs menu", `<span>${say("Copy")}</span><span>${say("Print")}</span><span class="chosen"><i></i>${say("Add to Google Tasks")}</span>`);
     const form = add("abs form", FORM);
     const [menuX, menuY] = [words.x + words.width * 0.6, Math.min(words.y + 14, (box.isPhone ? box.height : half.height) - menu.offsetHeight - 4)];
     const [formX, formY] = [Math.max(8, half.width * 0.5 - form.offsetWidth / 2), Math.max(8, half.height * 0.52 - form.offsetHeight / 2)];

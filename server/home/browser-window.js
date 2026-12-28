@@ -1,10 +1,11 @@
+import { say } from "../words.js";
 import { add, at } from "./parts.js";
 
 const line = (width) => `<p class="line" style="width:${width}%"></p>`;
 
 const PAGES = {
-  lake: { tab: "Lake walks", body: `<h3>Lakeside days</h3>${line(96)}${line(88)}<p class="words"><span class="picked"><i></i>Book the campsite</span></p>${line(92)}${line(70)}<p class="photo lake"></p>` },
-  soup: { tab: "Soup", body: `<h3>Lentil soup</h3>${line(70)}${line(82)}<p class="words">Soak overnight.</p>${line(90)}${line(64)}<p class="photo soup"></p>` },
+  lake: { tab: say("Lake walks"), body: `<h3>${say("Lakeside days")}</h3>${line(96)}${line(88)}<p class="words"><span class="picked"><i></i>${say("Book the campsite")}</span></p>${line(92)}${line(70)}<p class="photo lake"></p>` },
+  soup: { tab: say("Soup"), body: `<h3>${say("Lentil soup")}</h3>${line(70)}${line(82)}<p class="words">${say("Soak overnight.")}</p>${line(90)}${line(64)}<p class="photo soup"></p>` },
 };
 
 // The window takes the left side while a task lands in the calendar, and the whole stage beside the side panel.

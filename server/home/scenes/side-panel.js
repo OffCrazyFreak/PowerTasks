@@ -4,14 +4,15 @@ import { add, at, fade, pointer, popIn, spotOf } from "../parts.js";
 import { BY_PRIORITY } from "../tasks.js";
 import { menuRow, menuTop } from "../tasks-menu.js";
 import { EASE } from "../timeline.js";
+import { say } from "../../words.js";
 
 const ROWS = [...BY_PRIORITY, "campsite"];
 const [OPEN, SWITCH] = [550, 2100];
 
 export const sidePanel = {
-  name: "Side panel",
-  title: "Your tasks beside any website",
-  text: "Open the side panel from the toolbar menu. It stays while you browse.",
+  name: say("Side panel"),
+  title: say("Your tasks beside any website"),
+  text: say("Open the side panel from the toolbar menu. It stays while you browse."),
   build(timeline, box) {
     const { half, whole } = windowSpots(box);
     const { node: page, lake, soup, tabs } = browserWindow(whole);
@@ -20,7 +21,7 @@ export const sidePanel = {
     const room = whole.height - 36;
     const isShort = room < 170 + ROWS.length * 38;
     const rows = isShort ? ROWS.slice(0, Math.floor((room - 112) / 32)) : ROWS;
-    const panel = add(`tasks-menu side${isShort ? " short" : ""}`, `${menuTop()}<p class="menu-heading">Today</p><ul>${rows.map(menuRow).join("")}</ul>`, page);
+    const panel = add(`tasks-menu side${isShort ? " short" : ""}`, `${menuTop()}<p class="menu-heading">${say("Today")}</p><ul>${rows.map(menuRow).join("")}</ul>`, page);
     const tab = spotOf(tabs[1]);
 
     timeline.to(page, [frame(half, half.height), frame(whole, whole.height)], 0, 520, EASE.move);

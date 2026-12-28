@@ -23,9 +23,11 @@ a.browser:hover{background:rgba(255,255,255,.09);color:var(--fg)}
 .github:hover{background:#ffffff14;border-color:var(--fg)}
 .foot a:hover{text-decoration:underline}
 .github svg{width:26px;height:26px}
-.foot{grid-area:4/1;align-self:end;position:relative;display:flex;gap:26px;width:fit-content;font-size:15px;color:var(--dim)}
+.foot{grid-area:4/1;align-self:end;position:relative;display:flex;flex-wrap:wrap;column-gap:26px;width:fit-content;font-size:15px;color:var(--dim)}
 .foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .foot a:hover{color:var(--fg)}
+.language{min-height:44px;border:0;background:var(--bg);color:inherit;font:inherit;cursor:pointer}
+.language:hover{color:var(--fg)}
 .features{font-size:19px;line-height:1.9;padding-left:1.2em}
 
 .tour{min-width:0;display:flex;flex-direction:column}

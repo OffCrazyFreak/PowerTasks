@@ -2,6 +2,7 @@ import { chipsAt, layout, travel } from "../layout.js";
 import { add, at, fade, popIn, pulse, taskTail } from "../parts.js";
 import { BY_PRIORITY, TASKS } from "../tasks.js";
 import { EASE } from "../timeline.js";
+import { say } from "../../words.js";
 
 const TURNS = [500, 1450, 2350];
 
@@ -23,7 +24,7 @@ function bigCount(timeline, { width, height }) {
 
   Object.assign(holder.style, { width: `${size * 0.8}px`, height: `${size * 0.86}px`, transform: at(x, y), fontSize: `${size}px` });
   roll(timeline, holder, ["1", "2", "3"], "abs count", size);
-  ["day late", "days late"].forEach((words, index) => {
+  [say("day late"), say("days late")].forEach((words, index) => {
     const node = add("abs unit", words);
 
     popIn(timeline, node, TURNS[index] + 60, x + 4, y + size * 0.84 + 20);
@@ -32,16 +33,16 @@ function bigCount(timeline, { width, height }) {
 }
 
 export const deadlines = {
-  name: "Deadlines",
-  title: "A missed deadline counts the days",
-  text: "A red tag shows how many days after its deadline a task is scheduled.",
+  name: say("Deadlines"),
+  title: say("A missed deadline counts the days"),
+  text: say("A red tag shows how many days after its deadline a task is scheduled."),
   build(timeline, box) {
     const { ranked, flagged, rowHeight } = layout(box);
     const chips = chipsAt(ranked, rowHeight, taskTail);
     const heading = add("abs roller");
 
     Object.assign(heading.style, { width: `${box.width}px`, height: "44px", transform: at(0, 8) });
-    roll(timeline, heading, ["Today", "A day later", "Two days later"], "abs big", 44);
+    roll(timeline, heading, [say("Today"), say("A day later"), say("Two days later")], "abs big", 44);
     if (!box.isPhone) bigCount(timeline, box);
 
     BY_PRIORITY.forEach((id, index) => {
@@ -61,7 +62,7 @@ export const deadlines = {
       timeline.step(0, TURNS[2] + 200, (share) => {
         const passed = TURNS.filter((turn) => share * (TURNS[2] + 200) >= turn + 200).length;
 
-        flag.lastChild.textContent = `${Math.max(1, passed - first)}d`;
+        flag.lastChild.textContent = say("{days}d", { days: Math.max(1, passed - first) });
       });
     }
   },

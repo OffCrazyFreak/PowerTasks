@@ -1,4 +1,7 @@
 import { Backdrop } from "./home/backdrop.js";
+import { setUpLanguagePicker } from "./picker.js";
+
+setUpLanguagePicker();
 
 const backdrop = new Backdrop(document.getElementById("backdrop"));
 const calm = window.matchMedia("(prefers-reduced-motion:reduce)");

@@ -37,7 +37,9 @@ The home page, privacy policy and terms share the fonts, logo and base styles in
 
 When you change the terms or the privacy policy, raise `UPDATED` in `server/legal.js`. If the change to the terms matters to users, raise `TERMS` in `extension/shared/terms.js` to the same day too and release: everyone signed in sees a note once.
 
-When Mozilla approves the Firefox listing, set `FIREFOX_IS_LIVE` in `server/home/stores.js`: the button and the Firefox logo on the home page then link to it. The oldest browser versions in `server/home/store-button.js` follow `extension/manifest.json`. The line on the home page about Google Tasks and Drive stays visible, because Google's review asks for it. The browser logos keep their own colours, as their makers ask; their source's licence is beside them in `server/home/logos`. The home page's fonts are cut to Latin letters; their licences are beside them in `server/home/fonts`.
+When Mozilla approves the Firefox listing, set `FIREFOX_IS_LIVE` in `server/home/stores.js`: the button and the Firefox logo on the home page then link to it. The oldest browser versions in `server/home/store-button.js` follow `extension/manifest.json`. The line on the home page about Google Tasks and Drive stays visible, because Google's review asks for it. The browser logos keep their own colours, as their makers ask; their source's licence is beside them in `server/home/logos`. The home page's fonts are cut to Latin letters, with the Central European and Turkish ones; other scripts use the system font. Their licences are beside them in `server/home/fonts`.
+
+Each language has its own address (`/hr/terms-of-use`), and its words and legal texts live in `server/locales/<code>.json`. English stays in the source. `npm test` fails when a translation misses a word, a heading or a link, so change all of them with the English. A legal page's translation says that the English version counts.
 
 ## Look now and then
 

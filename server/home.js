@@ -1,7 +1,8 @@
 // The home page: one screen with the store button on the left and an animated tour on the right.
 import { CHROME, EDGE, FIREFOX, FIREFOX_IS_LIVE } from "./home/stores.js";
 import { FONTS, LOGO } from "./brand.js";
-import { head, SITE } from "./legal.js";
+import { head, languagePicker, SITE } from "./legal.js";
+import { addressPrefix, say, speaking, spokenWords } from "./words.js";
 
 // Filled in by bundle.py from the home folder.
 const PARTS = { style: "", script: "" };
@@ -24,11 +25,11 @@ const BROWSERS = [
 function browserLink([name, store]) {
   const face = `<img src="/logos/${name.toLowerCase()}.svg" alt="" width="32" height="32"><span>${name}</span>`;
 
-  return store ? `<li><a class="browser" href="${store}">${face}</a></li>` : `<li><span class="browser soon">${face}<small>in review</small></span></li>`;
+  return store ? `<li><a class="browser" href="${store}">${face}</a></li>` : `<li><span class="browser soon">${face}<small>${say("in review")}</small></span></li>`;
 }
 
 // Read by people without JavaScript, who see no tour.
-const FEATURES = [
+export const FEATURES = [
   "A colour for every task list, or for a single task",
   "Unfinished tasks move to today, with a preview and Undo",
   "Four levels of priority",
@@ -41,10 +42,13 @@ const FEATURES = [
 
 // Google's review needs the home page to say why it asks for data, so the .why line stays in plain sight.
 // The button starts as the Chrome one and store-button.js fits it to the browser. All stores stay listed.
-export const HOME_PAGE = `<!doctype html>
-<html lang="en">
+// Its script reads the page's words from here; "<" is escaped so no word can end the script early.
+const carriedWords = () => (speaking() === "en" ? "" : `<script type="application/json" id="words">${JSON.stringify(spokenWords()).replaceAll("<", "\\u003c")}</script>\n`);
+
+export const homePage = () => `<!doctype html>
+<html lang="${speaking()}">
 <head>
-${head("PowerTasks | List colours and priorities for Google Calendar", "/", PARTS.style)}
+${head(say("PowerTasks | List colours and priorities for Google Calendar"), "/", PARTS.style)}
 ${FONTS}
 ${SITE_NAME}
 </head>
@@ -54,23 +58,23 @@ ${SITE_NAME}
 <a class="github" href="https://github.com/OffCrazyFreak/gcal-powertasks">${GITHUB_MARK}<span>GitHub</span></a>
 <div class="intro">
 <h1 class="brand">${LOGO}PowerTasks</h1>
-<p class="lead">Colour Google Tasks by list in Google Calendar. Set priorities, search across lists and move unfinished tasks to today with a preview and Undo. Free browser extension.</p>
-<a class="get" id="get" href="${CHROME}">${PUZZLE}<span>Add to Chrome</span></a>
-<button class="get" id="share" type="button" hidden>Send to my computer</button>
+<p class="lead">${say("Colour Google Tasks by list in Google Calendar. Set priorities, search across lists and move unfinished tasks to today with a preview and Undo. Free browser extension.")}</p>
+<a class="get" id="get" href="${CHROME}">${PUZZLE}<span>${say("Add to Chrome")}</span></a>
+<button class="get" id="share" type="button" hidden>${say("Send to my computer")}</button>
 <p class="note" id="note" role="status"></p>
-<ul class="browsers" aria-label="All browsers">${BROWSERS.map(browserLink).join("")}</ul>
-<p class="why">It asks for your Google Tasks to colour, move and edit them, and for Google Drive only if you sync settings.</p>
+<ul class="browsers" aria-label="${say("All browsers")}">${BROWSERS.map(browserLink).join("")}</ul>
+<p class="why">${say("It asks for your Google Tasks to colour, move and edit them, and for Google Drive only if you sync settings.")}</p>
 </div>
-<noscript><style>.tour{display:none}</style><ul class="features">${FEATURES.map((feature) => `<li>${feature}</li>`).join("")}</ul></noscript>
-<section class="tour" aria-roledescription="carousel" aria-label="What PowerTasks does">
-<div class="tabs" role="tablist" aria-label="Features" id="tabs"></div>
+<noscript><style>.tour{display:none}</style><ul class="features">${FEATURES.map((feature) => `<li>${say(feature)}</li>`).join("")}</ul></noscript>
+<section class="tour" aria-roledescription="carousel" aria-label="${say("What PowerTasks does")}">
+<div class="tabs" role="tablist" aria-label="${say("Features")}" id="tabs"></div>
 <div role="tabpanel" id="panel" aria-live="off" tabindex="0">
 <div class="caption" id="caption"></div>
 <div class="stage" id="stage" aria-hidden="true"></div>
 </div>
 </section>
-<footer class="foot"><a href="/privacy-policy">Privacy policy</a> <a href="/terms-of-use">Terms of use</a></footer>
+<footer class="foot"><a href="${addressPrefix(speaking())}/privacy-policy">${say("Privacy policy")}</a> <a href="${addressPrefix(speaking())}/terms-of-use">${say("Terms of use")}</a> ${languagePicker("/")}</footer>
 </main>
-<script type="module">${PARTS.script}</script>
+${carriedWords()}<script type="module">${PARTS.script}</script>
 </body>
 </html>`;

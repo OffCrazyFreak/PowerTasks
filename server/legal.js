@@ -1,5 +1,6 @@
 // The public terms, privacy and uninstall pages, and what every page shares. WHO and CONTACT are filled in when the server is bundled.
 import { FONTS, LOGO } from "./brand.js";
+import { addressPrefix, offered, say, speaking, TRANSLATIONS, WEB_LANGUAGES } from "./words.js";
 
 const READING_SCRIPT = "";
 const LEGAL_STYLE = "";
@@ -8,66 +9,94 @@ export const WHO = "CONTROLLER-NAME-TO-BE-SET, Croatia";
 export const CONTACT = "CONTACT-ADDRESS-TO-BE-SET";
 
 export const SITE = "https://powertasks.app";
-const SUMMARIES = {
+export const SUMMARIES = {
   "/": "Colour Google Tasks by list in Google Calendar. Set priorities, flag missed deadlines, search tasks and move unfinished work to today with a preview and Undo.",
   "/privacy-policy": "How PowerTasks uses Google Tasks and optional Drive sync, what stays in your browser and how to remove your data or revoke access.",
   "/terms-of-use": "Read the PowerTasks terms of use, including how moving, editing, syncing and deleting Google Tasks work and when you can undo changes.",
   "/uninstalled": "What stays in Google Tasks after you remove PowerTasks and how to disconnect your account.",
 };
 
-const IMAGE_ALT = "PowerTasks showing four colour-coded Google Tasks with priorities and the Move to today button";
+export const IMAGE_ALT = "PowerTasks showing four colour-coded Google Tasks with priorities and the Move to today button";
 
-// `path` is the page's own address, so search engines keep one copy of each.
+const addressOf = (language, path) => `${addressPrefix(language)}${path}`;
+
+function alternates(path) {
+  if (offered().length === 1) return "";
+
+  return [...offered().map((language) => [language, addressOf(language, path)]), ["x-default", path]]
+    .map(([language, address]) => `<link rel="alternate" hreflang="${language}" href="${SITE}${address}">`).join("\n");
+}
+
+export function languagePicker(path) {
+  if (offered().length === 1) return "";
+
+  const options = offered().map((language) => `<option value="${addressOf(language, path)}"${language === speaking() ? " selected" : ""} lang="${language}">${WEB_LANGUAGES[language]}</option>`);
+
+  return `<select class="language" aria-label="${say("Language")}" autocomplete="off">${options.join("")}</select>`;
+}
+
+// `path` is the page's address in English; each language has its own, so search engines keep one copy of each.
 export function head(title, path, style) {
+  const address = addressOf(speaking(), path);
+
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
-<meta name="description" content="${SUMMARIES[path]}">
-<link rel="canonical" href="${SITE}${path}">
+<meta name="description" content="${say(SUMMARIES[path])}">
+<link rel="canonical" href="${SITE}${address}">
+${alternates(path)}
 <link rel="icon" type="image/png" href="/icon.png?v=2">
 ${path === "/uninstalled" ? '<meta name="robots" content="noindex">' : ""}
 <meta property="og:site_name" content="PowerTasks">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
-<meta property="og:description" content="${SUMMARIES[path]}">
-<meta property="og:url" content="${SITE}${path}">
+<meta property="og:description" content="${say(SUMMARIES[path])}">
+<meta property="og:url" content="${SITE}${address}">
 <meta property="og:image" content="${SITE}/shot.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${IMAGE_ALT}">
+<meta property="og:image:alt" content="${say(IMAGE_ALT)}">
 <meta name="twitter:image" content="${SITE}/shot.png?v=3">
-<meta name="twitter:image:alt" content="${IMAGE_ALT}">
+<meta name="twitter:image:alt" content="${say(IMAGE_ALT)}">
 <meta name="twitter:card" content="summary_large_image">
 <style>${style}</style>`;
 }
 
 function shell(title, path, body) {
-  const current = (link) => (link === path ? ' aria-current="page"' : "");
+  const link = (page, text) => `<a href="${addressOf(speaking(), page)}"${page === path ? ' aria-current="page"' : ""}>${say(text)}</a>`;
 
   return `<!doctype html>
-<html lang="en">
+<html lang="${speaking()}">
 <head>
 ${head(title, path, LEGAL_STYLE)}${FONTS}
 </head>
 <body>
 <canvas id="backdrop" aria-hidden="true"></canvas>
-<nav><a class="brand" href="/">${LOGO}PowerTasks</a>
-<div><a href="/privacy-policy"${current("/privacy-policy")}>Privacy policy</a>
-<a href="/terms-of-use"${current("/terms-of-use")}>Terms of use</a></div></nav>
+<nav><a class="brand" href="${addressOf(speaking(), "/")}">${LOGO}PowerTasks</a>
+<div>${link("/privacy-policy", "Privacy policy")}
+${link("/terms-of-use", "Terms of use")}</div></nav>
 <main>
 ${body}
-<h2>Contact</h2>
+<h2>${say("Contact")}</h2>
 <p>${WHO}. ${CONTACT}</p>
+${languagePicker(path)}
 </main><script type="module">${READING_SCRIPT}</script>
 </body>
 </html>`;
 }
 
-function page(title, path, body) {
-  return shell(`PowerTasks: ${title}`, path, `<h1>${title}</h1>\n<p>Last updated ${UPDATED}.</p>\n${body}`);
+// A translated body links to the English addresses, which are moved to its own language here.
+function page(path, name, title, english) {
+  const translated = TRANSLATIONS[speaking()]?.[name];
+  const body = translated ? translated.replace(/href="\/(privacy-policy|terms-of-use)"/g, `href="${addressPrefix(speaking())}/$1"`) : english;
+
+  // The uninstall page is not a legal text, so it needs no word on which version counts.
+  const counts = translated && name !== "uninstalled" ? ` <a href="${path}" hreflang="en">${say("This is a translation. If it differs from the English version, the English version counts.")}</a>` : "";
+
+  return shell(`PowerTasks: ${say(title)}`, path, `<h1>${say(title)}</h1>\n<p>${say("Last updated {date}.", { date: UPDATED })}${counts}</p>\n${body}`);
 }
 
-export const TERMS_PAGE = page("Terms of use", "/terms-of-use", `
+export const termsPage = () => page("/terms-of-use", "terms", "Terms of use", `
 <p><strong>In short.</strong> PowerTasks is free and offered as it is. It can add, change, move and delete your tasks. Check your tasks yourself and do not rely on it for anything where a mistake would cost you.</p>
 <h2>Accepting these terms</h2>
 <p>These terms apply to the extension, the sign-in server, the optional Google script and these pages. By continuing to sign in, or by using PowerTasks, you accept them; you can view, save and print them first. If you do not agree, do not use it, and uninstall the extension. You can stop at any time: uninstall PowerTasks and remove its access in your Google account.</p>
@@ -104,7 +133,7 @@ export const TERMS_PAGE = page("Terms of use", "/terms-of-use", `
 <h2>Law and disputes</h2>
 <p>Croatian law applies, without taking away any protection that the mandatory law of the country where you live gives you. Which court decides follows the law on jurisdiction. If part of these terms is invalid, the rest still applies.</p>`);
 
-export const PRIVACY_PAGE = page("Privacy policy", "/privacy-policy", `
+export const privacyPage = () => page("/privacy-policy", "privacy", "Privacy policy", `
 <p><strong>In short.</strong> Your tasks stay in your browser and at Google. We do not receive or keep your tasks, and we run no database of users. If you switch settings sync on, your settings (no task titles) are also kept in your own Google Drive.</p>
 <h2>Who is responsible</h2>
 <p>The controller is the person named under Contact below.</p>
@@ -135,7 +164,7 @@ export const PRIVACY_PAGE = page("Privacy policy", "/privacy-policy", `
 <p>Under the GDPR you may ask for access to, correction or deletion of personal data we hold about you, to restrict its use, or to receive it in a portable form. Write to the contact below. You may also complain to the Croatian data protection agency (<a href="https://azop.hr">AZOP</a>) or to the authority where you live.</p>
 <p><strong>You may object at any time to processing based on our legitimate interest.</strong></p>`);
 
-export const UNINSTALLED_PAGE = page("Removed from your browser", "/uninstalled", `
+export const uninstalledPage = () => page("/uninstalled", "uninstalled", "Removed from your browser", `
 <p>PowerTasks and everything it saved in this browser are gone. Your tasks stay in Google Tasks as they are now. If an open Calendar tab still looks coloured, reload it.</p>
 <p>These live outside your browser, so removing the extension cannot reach them:</p>
 <ul>
