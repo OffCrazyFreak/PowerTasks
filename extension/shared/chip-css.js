@@ -146,7 +146,7 @@ function titleRule(selector) {
 
 // Each list's colour beside its name in the editor's dropdown.
 export function listDots(lists) {
-  return Object.entries(lists).map(([id, { colour }]) => `${listOption(id)}::after{content:"";order:-1;flex:none;width:12px;height:12px;border-radius:50%;margin-inline-end:12px;background:${colour}}`).join("\n");
+  return Object.entries(lists).map(([id, { colour }]) => `${listOption(id)}::after{content:"";order:-1;flex:none;width:12px;height:12px;border-radius:50%;margin-inline-end:0;background:${colour}}`).join("\n");
 }
 
 // `matched` maps the chip ids on the page to their tasks, so the rules stay small with thousands of tasks.

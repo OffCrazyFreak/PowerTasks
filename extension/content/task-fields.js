@@ -1,4 +1,5 @@
 import { isTypedOut } from "../shared/dates.js";
+import { PALETTE } from "../shared/colours.js";
 import { PRIORITIES, priorityMark } from "../shared/priority.js";
 import { createColourMenu } from "../ui/colour-menu.js";
 import { element } from "../ui/dom.js";
@@ -26,7 +27,9 @@ export function colourButton(colour, onPick) {
 
   dot.style.background = colour ?? "";
 
-  return dropdown({ id: "colour", label: t("details.colour"), face: [dot], content: menu });
+  const name = PALETTE.find((entry) => entry.colour === colour)?.name;
+
+  return dropdown({ id: "colour", label: t("details.colour"), value: name ? t(`colour.${name}`) : colour, popup: "dialog", face: [dot], content: menu });
 }
 
 export function priorityPicker(current, onPick) {
@@ -38,7 +41,7 @@ export function priorityPicker(current, onPick) {
   }, barsIcon(value), element("span", { text: label })));
 
   return row(barsIcon(current), dropdown({
-    id: "priority", label: t("priority.label"),
+    id: "priority", label: t("priority.label"), value: chosen,
     face: [element("span", { text: chosen })],
     content: element("div", { role: "listbox", "aria-label": t("priority.label") }, ...options),
   }));

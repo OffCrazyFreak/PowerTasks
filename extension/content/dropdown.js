@@ -21,9 +21,9 @@ function moveFocus(menu, step) {
 }
 
 // A button that opens a menu in the browser's top layer, so the popup's box never clips it.
-export function dropdown({ id, label, face, content }) {
+export function dropdown({ id, label, value = "", face, content, popup = "listbox" }) {
   const menu = element("div", { class: "powertasks-pop", popover: "auto", id: `powertasks-${id}` }, content);
-  const button = element("button", { type: "button", class: "powertasks-dd", "data-focus": id, "aria-label": label, title: label, "aria-haspopup": "true", "aria-expanded": "false" },
+  const button = element("button", { type: "button", class: "powertasks-dd", "data-focus": id, "aria-label": value ? `${label}: ${value}` : label, title: label, "aria-haspopup": popup, "aria-expanded": "false" },
     ...face, element("b", { "aria-hidden": "true" }));
 
   button.onclick = () => menu.togglePopover();
@@ -40,9 +40,17 @@ export function dropdown({ id, label, face, content }) {
 
   const box = element("span", { class: "powertasks-select" }, button, menu);
 
-  // Escape closes only the menu, not Google's whole popup behind it.
+  // Calendar's shortcuts must not take keys meant for this, and Escape closes only the menu.
   box.onkeydown = (event) => {
-    if (!menu.matches(":popover-open")) return;
+    if (!menu.matches(":popover-open")) {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        menu.showPopover();
+      }
+      if (event.key !== "Escape") event.stopPropagation();
+
+      return;
+    }
 
     const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
 

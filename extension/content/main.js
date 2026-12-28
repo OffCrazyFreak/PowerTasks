@@ -14,6 +14,7 @@ import { createNameScroll } from "./name-scroll.js";
 import { createNameTooltip } from "./name-tooltip.js";
 import { chipText, isPaintable, isScheduleChip, namedChips, readChips } from "./page-chips.js";
 import { surfaceColour } from "../ui/surface.js";
+import { element } from "../ui/dom.js";
 import { addPageStyles, createStyle } from "./page-styles.js";
 import { markPastEvents, scheduledDay } from "./past-events.js";
 import { MOVED_MARK, reflow } from "./reflow.js";
@@ -82,11 +83,28 @@ function reconcileEdit() {
   }, 250);
 }
 
+// The editor is gone by the time Google can refuse, so the reason shows beside the page.
+function showError(message) {
+  const toast = element("div", { class: "powertasks-toast", role: "alert" }, element("p", { text: message }));
+
+  document.body.append(toast);
+  setTimeout(() => toast.remove(), 8000);
+}
+
+// A moved task is found in its new list only once Google's save has been read.
+async function saveDeadline(id, day, isMoved) {
+  if (isMoved) {
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+    await ask("calendarEdited");
+  }
+  await ask("setDeadline", { id, day });
+}
+
 // The list is left to Google, which has just saved it.
-function saveDraft(id, { colour, priority, deadline }) {
+function saveDraft(id, { colour, priority, deadline, list }) {
   if (colour !== undefined) ask("setTaskColour", { taskId: id, colour }).catch(() => {});
   if (priority !== undefined) ask("setPriority", { id, priority }).catch(() => {});
-  if (deadline !== undefined) ask("setDeadline", { id, day: deadline }).catch(() => {});
+  if (deadline !== undefined) saveDeadline(id, deadline, list !== undefined).catch((error) => showError(error.message));
 }
 
 let isDrawQueued = false;

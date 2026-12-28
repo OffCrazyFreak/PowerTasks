@@ -63,11 +63,11 @@ function forget(dialog) {
 }
 
 function forgetAll() {
-  document.querySelectorAll(`[${DETAILS_MARK}]`).forEach(forget);
+  document.querySelectorAll(`[${DETAILS_MARK}]:not([${EDIT_MARK}])`).forEach(forget);
 }
 
 // Calendar hides its own deadline on repeating tasks, so once it has been seen ours is never offered.
-const GOOGLE_DEADLINE = "powertasks-google-deadline";
+const googleDeadline = () => `powertasks-google-deadline ${location.pathname.match(/\/u\/\d+\//)?.[0] ?? ""}`;
 
 // The details card only shows what is set; the editor is where it is changed.
 function cardLines(task, settings) {
@@ -75,13 +75,13 @@ function cardLines(task, settings) {
 
   const priority = settings.priorities[task.id];
 
-  return [priority && priorityLine(priority), task.deadline && !localStorage.getItem(GOOGLE_DEADLINE) && deadlineLine(task.deadline)];
+  return [priority && priorityLine(priority), task.deadline && !localStorage.getItem(googleDeadline()) && deadlineLine(task.deadline)];
 }
 
 function editorLines(task, settings, { onPick, hasDeadline }) {
   if (!settings.taskFields || task.isCopy) return [];
 
-  const offersDeadline = !hasDeadline && !localStorage.getItem(GOOGLE_DEADLINE);
+  const offersDeadline = !hasDeadline && !localStorage.getItem(googleDeadline());
 
   return [priorityPicker(settings.priorities[task.id], (value) => onPick("priority", value)),
     offersDeadline && deadlinePicker(task.deadline, (value) => onPick("deadline", value))];
@@ -136,7 +136,8 @@ export function createDetailsPopup({ signal, save: saveDraft, onPreview, onClose
   // Google's Save keeps the picks; closing any other way drops them.
   function noteSave(event) {
     if (saveButton?.contains(event.target)) draft.noteSave(true);
-    else if (event.target.closest?.('[role="dialog"] button') && !event.target.closest(`.${ROW},.${COLOUR}`)) draft.noteSave(false);
+    // Going back to the editor or answering its discard question undoes it; the repeat question does not.
+    else if (event.target.closest?.(`[role="alertdialog"] button,[${EDIT_MARK}] button`) && !event.target.closest(`.${ROW},.${COLOUR}`)) draft.noteSave(false);
   }
 
   document.addEventListener("click", noteClick, { capture: true, signal });
@@ -144,7 +145,7 @@ export function createDetailsPopup({ signal, save: saveDraft, onPreview, onClose
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape") draft.noteSave(false);
     // Enter in the title field saves as the button does.
-    if (event.key === "Enter" && event.target.matches?.('[role="dialog"] input[type="text"]:not([role="combobox"])')) draft.noteSave(true);
+    if (event.key === "Enter" && event.target === event.target.closest?.(`[${EDIT_MARK}]`)?.querySelector('input[type="text"]')) draft.noteSave(true);
   }, { capture: true, signal });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") noteClick(event);
@@ -185,7 +186,7 @@ export function createDetailsPopup({ signal, save: saveDraft, onPreview, onClose
         isEditing = true;
         dialog.setAttribute(EDIT_MARK, "");
         saveButton = save ?? saveButton;
-        if (hasDeadline) localStorage.setItem(GOOGLE_DEADLINE, "1");
+        if (hasDeadline) localStorage.setItem(googleDeadline(), "1");
         // Google's own dropdown says which list the task is going to.
         if (found) {
           const list = found.list === stored.list ? undefined : found.list;
@@ -196,7 +197,7 @@ export function createDetailsPopup({ signal, save: saveDraft, onPreview, onClose
 
       const { task, settings: shown } = withDraft(stored, settings, draft.current);
       const colour = colourFor(task, shown);
-      const signature = [locale(), isEditor, Boolean(found), hasDeadline, task.id, task.isCopy, shown.taskFields, shown.singleTaskColours, colour, shown.priorities[task.id], task.deadline].join(" ");
+      const signature = [locale(), isEditor, Boolean(found), hasDeadline, task.id, task.isCopy, shown.taskFields, shown.singleTaskColours, colour, shown.priorities[task.id], !isEditor && task.deadline].join(" ");
       let row = dialog.querySelector(`.${ROW}`);
 
       count += 1;

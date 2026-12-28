@@ -27,12 +27,15 @@ export function createDraft({ save, onChange }) {
 
   return {
     get current() {
+      // Reopened before the save has arrived, the editor still shows what was saved.
+      if (open && sent?.id === open.id) return { id: open.id, values: { ...sent.values, ...open.values } };
+
       return open ?? sent;
     },
     start(id) {
       if (open?.id !== id) open = { id, values: {}, isSaving: false };
 
-      return open.values;
+      return this.current.values;
     },
     set(field, value) {
       if (!open) return;
