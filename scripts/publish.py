@@ -19,7 +19,7 @@ NOTES = (
     "No special account is needed: any Google account with Google Tasks works. Press the toolbar icon, then Connect "
     "Google Tasks, and allow access. Google shows an unverified app screen; press Advanced and continue. Open "
     "calendar.google.com: tasks are coloured by their list. The code ships without a build step or minification. "
-    "Source: https://github.com/OffCrazyFreak/gcal-powertasks"
+    "Source: https://github.com/OffCrazyFreak/PowerTasks"
 )
 
 
