@@ -50,11 +50,23 @@ function showMoved(undo) {
 export function watchDeadlineDrag({ signal, findTask, save }) {
   let drag = null;
 
-  function end() {
-    drag.ghost?.remove();
+  function unmark() {
     drag.chip.removeAttribute(DRAGGED_MARK);
     document.documentElement.style.cursor = "";
+  }
+
+  function end() {
+    drag.ghost?.remove();
+    unmark();
     drag = null;
+  }
+
+  // The click that follows a release must not reach Calendar.
+  function swallowClick() {
+    const swallow = (event) => event.stopImmediatePropagation();
+
+    window.addEventListener("click", swallow, { capture: true });
+    setTimeout(() => window.removeEventListener("click", swallow, { capture: true }));
   }
 
   function move({ clientX: x, clientY: y }) {
@@ -79,11 +91,6 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
   function drop() {
     const { chip, box, ghost, target, task } = drag;
     const day = target && dayFromKey(target.dataset.datekey);
-
-    // The click that follows a release must not open the entry.
-    const swallow = (event) => event.stopImmediatePropagation();
-    window.addEventListener("click", swallow, { capture: true });
-    setTimeout(() => window.removeEventListener("click", swallow, { capture: true }));
 
     if (!day || day === task.deadline) return end();
 
@@ -122,7 +129,7 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
     if (!drag) return;
     // Released where the page could not see it.
     if (!(event.buttons & 1)) return end();
-    move(event);
+    if (!drag.isCancelled) move(event);
     if (drag.ghost) event.stopImmediatePropagation();
   });
 
@@ -130,13 +137,18 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
     if (!drag) return;
     if (!drag.ghost) return end();
     event.stopImmediatePropagation();
+    swallowClick();
+    if (drag.isCancelled) return end();
     drop();
   });
 
   listen("keydown", (event) => {
     if (!drag?.ghost || event.key !== "Escape") return;
     event.stopImmediatePropagation();
-    end();
+    // Still held, so the release is kept from Calendar too, which would take it as a click on the day.
+    drag.isCancelled = true;
+    drag.ghost.remove();
+    unmark();
   });
 
   signal.addEventListener("abort", () => drag && end(), { once: true });
