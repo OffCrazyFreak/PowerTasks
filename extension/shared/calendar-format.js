@@ -160,6 +160,10 @@ export const isTimed = ({ style }) => style.height.endsWith("px");
 export const DEADLINE_CHIP = `${EVENT_CHIP}[${CHIP_KEY_ATTRIBUTE}^="tasks_/dl_"]`;
 // Every box that stands for one day, in the grid views.
 export const DAY_CELL = 'div[data-datekey]:not([role="presentation"])';
+// The attribute Calendar's layout knows a stacked entry by.
+export const STACKED_MARK = "data-stacked-layout-chip-container";
+// Only the calendar itself takes a drop: not the top bar over it, nor a box such as "2 more" on it.
+export const isOnGrid = (node) => Boolean(node?.closest('[role="main"]') && !node.closest('[role="dialog"]'));
 // The copy of an entry that follows the pointer while it is dragged.
 export const GHOST_CLASS = "powertasks-ghost";
 

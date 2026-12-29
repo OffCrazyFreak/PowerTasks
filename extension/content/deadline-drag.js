@@ -1,4 +1,4 @@
-import { cellAt, DAY_CELL, dayFromKey, DEADLINE_CHIP, GHOST_CLASS } from "../shared/calendar-format.js";
+import { cellAt, DAY_CELL, dayFromKey, DEADLINE_CHIP, GHOST_CLASS, isOnGrid, STACKED_MARK } from "../shared/calendar-format.js";
 import { t } from "../shared/i18n/index.js";
 import { element } from "../ui/dom.js";
 
@@ -6,14 +6,14 @@ import { element } from "../ui/dom.js";
 const DRAGGED_MARK = "data-powertasks-dragging";
 const THRESHOLD = 3;
 
-const dayCellAt = (x, y) => cellAt([...document.querySelectorAll(DAY_CELL)], x, y);
+const dayCellAt = (x, y) => (isOnGrid(document.elementFromPoint(x, y)) ? cellAt([...document.querySelectorAll(DAY_CELL)], x, y) : null);
 
 function ghostOf(chip) {
   const ghost = chip.cloneNode(true);
   const { width, height } = chip.getBoundingClientRect();
 
   // Calendar's layout and ours must not mistake the copy for a real entry.
-  ghost.removeAttribute("data-stacked-layout-chip-container");
+  ghost.removeAttribute(STACKED_MARK);
   ghost.classList.add(GHOST_CLASS);
   Object.assign(ghost.style, { font: getComputedStyle(chip).font, width: `${width}px`, height: `${height}px` });
   document.body.append(ghost);
@@ -118,10 +118,13 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
     const chip = event.target.closest?.(DEADLINE_CHIP);
     const task = chip && findTask(chip.dataset.eventid);
 
+    if (drag) end();
     if (!task?.deadline) return;
     // Held back from Calendar, which would start its own drag and then refuse it.
     event.stopImmediatePropagation();
     event.preventDefault();
+    // Still being saved: its date here is the old one, so it waits.
+    if (chip.hasAttribute(DRAGGED_MARK)) return;
     drag = { chip, task, x: event.clientX, y: event.clientY };
   });
 
@@ -134,9 +137,11 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
   });
 
   listen("mouseup", (event) => {
-    if (!drag) return;
+    if (!drag || event.button !== 0) return;
     if (!drag.ghost) return end();
     event.stopImmediatePropagation();
+    // The view can change under a still pointer, so the day is read where it is let go.
+    if (!drag.isCancelled) move(event);
     swallowClick();
     if (drag.isCancelled) return end();
     drop();
