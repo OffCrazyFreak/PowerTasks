@@ -311,6 +311,8 @@ export default {
   "review.rate": "给 PowerTasks 评分",
   "review.share": "在 {store} 分享你的体验",
   "review.write": "撰写评价",
+  "support.title": "支持 PowerTasks",
+  "support.button": "请我喝杯咖啡",
 
   "client.afterSwitch": "切换后，请在“列表”中重新连接 Google Tasks。",
   "client.saveEmpty": "{hint} 两个字段都留空保存即可使用一键登录。",

@@ -96,6 +96,12 @@ A local Google client can also be set with `python3 -I scripts/make-config.py <d
 
 Issues and pull requests are welcome; read [contributing](.github/CONTRIBUTING.md) first. Report security problems [privately](.github/SECURITY.md). For anything else, write to contact@powertasks.app.
 
+## Support
+
+If PowerTasks saves you time, you can support its development on Ko-fi. PowerTasks stays free either way.
+
+[![Support PowerTasks on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/jakovjakovac)
+
 ## Attribution
 
 **Created by: Jakov Jakovac**

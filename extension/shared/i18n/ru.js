@@ -311,6 +311,8 @@ export default {
   "review.rate": "Оценить PowerTasks",
   "review.share": "Поделись впечатлениями в {store}",
   "review.write": "Написать отзыв",
+  "support.title": "Поддержать PowerTasks",
+  "support.button": "Угости меня кофе",
 
   "client.afterSwitch": "После переключения снова подключи Google Tasks в разделе «Списки».",
   "client.saveEmpty": "{hint} Сохрани оба поля пустыми, чтобы входить в один клик.",

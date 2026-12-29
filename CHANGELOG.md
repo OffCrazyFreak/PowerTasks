@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.0
+
+- Settings, under More, and the website have a link to support PowerTasks on Ko-fi.
+
 ## 0.14.0
 
 - The New task window, opened by right-click or from the toolbar menu, now has a deadline and a colour, and its list and priority menus match the task editor in Calendar. It follows the "Priority and deadline on a task" and "Own colour for a single task" settings.

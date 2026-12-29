@@ -5,6 +5,7 @@ import { clientSection } from "./client.js";
 import { languageRow } from "./language.js";
 import { reviewRow } from "./review.js";
 import { choiceRow, toggleRow } from "./setting-row.js";
+import { supportRow } from "./support.js";
 import { t } from "../../shared/i18n/index.js";
 
 export function moreSection(overview, actions, { shortcuts, client }) {
@@ -25,6 +26,7 @@ export function moreSection(overview, actions, { shortcuts, client }) {
     element("h3", { text: t("more.help") }),
     diagnosticsRow(),
     reviewRow(),
+    supportRow(),
     clientSection({ client }, actions),
   ];
 }
