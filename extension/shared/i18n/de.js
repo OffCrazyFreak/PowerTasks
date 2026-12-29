@@ -312,7 +312,7 @@ export default {
   "review.share": "Teile deine Erfahrung im {store}",
   "review.write": "Rezension schreiben",
   "support.title": "PowerTasks unterstützen",
-  "support.button": "Spendier mir einen Kaffee",
+  "support.button": "Spendier uns einen Kaffee",
 
   "client.afterSwitch": "Verbinde nach dem Wechsel Google Tasks unter Listen neu.",
   "client.saveEmpty": "{hint} Speichere beide Felder leer, um die Anmeldung mit einem Klick zu nutzen.",

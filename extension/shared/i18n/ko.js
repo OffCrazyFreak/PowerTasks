@@ -312,7 +312,7 @@ export default {
   "review.share": "{store}에서 사용 경험 공유하기",
   "review.write": "리뷰 작성",
   "support.title": "PowerTasks 후원하기",
-  "support.button": "커피 한 잔 사주기",
+  "support.button": "커피 한 잔 사 주세요",
 
   "client.afterSwitch": "전환한 뒤 ‘목록’에서 Google Tasks를 다시 연결해 주세요.",
   "client.saveEmpty": "{hint} 원클릭 로그인을 쓰려면 두 칸을 비우고 저장해 주세요.",

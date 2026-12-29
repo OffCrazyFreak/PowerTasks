@@ -312,7 +312,7 @@ export default {
   "review.share": "Racconta la tua esperienza su {store}",
   "review.write": "Scrivi una recensione",
   "support.title": "Sostieni PowerTasks",
-  "support.button": "Offrimi un caffè",
+  "support.button": "Offrici un caffè",
 
   "client.afterSwitch": "Dopo il cambio, ricollega Google Tasks in Elenchi.",
   "client.saveEmpty": "{hint} Salva entrambi i campi vuoti per accedere con un clic.",

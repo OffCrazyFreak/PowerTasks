@@ -312,7 +312,7 @@ export default {
   "review.share": "Podijeli svoje iskustvo na {store}",
   "review.write": "Napiši recenziju",
   "support.title": "Podrži PowerTasks",
-  "support.button": "Počasti me kavom",
+  "support.button": "Počasti nas kavom",
 
   "client.afterSwitch": "Nakon promjene ponovno poveži Google Tasks u odjeljku Popisi.",
   "client.saveEmpty": "{hint} Spremi oba polja prazna za prijavu jednim klikom.",

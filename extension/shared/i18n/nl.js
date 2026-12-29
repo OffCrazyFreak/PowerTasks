@@ -312,7 +312,7 @@ export default {
   "review.share": "Deel je ervaring in {store}",
   "review.write": "Review schrijven",
   "support.title": "PowerTasks steunen",
-  "support.button": "Trakteer me op koffie",
+  "support.button": "Trakteer ons op koffie",
 
   "client.afterSwitch": "Koppel Google Tasks na het wisselen opnieuw onder Lijsten.",
   "client.saveEmpty": "{hint} Sla beide velden leeg op om met één klik in te loggen.",

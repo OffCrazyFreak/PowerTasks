@@ -312,7 +312,7 @@ export default {
   "review.share": "Deneyimini paylaş: {store}",
   "review.write": "Yorum yaz",
   "support.title": "PowerTasks'i destekle",
-  "support.button": "Bana bir kahve ısmarla",
+  "support.button": "Bize bir kahve ısmarla",
 
   "client.afterSwitch": "Geçiş yaptıktan sonra Listeler bölümünden Google Tasks'i tekrar bağla.",
   "client.saveEmpty": "{hint} Tek tıkla girişi kullanmak için iki alanı da boş kaydet.",

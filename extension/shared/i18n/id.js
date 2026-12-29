@@ -312,7 +312,7 @@ export default {
   "review.share": "Bagikan pengalamanmu di {store}",
   "review.write": "Tulis ulasan",
   "support.title": "Dukung PowerTasks",
-  "support.button": "Traktir aku kopi",
+  "support.button": "Traktir kami kopi",
 
   "client.afterSwitch": "Setelah beralih, hubungkan lagi Google Tasks di Daftar.",
   "client.saveEmpty": "{hint} Simpan kedua kolom kosong untuk memakai login sekali klik.",
