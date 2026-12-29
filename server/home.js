@@ -55,7 +55,7 @@ ${SITE_NAME}
 <body>
 <canvas id="backdrop" aria-hidden="true"></canvas>
 <main class="page">
-<a class="github" href="https://github.com/OffCrazyFreak/gcal-powertasks">${GITHUB_MARK}<span>GitHub</span></a>
+<a class="github" href="https://github.com/OffCrazyFreak/PowerTasks">${GITHUB_MARK}<span>GitHub</span></a>
 <div class="intro">
 <h1 class="brand">${LOGO}PowerTasks</h1>
 <p class="lead">${say("Colour Google Tasks by list in Google Calendar. Set priorities, search across lists and move unfinished tasks to today with a preview and Undo. Free browser extension.")}</p>

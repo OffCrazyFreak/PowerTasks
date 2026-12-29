@@ -1,10 +1,10 @@
-# PowerTasks
+# PowerTasks (for Google Calendar)
 
 **Colour Google Tasks by list in Google Calendar. Set priorities, search across lists and move unfinished tasks to today with a preview and Undo.**
 
 [Get the free browser extension](https://powertasks.app/)
 
-[![CI](https://github.com/OffCrazyFreak/gcal-powertasks/actions/workflows/ci.yml/badge.svg)](https://github.com/OffCrazyFreak/gcal-powertasks/actions/workflows/ci.yml) [![License: BUSL 1.1](https://img.shields.io/badge/License-BUSL%201.1-blue.svg)](LICENSE) ![Chrome 140+](https://img.shields.io/badge/Chrome%20%26%20Edge-140%2B-4285f4) ![Firefox 142+](https://img.shields.io/badge/Firefox%20%26%20Zen-142%2B-ff7139)
+[![CI](https://github.com/OffCrazyFreak/PowerTasks/actions/workflows/ci.yml/badge.svg)](https://github.com/OffCrazyFreak/PowerTasks/actions/workflows/ci.yml) [![License: BUSL 1.1](https://img.shields.io/badge/License-BUSL%201.1-blue.svg)](LICENSE) ![Chrome 140+](https://img.shields.io/badge/Chrome%20%26%20Edge-140%2B-4285f4) ![Firefox 142+](https://img.shields.io/badge/Firefox%20%26%20Zen-142%2B-ff7139)
 
 ## Description
 
