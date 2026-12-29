@@ -49,6 +49,8 @@ function showMoved(undo) {
 
 export function watchDeadlineDrag({ signal, findTask, save }) {
   let drag = null;
+  // A press that starts nothing; its release is still kept from Calendar.
+  let isHeld = false;
 
   function unmark() {
     drag.chip.removeAttribute(DRAGGED_MARK);
@@ -124,7 +126,8 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
     event.stopImmediatePropagation();
     event.preventDefault();
     // Still being saved: its date here is the old one, so it waits.
-    if (chip.hasAttribute(DRAGGED_MARK)) return;
+    isHeld = chip.hasAttribute(DRAGGED_MARK);
+    if (isHeld) return;
     drag = { chip, task, x: event.clientX, y: event.clientY };
   });
 
@@ -137,6 +140,12 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
   });
 
   listen("mouseup", (event) => {
+    if (isHeld && event.button === 0) {
+      isHeld = false;
+      event.stopImmediatePropagation();
+
+      return swallowClick();
+    }
     if (!drag || event.button !== 0) return;
     if (!drag.ghost) return end();
     event.stopImmediatePropagation();
