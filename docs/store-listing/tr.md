@@ -20,7 +20,7 @@ TEKRARLANAN GÖREVLER
 Gecikmiş kopya taşınır, tekrar ise günlerini korur. Bir tekrarı bugünden yeniden başlatabilir (bu durumda Google önceki kopyalarını kalıcı olarak siler) ya da tekrarlanan görevlere hiç dokunmayabilirsin.
 
 SON TARİH İŞARETLERİ
-Kırmızı rozet, son tarih ile planlanan gün arasındaki günleri sayar. Bir görevi son tarihine veya daha öncesine geri taşımak rozeti kaldırır. Son tarihi değiştirmek için başka bir güne sürükle.
+Kırmızı rozet, son tarih ile planlanan gün arasındaki günleri sayar. Bir görevi son tarihine veya daha öncesine geri taşımak rozeti kaldırır. Değiştirmek için son tarihi başka bir güne sürükle.
 
 UZUN ADLAR
 Sığmayan adlar imlecin altında kayar ve bir etikette tam olarak gösterilir.

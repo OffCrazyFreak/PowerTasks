@@ -333,7 +333,7 @@ export default {
 
   "details.colour": "Warna tugas",
   "details.deadline": "Tenggat",
-  "drag.deadlineMoved": "Batas waktu diperbarui",
+  "drag.deadlineMoved": "Tenggat diperbarui",
   "picker.hex": "Warna hex",
   "picker.own": "Warna pilihanmu",
 

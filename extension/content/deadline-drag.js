@@ -1,4 +1,4 @@
-import { cellAt, DAY_CELL, dayFromKey, DEADLINE_CHIP, GHOST_CLASS, isOnGrid, STACKED_MARK } from "../shared/calendar-format.js";
+import { cellAt, chipKeyOf, DAY_CELL, dayOfCell, DEADLINE_CHIP, GHOST_CLASS, isOnGrid, STACKED_MARK } from "../shared/calendar-format.js";
 import { t } from "../shared/i18n/index.js";
 import { element } from "../ui/dom.js";
 
@@ -92,7 +92,7 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
 
   function drop() {
     const { chip, box, ghost, target, task } = drag;
-    const day = target && dayFromKey(target.dataset.datekey);
+    const day = target && dayOfCell(target);
 
     if (!day || day === task.deadline) return end();
 
@@ -104,9 +104,17 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
       chip.removeAttribute(DRAGGED_MARK);
     };
 
-    save(task.id, day).then(() => {
+    const previous = task.deadline;
+    // Noted on the task too, as the read after a save can fail and leave the old day here.
+    const write = (next) => save(task.id, next).then(() => {
+      task.deadline = next;
+    });
+
+    write(day).then(() => {
+      // Removed or updated meanwhile, nothing may be added to the page.
+      if (signal.aborted) return settle();
       whenRedrawn(chip, box, settle);
-      showMoved(() => save(task.id, task.deadline).catch(() => {}));
+      showMoved(() => write(previous).catch(() => {}));
     }, settle);
   }
 
@@ -117,8 +125,10 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
   listen("mousedown", (event) => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
+    // A release the page never saw must not hold back a later one.
+    isHeld = false;
     const chip = event.target.closest?.(DEADLINE_CHIP);
-    const task = chip && findTask(chip.dataset.eventid);
+    const task = chip && findTask(chipKeyOf(chip));
 
     if (drag) end();
     if (!task?.deadline) return;

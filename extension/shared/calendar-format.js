@@ -184,6 +184,9 @@ export function cellAt(cells, x, y) {
   return found;
 }
 
+export const chipKeyOf = (chip) => chip.getAttribute(CHIP_KEY_ATTRIBUTE);
+export const dayOfCell = (cell) => dayFromKey(cell.dataset.datekey);
+
 // Calendar numbers its day cells as (year - 1970) * 512 + month * 32 + day.
 export function dayFromKey(dateKey) {
   const key = Number(dateKey);
