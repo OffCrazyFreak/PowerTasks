@@ -73,7 +73,7 @@ ${SITE_NAME}
 <div class="stage" id="stage" aria-hidden="true"></div>
 </div>
 </section>
-<footer class="foot"><a href="${addressPrefix(speaking())}/privacy-policy">${say("Privacy policy")}</a> <a href="${addressPrefix(speaking())}/terms-of-use">${say("Terms of use")}</a> ${languagePicker("/")}</footer>
+<footer class="foot"><a href="${addressPrefix(speaking())}/privacy-policy">${say("Privacy policy")}</a> <a href="${addressPrefix(speaking())}/terms-of-use">${say("Terms of use")}</a> <a href="https://ko-fi.com/jakovjakovac" rel="noreferrer">${say("Buy us a coffee")}</a> ${languagePicker("/")}</footer>
 </main>
 ${carriedWords()}<script type="module">${PARTS.script}</script>
 </body>

@@ -311,6 +311,8 @@ export default {
   "review.rate": "PowerTasks を評価",
   "review.share": "{store} で感想を共有",
   "review.write": "レビューを書く",
+  "support.title": "PowerTasks を支援",
+  "support.button": "コーヒーをおごる",
 
   "client.afterSwitch": "切り替え後、「リスト」で Google Tasks に再接続してください。",
   "client.saveEmpty": "{hint} ワンクリックログインを使うには、両方を空欄で保存します。",

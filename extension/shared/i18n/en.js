@@ -312,6 +312,8 @@ export default {
   "review.rate": "Rate PowerTasks",
   "review.share": "Share your experience on {store}",
   "review.write": "Write a review",
+  "support.title": "Support PowerTasks",
+  "support.button": "Buy us a coffee",
 
   "client.afterSwitch": "After switching, reconnect Google Tasks under Lists.",
   "client.saveEmpty": "{hint} Save both fields empty to use one-click sign-in.",
