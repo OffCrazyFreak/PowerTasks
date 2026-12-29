@@ -334,6 +334,7 @@ export default {
 
   "details.colour": "Task colour",
   "details.deadline": "Deadline",
+  "drag.deadlineMoved": "Deadline updated",
   "picker.hex": "Hex colour",
   "picker.own": "Your own colour",
 

@@ -121,6 +121,7 @@
     "A colour for every task list, or for a single task": "タスクリストごと、またはタスクごとに色を設定",
     "Unfinished tasks move to today, with a preview and Undo": "未完了タスクを今日に移動（プレビューと「元に戻す」付き）",
     "Flags on missed deadlines, with the days since": "期限超過のマークと経過日数",
+    "Deadlines you can drag to another day": "期限を別の日にドラッグで移動",
     "Today's tasks and search in the toolbar menu, with links to tasks and colour controls": "ツールバーメニューで今日のタスクと検索（タスクへのリンクと色の操作付き）",
     "Tasks added from any page by right-click": "右クリックでどのページからでもタスクを追加",
     "A side panel beside any website": "どのウェブサイトの横にも開けるサイドパネル",

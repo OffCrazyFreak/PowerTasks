@@ -121,6 +121,7 @@
     "A colour for every task list, or for a single task": "모든 할 일 목록이나 할 일 하나하나에 색상 지정",
     "Unfinished tasks move to today, with a preview and Undo": "미완료 할 일을 미리보기와 실행취소 기능으로 오늘로 이동",
     "Flags on missed deadlines, with the days since": "놓친 기한 표시와 지난 일수",
+    "Deadlines you can drag to another day": "다른 날로 끌어서 옮기는 기한",
     "Today's tasks and search in the toolbar menu, with links to tasks and colour controls": "툴바 메뉴에서 오늘 할 일과 검색, 할 일 링크와 색상 조절 포함",
     "Tasks added from any page by right-click": "마우스 오른쪽 버튼으로 어느 페이지에서나 할 일 추가",
     "A side panel beside any website": "어느 웹사이트 옆에나 여는 측면 패널",

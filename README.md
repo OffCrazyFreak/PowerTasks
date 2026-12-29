@@ -25,7 +25,7 @@ It is a browser extension with no dependencies and no build step, plus a small s
 
 - **List colours**: each task list gets its own colour, and you can hide a list.
 - **Move to today**: move unfinished tasks by hand with a preview, or once a day, and Undo takes it back.
-- **Priorities and deadlines**: four priority levels, deadline tags and a colour per task.
+- **Priorities and deadlines**: four priority levels, deadline tags, deadlines you can drag to another day and a colour per task.
 - **Today, search and Select**: late and due tasks from every list, with bulk changes.
 - **Add from any page**: right-click a page, link or selected text.
 - **Side panel**: your tasks beside any website.

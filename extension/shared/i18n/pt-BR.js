@@ -333,6 +333,7 @@ export default {
 
   "details.colour": "Cor da tarefa",
   "details.deadline": "Prazo",
+  "drag.deadlineMoved": "Prazo atualizado",
   "picker.hex": "Cor hexadecimal",
   "picker.own": "Sua própria cor",
 

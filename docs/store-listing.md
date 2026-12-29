@@ -22,7 +22,7 @@ REPEATING TASKS
 The overdue copy moves and the repeat keeps its days. You can also restart a repeat from today (Google then deletes its earlier copies for good), or leave repeating tasks alone.
 
 DEADLINE FLAGS
-The red badge counts the days between the deadline and the scheduled day. Moving a task back to its deadline or earlier clears the badge.
+The red badge counts the days between the deadline and the scheduled day. Moving a task back to its deadline or earlier clears the badge. Drag a deadline to another day to change it.
 
 LONG NAMES
 Names that do not fit scroll under the pointer and show in full in a label.

@@ -1,0 +1,143 @@
+import { cellAt, DAY_CELL, dayFromKey, DEADLINE_CHIP, GHOST_CLASS } from "../shared/calendar-format.js";
+import { t } from "../shared/i18n/index.js";
+import { element } from "../ui/dom.js";
+
+// Calendar moves tasks and events by drag but refuses deadlines, so this does it in the same way.
+const DRAGGED_MARK = "data-powertasks-dragging";
+const THRESHOLD = 3;
+
+const dayCellAt = (x, y) => cellAt([...document.querySelectorAll(DAY_CELL)], x, y);
+
+function ghostOf(chip) {
+  const ghost = chip.cloneNode(true);
+  const { width, height } = chip.getBoundingClientRect();
+
+  // Calendar's layout and ours must not mistake the copy for a real entry.
+  ghost.removeAttribute("data-stacked-layout-chip-container");
+  ghost.classList.add(GHOST_CLASS);
+  Object.assign(ghost.style, { font: getComputedStyle(chip).font, width: `${width}px`, height: `${height}px` });
+  document.body.append(ghost);
+
+  return ghost;
+}
+
+// Kept until Calendar has drawn the entry on its new day, so it does not jump back in between.
+function whenRedrawn(chip, from, done) {
+  const startedAt = Date.now();
+  const timer = setInterval(() => {
+    const { left, top } = chip.getBoundingClientRect();
+
+    if (chip.isConnected && left === from.left && top === from.top && Date.now() - startedAt < 5000) return;
+    clearInterval(timer);
+    done();
+  }, 100);
+}
+
+function showMoved(undo) {
+  document.querySelector(".powertasks-moved-toast")?.remove();
+
+  const button = element("button", { type: "button", text: t("common.undo"), onclick: () => {
+    toast.remove();
+    undo();
+  } });
+  const toast = element("div", { class: "powertasks-toast powertasks-moved-toast", role: "status" },
+    element("p", { text: t("drag.deadlineMoved") }), button);
+
+  document.body.append(toast);
+  setTimeout(() => toast.remove(), 8000);
+}
+
+export function watchDeadlineDrag({ signal, findTask, save }) {
+  let drag = null;
+
+  function end() {
+    drag.ghost?.remove();
+    drag.chip.removeAttribute(DRAGGED_MARK);
+    document.documentElement.style.cursor = "";
+    drag = null;
+  }
+
+  function move({ clientX: x, clientY: y }) {
+    if (!drag.ghost) {
+      if (Math.hypot(x - drag.x, y - drag.y) <= THRESHOLD) return;
+      drag.box = drag.chip.getBoundingClientRect();
+      drag.origin = dayCellAt(drag.box.x + drag.box.width / 2, drag.box.y + drag.box.height / 2)?.getBoundingClientRect();
+      drag.ghost = ghostOf(drag.chip);
+      drag.chip.setAttribute(DRAGGED_MARK, "");
+      document.documentElement.style.cursor = "grabbing";
+    }
+
+    drag.target = dayCellAt(x, y);
+    const cell = drag.target?.getBoundingClientRect();
+    const { box, origin } = drag;
+    const left = cell && origin ? cell.left + box.left - origin.left : box.left + x - drag.x;
+    const top = cell && origin ? cell.top + box.top - origin.top : box.top + y - drag.y;
+
+    Object.assign(drag.ghost.style, { left: `${left}px`, top: `${top}px` });
+  }
+
+  function drop() {
+    const { chip, box, ghost, target, task } = drag;
+    const day = target && dayFromKey(target.dataset.datekey);
+
+    // The click that follows a release must not open the entry.
+    const swallow = (event) => event.stopImmediatePropagation();
+    window.addEventListener("click", swallow, { capture: true });
+    setTimeout(() => window.removeEventListener("click", swallow, { capture: true }));
+
+    if (!day || day === task.deadline) return end();
+
+    drag = null;
+    document.documentElement.style.cursor = "";
+
+    const settle = () => {
+      ghost.remove();
+      chip.removeAttribute(DRAGGED_MARK);
+    };
+
+    save(task.id, day).then(() => {
+      whenRedrawn(chip, box, settle);
+      showMoved(() => save(task.id, task.deadline).catch(() => {}));
+    }, settle);
+  }
+
+  function listen(name, handle) {
+    window.addEventListener(name, handle, { capture: true, signal });
+  }
+
+  listen("mousedown", (event) => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    const chip = event.target.closest?.(DEADLINE_CHIP);
+    const task = chip && findTask(chip.dataset.eventid);
+
+    if (!task?.deadline) return;
+    // Held back from Calendar, which would start its own drag and then refuse it.
+    event.stopImmediatePropagation();
+    event.preventDefault();
+    drag = { chip, task, x: event.clientX, y: event.clientY };
+  });
+
+  listen("mousemove", (event) => {
+    if (!drag) return;
+    // Released where the page could not see it.
+    if (!(event.buttons & 1)) return end();
+    move(event);
+    if (drag.ghost) event.stopImmediatePropagation();
+  });
+
+  listen("mouseup", (event) => {
+    if (!drag) return;
+    if (!drag.ghost) return end();
+    event.stopImmediatePropagation();
+    drop();
+  });
+
+  listen("keydown", (event) => {
+    if (!drag?.ghost || event.key !== "Escape") return;
+    event.stopImmediatePropagation();
+    end();
+  });
+
+  signal.addEventListener("abort", () => drag && end(), { once: true });
+}

@@ -20,7 +20,7 @@ HERHALENDE TAKEN
 Het achterstallige exemplaar wordt verplaatst en de herhaling houdt haar dagen. Je kunt een herhaling ook vanaf vandaag herstarten (Google verwijdert dan de eerdere exemplaren definitief), of herhalende taken laten staan.
 
 DEADLINEMARKERINGEN
-De rode badge telt de dagen tussen de deadline en de geplande dag. Zet je een taak terug op de deadline of eerder, dan verdwijnt de badge.
+De rode badge telt de dagen tussen de deadline en de geplande dag. Zet je een taak terug op de deadline of eerder, dan verdwijnt de badge. Sleep een deadline naar een andere dag om die te wijzigen.
 
 LANGE NAMEN
 Namen die niet passen schuiven onder de muisaanwijzer en staan volledig in een label.

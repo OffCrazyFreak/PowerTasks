@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.0
+
+- Drag a deadline to another day in Google Calendar to change it, with Undo. Google Calendar on its own refuses to move deadlines.
+
 ## 0.15.0
 
 - Settings, under More, and the website have a link to support PowerTasks on Ko-fi.

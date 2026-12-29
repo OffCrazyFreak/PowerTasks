@@ -20,7 +20,7 @@ WIEDERHOLTE AUFGABEN
 Die überfällige Kopie wird verschoben und die Wiederholung behält ihre Tage. Du kannst eine Wiederholung auch ab heute neu starten (Google löscht dann ihre früheren Kopien endgültig) oder wiederholte Aufgaben unangetastet lassen.
 
 FRISTMARKIERUNGEN
-Die rote Plakette zählt die Tage zwischen der Frist und dem geplanten Tag. Wenn du eine Aufgabe zurück auf ihre Frist oder davor verschiebst, verschwindet die Plakette.
+Die rote Plakette zählt die Tage zwischen der Frist und dem geplanten Tag. Wenn du eine Aufgabe zurück auf ihre Frist oder davor verschiebst, verschwindet die Plakette. Zieh eine Frist auf einen anderen Tag, um sie zu ändern.
 
 LANGE NAMEN
 Namen, die nicht hineinpassen, laufen unter dem Mauszeiger durch und werden vollständig in einem Etikett angezeigt.

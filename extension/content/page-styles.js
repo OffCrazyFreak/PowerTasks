@@ -16,6 +16,8 @@ const PAGE_CSS = `
 [data-powertasks-cut]{text-overflow:clip!important}
 [data-eventchip][style*="height"] [data-powertasks-cut]{mask-image:linear-gradient(90deg,transparent,#000 var(--powertasks-fade,0px),#000 calc(100% - 14px),transparent)}
 @media(prefers-reduced-motion:reduce){.powertasks-tip{animation:none}[data-powertasks-moved]{transition:none}}
+.powertasks-ghost{position:fixed!important;margin:0!important;z-index:9998;pointer-events:none;transition:none!important;box-shadow:0 4px 12px #0006}
+[data-powertasks-dragging]{opacity:.4}
 .powertasks-toast{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
   max-width:420px;padding:12px 16px;border-radius:12px;background:var(--pt-inverse);color:var(--pt-on-inverse);box-shadow:0 4px 12px #0006;
   font:14px/20px "Google Sans",Roboto,system-ui,sans-serif}

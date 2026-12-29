@@ -121,6 +121,7 @@
   "A colour for every task list, or for a single task": "Her görev listesi veya tek bir görev için renk",
   "Unfinished tasks move to today, with a preview and Undo": "Bitmemiş görevler, önizleme ve Geri al ile bugüne taşınır",
   "Flags on missed deadlines, with the days since": "Kaçan son tarihlerde, geçen gün sayısıyla işaret",
+  "Deadlines you can drag to another day": "Başka bir güne sürükleyebildiğin son tarihler",
   "Today's tasks and search in the toolbar menu, with links to tasks and colour controls": "Araç çubuğu menüsünde bugünün görevleri ve arama, görev bağlantıları ve renk ayarlarıyla",
   "Tasks added from any page by right-click": "Sağ tıkla her sayfadan görev ekleme",
   "A side panel beside any website": "Her sitenin yanında bir yan panel",

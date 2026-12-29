@@ -333,6 +333,7 @@ export default {
 
   "details.colour": "Цвет задачи",
   "details.deadline": "Срок",
+  "drag.deadlineMoved": "Срок выполнения обновлён",
   "picker.hex": "HEX-код цвета",
   "picker.own": "Свой цвет",
 

@@ -20,7 +20,7 @@ PONAVLJAJUĆI ZADACI
 Premješta se zakašnjela kopija, a ponavljanje zadržava svoje dane. Ponavljanje možeš i pokrenuti ispočetka od danas (Google tada trajno briše njegove ranije kopije) ili ponavljajuće zadatke ne dirati.
 
 OZNAKE ROKOVA
-Crvena značka broji dane između roka i zakazanog dana. Ako zadatak vratiš na dan roka ili ranije, značka nestaje.
+Crvena značka broji dane između roka i zakazanog dana. Ako zadatak vratiš na dan roka ili ranije, značka nestaje. Povuci rok na drugi dan kako bi ga promijenio.
 
 DUGI NAZIVI
 Nazivi koji ne stanu pomiču se pod pokazivačem i u cijelosti se prikazuju u oznaci.

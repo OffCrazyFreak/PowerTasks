@@ -333,6 +333,7 @@ export default {
 
   "details.colour": "Görev rengi",
   "details.deadline": "Son tarih",
+  "drag.deadlineMoved": "Son tarih güncellendi",
   "picker.hex": "Hex rengi",
   "picker.own": "Kendi rengin",
 
