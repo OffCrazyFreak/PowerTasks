@@ -32,7 +32,7 @@ BAHASA
 PowerTasks mendukung 16 bahasa. Bahasanya mengikuti browser, atau pilih sendiri di Setelan pada bagian Lainnya.
 
 CARA MEMULAI
-Tekan "Hubungkan Google Tasks", lalu izinkan akses. PowerTasks mulai berjalan di tab Kalender yang terbuka. Jika sebuah tab tetap tidak terhubung, simpan perubahanmu lalu muat ulang sekali. Sampai Google memverifikasi aplikasi ini, kamu akan melihat layar "Google belum memverifikasi aplikasi ini".
+Tekan "Hubungkan Google Tasks", lalu izinkan akses. PowerTasks mulai berjalan di tab Kalender yang terbuka. Jika sebuah tab tetap tidak terhubung, simpan perubahanmu lalu muat ulang sekali.
 
 DATAMU
 Ekstensi ini tidak memiliki analitik maupun iklan. Data tugasmu tetap berada di browsermu dan hanya berpindah antara kamu dan Google. Proses login melewati server kecil yang menambahkan rahasia aplikasi dan tidak menyimpan apa pun.

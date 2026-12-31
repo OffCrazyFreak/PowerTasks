@@ -32,7 +32,7 @@ JEZICI
 PowerTasks govori 16 jezika. Prati jezik tvog preglednika ili ga odabereš u Postavkama pod Više.
 
 KAKO POČETI
-Pritisni „Poveži Google Tasks”, a zatim dopusti pristup. PowerTasks se pokreće u otvorenim karticama Kalendara. Ako kartica ostane nepovezana, spremi izmjene i jednom je ponovno učitaj. Dok Google ne potvrdi aplikaciju, vidjet ćeš zaslon „Google nije potvrdio ovu aplikaciju”.
+Pritisni „Poveži Google Tasks”, a zatim dopusti pristup. PowerTasks se pokreće u otvorenim karticama Kalendara. Ako kartica ostane nepovezana, spremi izmjene i jednom je ponovno učitaj.
 
 TVOJI PODACI
 Proširenje nema analitiku ni oglase. Podaci o tvojim zadacima ostaju u tvom pregledniku i putuju samo između tebe i Googlea. Prijava prolazi kroz mali poslužitelj koji dodaje tajni ključ aplikacije i ništa ne pohranjuje.

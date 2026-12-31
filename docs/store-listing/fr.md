@@ -32,7 +32,7 @@ LANGUES
 PowerTasks parle 16 langues. Il suit ton navigateur, ou tu en choisis une dans Paramètres, sous Plus.
 
 POUR COMMENCER
-Appuie sur « Connecter Google Tasks », puis autorise l’accès. PowerTasks démarre dans les onglets Agenda ouverts. Si un onglet reste déconnecté, enregistre tes modifications et recharge-le une fois. Tant que Google n’a pas validé l’application, tu verras un écran « Google n’a pas validé cette application ».
+Appuie sur « Connecter Google Tasks », puis autorise l’accès. PowerTasks démarre dans les onglets Agenda ouverts. Si un onglet reste déconnecté, enregistre tes modifications et recharge-le une fois.
 
 TES DONNÉES
 L’extension ne contient ni outils d’analyse ni publicités. Les données de tes tâches restent dans ton navigateur et circulent uniquement entre toi et Google. La connexion passe par un petit serveur qui ajoute le secret de l’application et n’enregistre rien.
