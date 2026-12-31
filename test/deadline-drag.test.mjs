@@ -75,3 +75,29 @@ test("a save that ends after removal adds nothing to the page", async () => {
   assert.equal(page.added.length, before);
   assert.equal(page.attributes.size, 0);
 });
+
+test("a drag made while a save is still running starts from the day being saved", async () => {
+  const page = fakePage();
+  let task = { id: "a", deadline: "2027-01-01" };
+  const finish = [];
+  const saved = [];
+  const save = (id, day) => new Promise((resolve) => {
+    saved.push(day);
+    finish.push(resolve);
+  });
+  watchDeadlineDrag({ signal: new AbortController().signal, findTask: () => task, save });
+
+  page.drag(150);
+  // Fresh data arrives before the save has ended, still with the old day.
+  task = { id: "a", deadline: "2027-01-01" };
+  finish[0]();
+  await settled();
+
+  assert.equal(task.deadline, "2027-01-02");
+  page.attributes.clear();
+  page.drag(50);
+  page.attributes.clear();
+  page.drag(150);
+
+  assert.deepEqual(saved, ["2027-01-02", "2027-01-01", "2027-01-02"]);
+});

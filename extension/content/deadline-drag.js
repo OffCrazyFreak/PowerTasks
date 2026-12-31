@@ -51,6 +51,26 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
   let drag = null;
   // A press that starts nothing; its release is still kept from Calendar.
   let isHeld = false;
+  // The latest save asked for on each task, so an earlier one that ends late changes nothing.
+  const latest = new Map();
+
+  // Noted on the task in use at once and again when saved, as the data can be replaced or go unread.
+  function write(key, id, day, last) {
+    const turn = Symbol(id);
+    const note = (value) => {
+      const task = findTask(key);
+
+      if (task && latest.get(id) === turn) task.deadline = value;
+    };
+
+    latest.set(id, turn);
+    note(day);
+
+    return save(id, day).then(() => note(day), (error) => {
+      note(last);
+      throw error;
+    });
+  }
 
   function unmark() {
     drag.chip.removeAttribute(DRAGGED_MARK);
@@ -105,16 +125,13 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
     };
 
     const previous = task.deadline;
-    // Noted on the task too, as the read after a save can fail and leave the old day here.
-    const write = (next) => save(task.id, next).then(() => {
-      task.deadline = next;
-    });
+    const key = chipKeyOf(chip);
 
-    write(day).then(() => {
+    write(key, task.id, day, previous).then(() => {
       // Removed or updated meanwhile, nothing may be added to the page.
       if (signal.aborted) return settle();
       whenRedrawn(chip, box, settle);
-      showMoved(() => write(previous).catch(() => {}));
+      showMoved(() => write(key, task.id, previous, day).catch(() => {}));
     }, settle);
   }
 
