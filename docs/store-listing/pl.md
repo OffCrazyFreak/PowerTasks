@@ -32,7 +32,7 @@ JĘZYKI
 PowerTasks zna 16 języków. Korzysta z języka przeglądarki albo możesz wybrać inny w Ustawieniach w sekcji Więcej.
 
 JAK ZACZĄĆ
-Naciśnij „Połącz Google Tasks”, a potem zezwól na dostęp. PowerTasks uruchamia się w otwartych kartach Kalendarza. Jeśli karta pozostaje niepołączona, zapisz zmiany i odśwież ją raz. Dopóki Google nie zweryfikuje aplikacji, zobaczysz ekran „Google nie zweryfikował tej aplikacji”.
+Naciśnij „Połącz Google Tasks”, a potem zezwól na dostęp. PowerTasks uruchamia się w otwartych kartach Kalendarza. Jeśli karta pozostaje niepołączona, zapisz zmiany i odśwież ją raz.
 
 TWOJE DANE
 Rozszerzenie nie ma narzędzi analitycznych ani reklam. Dane Twoich zadań zostają w Twojej przeglądarce i są przesyłane tylko między Tobą a Google. Logowanie przechodzi przez mały serwer, który dodaje tajny klucz aplikacji i niczego nie przechowuje.

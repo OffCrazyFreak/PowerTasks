@@ -32,7 +32,7 @@ TALEN
 PowerTasks spreekt 16 talen. Het volgt je browser, of je kiest er een bij Instellingen onder Meer.
 
 ZO BEGIN JE
-Druk op “Google Tasks koppelen” en geef daarna toegang. PowerTasks start in geopende Agenda-tabbladen. Blijft een tabblad niet verbonden, sla dan je bewerkingen op en laad het één keer opnieuw. Zolang Google de app niet heeft geverifieerd, zie je het scherm “Google heeft deze app niet geverifieerd”.
+Druk op “Google Tasks koppelen” en geef daarna toegang. PowerTasks start in geopende Agenda-tabbladen. Blijft een tabblad niet verbonden, sla dan je bewerkingen op en laad het één keer opnieuw.
 
 JE GEGEVENS
 De extensie heeft geen analytics en geen advertenties. Je taakgegevens blijven in je browser en gaan alleen tussen jou en Google. Inloggen loopt via een kleine server die het geheim van de app toevoegt en niets opslaat.

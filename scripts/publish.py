@@ -17,7 +17,7 @@ CHROME_ITEM = "publishers/d9c1bb86-2c9a-46c5-9825-6c3312a203f9/items/bgibfkohcdm
 CHROME = "https://chromewebstore.googleapis.com"
 NOTES = (
     "No special account is needed: any Google account with Google Tasks works. Press the toolbar icon, then Connect "
-    "Google Tasks, and allow access. Google shows an unverified app screen; press Advanced and continue. Open "
+    "Google Tasks, and allow access. Open "
     "calendar.google.com: tasks are coloured by their list. The code ships without a build step or minification. "
     "Source: https://github.com/OffCrazyFreak/PowerTasks"
 )

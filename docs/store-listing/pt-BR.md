@@ -32,7 +32,7 @@ IDIOMAS
 O PowerTasks fala 16 idiomas. Ele segue o idioma do navegador, ou você escolhe um em Configurações, em Mais.
 
 COMO COMEÇAR
-Clique em “Conectar o Google Tasks” e permita o acesso. O PowerTasks começa a funcionar nas guias abertas da Agenda. Se uma guia continuar desconectada, salve suas edições e recarregue-a uma vez. Até o Google verificar o app, você vai ver a tela “O Google não verificou este app”.
+Clique em “Conectar o Google Tasks” e permita o acesso. O PowerTasks começa a funcionar nas guias abertas da Agenda. Se uma guia continuar desconectada, salve suas edições e recarregue-a uma vez.
 
 SEUS DADOS
 A extensão não tem análises nem anúncios. Os dados das suas tarefas ficam no seu navegador e só trafegam entre você e o Google. O login passa por um pequeno servidor que acrescenta a chave secreta do app e não armazena nada.

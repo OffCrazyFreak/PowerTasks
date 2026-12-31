@@ -32,7 +32,7 @@ DİLLER
 PowerTasks 16 dil konuşur. Tarayıcının dilini izler ya da Ayarlar'da Diğer altından birini seçersin.
 
 NASIL BAŞLANIR
-"Google Tasks'i bağla" düğmesine bas, ardından erişime izin ver. PowerTasks açık Takvim sekmelerinde çalışmaya başlar. Bir sekme bağlanmadan kalırsa yaptığın düzenlemeleri kaydet ve sekmeyi bir kez yeniden yükle. Google uygulamayı doğrulayana kadar "Google bu uygulamayı doğrulamadı" ekranını göreceksin.
+"Google Tasks'i bağla" düğmesine bas, ardından erişime izin ver. PowerTasks açık Takvim sekmelerinde çalışmaya başlar. Bir sekme bağlanmadan kalırsa yaptığın düzenlemeleri kaydet ve sekmeyi bir kez yeniden yükle.
 
 VERİLERİN
 Uzantıda analiz aracı ve reklam yoktur. Görev verilerin tarayıcında kalır ve yalnızca seninle Google arasında gidip gelir. Oturum açma, uygulamanın gizli anahtarını ekleyen ve hiçbir şey saklamayan küçük bir sunucudan geçer.
