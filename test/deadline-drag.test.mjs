@@ -76,28 +76,41 @@ test("a save that ends after removal adds nothing to the page", async () => {
   assert.equal(page.attributes.size, 0);
 });
 
-test("a drag made while a save is still running starts from the day being saved", async () => {
-  const page = fakePage();
-  let task = { id: "a", deadline: "2027-01-01" };
-  const finish = [];
+// Saves that end when the test says, well or badly.
+function heldSaves() {
   const saved = [];
-  const save = (id, day) => new Promise((resolve) => {
+  const running = [];
+  const save = (id, day) => new Promise((resolve, reject) => {
     saved.push(day);
-    finish.push(resolve);
+    running.push({ resolve, reject });
   });
-  watchDeadlineDrag({ signal: new AbortController().signal, findTask: () => task, save });
 
-  page.drag(150);
-  // Fresh data arrives before the save has ended, still with the old day.
-  task = { id: "a", deadline: "2027-01-01" };
-  finish[0]();
-  await settled();
+  return { saved, running, save };
+}
 
-  assert.equal(task.deadline, "2027-01-02");
-  page.attributes.clear();
-  page.drag(50);
-  page.attributes.clear();
-  page.drag(150);
+for (const fails of [false, true]) {
+  test(`no drag starts while Undo is ${fails ? "failing" : "saving"}, and the next starts from where it left`, async (t) => {
+    t.mock.timers.enable({ apis: ["setInterval", "setTimeout", "Date"] });
+    const page = fakePage();
+    let task = { id: "a", deadline: "2027-01-01" };
+    const { saved, running, save } = heldSaves();
+    watchDeadlineDrag({ signal: new AbortController().signal, findTask: () => task, save });
 
-  assert.deepEqual(saved, ["2027-01-02", "2027-01-01", "2027-01-02"]);
-});
+    page.drag(150);
+    running[0].resolve();
+    await settled();
+    t.mock.timers.tick(6000);
+    page.added.findLast((node) => node.children).children[1].onclick();
+    // Fresh data arrives while Undo is saving, with the day it is undoing.
+    task = { id: "a", deadline: "2027-01-02" };
+    page.drag(150);
+    assert.equal(saved.length, 2);
+
+    if (fails) running[1].reject(new Error("no"));
+    else running[1].resolve();
+    await settled();
+    page.drag(fails ? 50 : 150);
+
+    assert.deepEqual(saved, ["2027-01-02", "2027-01-01", fails ? "2027-01-01" : "2027-01-02"]);
+  });
+}

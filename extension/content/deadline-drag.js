@@ -51,25 +51,18 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
   let drag = null;
   // A press that starts nothing; its release is still kept from Calendar.
   let isHeld = false;
-  // The latest save asked for on each task, so an earlier one that ends late changes nothing.
-  const latest = new Map();
+  // Tasks with a save running, Undo included: another drag would start from a day not yet settled.
+  const saving = new Set();
 
-  // Noted on the task in use at once and again when saved, as the data can be replaced or go unread.
-  function write(key, id, day, last) {
-    const turn = Symbol(id);
-    const note = (value) => {
+  // Noted on the task in use once saved, as the data can have been replaced or gone unread.
+  function write(key, id, day) {
+    saving.add(id);
+
+    return save(id, day).then(() => {
       const task = findTask(key);
 
-      if (task && latest.get(id) === turn) task.deadline = value;
-    };
-
-    latest.set(id, turn);
-    note(day);
-
-    return save(id, day).then(() => note(day), (error) => {
-      note(last);
-      throw error;
-    });
+      if (task) task.deadline = day;
+    }).finally(() => saving.delete(id));
   }
 
   function unmark() {
@@ -127,11 +120,11 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
     const previous = task.deadline;
     const key = chipKeyOf(chip);
 
-    write(key, task.id, day, previous).then(() => {
+    write(key, task.id, day).then(() => {
       // Removed or updated meanwhile, nothing may be added to the page.
       if (signal.aborted) return settle();
       whenRedrawn(chip, box, settle);
-      showMoved(() => write(key, task.id, previous, day).catch(() => {}));
+      showMoved(() => write(key, task.id, previous).catch(() => {}));
     }, settle);
   }
 
@@ -152,8 +145,8 @@ export function watchDeadlineDrag({ signal, findTask, save }) {
     // Held back from Calendar, which would start its own drag and then refuse it.
     event.stopImmediatePropagation();
     event.preventDefault();
-    // Still being saved: its date here is the old one, so it waits.
-    isHeld = chip.hasAttribute(DRAGGED_MARK);
+    // Still being saved or drawn, so it waits.
+    isHeld = saving.has(task.id) || chip.hasAttribute(DRAGGED_MARK);
     if (isHeld) return;
     drag = { chip, task, x: event.clientX, y: event.clientY };
   });
