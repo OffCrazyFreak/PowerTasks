@@ -333,6 +333,7 @@ export default {
 
   "details.colour": "Boja zadatka",
   "details.deadline": "Rok",
+  "drag.deadlineMoved": "Rok je ažuriran",
   "picker.hex": "Hex boja",
   "picker.own": "Vlastita boja",
 

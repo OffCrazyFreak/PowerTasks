@@ -333,6 +333,7 @@ export default {
 
   "details.colour": "Aufgabenfarbe",
   "details.deadline": "Frist",
+  "drag.deadlineMoved": "Frist aktualisiert",
   "picker.hex": "Hex-Farbe",
   "picker.own": "Eigene Farbe",
 

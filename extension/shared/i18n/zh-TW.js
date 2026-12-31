@@ -333,6 +333,7 @@ export default {
 
   "details.colour": "工作顏色",
   "details.deadline": "截止日期",
+  "drag.deadlineMoved": "截止時間已更新",
   "picker.hex": "十六進位色碼",
   "picker.own": "自訂顏色",
 

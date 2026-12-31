@@ -157,6 +157,36 @@ export const QUESTION_FIELD = '[role="radio"], input[type="radio"]';
 export const isStackedInPlace = ({ style }) => style.top.endsWith("em") && [style.left, style.width].every((value) => Number.isFinite(parseFloat(value)));
 export const isTimed = ({ style }) => style.height.endsWith("px");
 
+export const DEADLINE_CHIP = `${EVENT_CHIP}[${CHIP_KEY_ATTRIBUTE}^="tasks_/dl_"]`;
+// Every box that stands for one day, in the grid views.
+export const DAY_CELL = 'div[data-datekey]:not([role="presentation"])';
+// The attribute Calendar's layout knows a stacked entry by.
+export const STACKED_MARK = "data-stacked-layout-chip-container";
+// Only the calendar itself takes a drop: not the top bar over it, nor a box such as "2 more" on it.
+export const isOnGrid = (node) => Boolean(node?.closest('[role="main"]') && !node.closest('[role="dialog"]'));
+// The copy of an entry that follows the pointer while it is dragged.
+export const GHOST_CLASS = "powertasks-ghost";
+
+// Week view lays an all-day box over the day's whole column; the column is taken, so two cells always compare.
+export function cellAt(cells, x, y) {
+  let found = null;
+  let height = 0;
+
+  for (const cell of cells) {
+    const box = cell.getBoundingClientRect();
+
+    if (x >= box.left && x < box.right && y >= box.top && y < box.bottom && box.height > height) {
+      found = cell;
+      height = box.height;
+    }
+  }
+
+  return found;
+}
+
+export const chipKeyOf = (chip) => chip.getAttribute(CHIP_KEY_ATTRIBUTE);
+export const dayOfCell = (cell) => dayFromKey(cell.dataset.datekey);
+
 // Calendar numbers its day cells as (year - 1970) * 512 + month * 32 + day.
 export function dayFromKey(dateKey) {
   const key = Number(dateKey);

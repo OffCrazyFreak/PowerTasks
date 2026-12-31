@@ -20,7 +20,7 @@ TUGAS BERULANG
 Salinan yang terlambat dipindahkan dan pengulangannya tetap pada harinya. Kamu juga bisa mengulang pengulangan dari awal mulai hari ini (Google lalu menghapus salinan sebelumnya secara permanen), atau membiarkan tugas berulang apa adanya.
 
 PENANDA TENGGAT
-Lencana merah menghitung jumlah hari antara tenggat dan hari yang dijadwalkan. Memindahkan tugas kembali ke tenggatnya atau lebih awal akan menghapus lencana.
+Lencana merah menghitung jumlah hari antara tenggat dan hari yang dijadwalkan. Memindahkan tugas kembali ke tenggatnya atau lebih awal akan menghapus lencana. Seret tenggat ke hari lain untuk mengubahnya.
 
 NAMA PANJANG
 Nama yang tidak muat akan bergulir saat ditunjuk dan tampil lengkap dalam label.

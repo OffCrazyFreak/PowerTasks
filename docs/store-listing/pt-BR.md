@@ -20,7 +20,7 @@ TAREFAS RECORRENTES
 A cópia atrasada é movida e a repetição mantém seus dias. Você também pode reiniciar uma repetição a partir de hoje (o Google então exclui para sempre as cópias anteriores) ou deixar as tarefas recorrentes como estão.
 
 SINALIZAÇÃO DE PRAZOS
-O selo vermelho conta os dias entre o prazo e o dia agendado. Se você mover uma tarefa de volta para o prazo ou antes dele, o selo some.
+O selo vermelho conta os dias entre o prazo e o dia agendado. Se você mover uma tarefa de volta para o prazo ou antes dele, o selo some. Arraste um prazo para outro dia para mudá-lo.
 
 NOMES LONGOS
 Nomes que não cabem rolam sob o ponteiro e aparecem por completo em um rótulo.

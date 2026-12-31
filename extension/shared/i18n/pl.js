@@ -333,6 +333,7 @@ export default {
 
   "details.colour": "Kolor zadania",
   "details.deadline": "Termin",
+  "drag.deadlineMoved": "Termin zaktualizowany",
   "picker.hex": "Kolor hex",
   "picker.own": "Własny kolor",
 

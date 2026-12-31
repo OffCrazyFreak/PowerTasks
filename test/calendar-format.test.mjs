@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { chipSelector, idForms, parseChipKey, viewedDay, webIdFrom } from "../extension/shared/calendar-format.js";
+import { cellAt, chipSelector, idForms, parseChipKey, viewedDay, webIdFrom } from "../extension/shared/calendar-format.js";
 import { indexTasks, resolveChips, taskForChip } from "../extension/shared/task-index.js";
 
 const apiId = "TWVRaF9MSW9kSVlneHZGNw";
@@ -90,4 +90,15 @@ test("the editor recognises native deadlines and ignores PowerTasks fields", asy
     controls[1] = button(label);
     assert.equal(editorControls(dialog).save, controls[1], label);
   }
+});
+
+test("the day under the pointer is the tallest box there", () => {
+  const box = (left, top, height) => ({ getBoundingClientRect: () => ({ left, right: left + 100, top, bottom: top + height, height }) });
+  const allDay = box(0, 40, 100);
+  const column = box(0, 0, 900);
+  const next = box(100, 0, 900);
+
+  assert.equal(cellAt([allDay, column, next], 50, 60), column);
+  assert.equal(cellAt([allDay, column, next], 150, 60), next);
+  assert.equal(cellAt([allDay, column, next], 250, 60), null);
 });

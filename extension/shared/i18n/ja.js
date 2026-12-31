@@ -333,6 +333,7 @@ export default {
 
   "details.colour": "タスクの色",
   "details.deadline": "期限",
+  "drag.deadlineMoved": "期限を更新しました",
   "picker.hex": "16 進カラー",
   "picker.own": "カスタムの色",
 

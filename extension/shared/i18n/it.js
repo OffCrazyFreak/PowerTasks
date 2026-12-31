@@ -333,6 +333,7 @@ export default {
 
   "details.colour": "Colore attività",
   "details.deadline": "Scadenza",
+  "drag.deadlineMoved": "Scadenza aggiornata",
   "picker.hex": "Colore esadecimale",
   "picker.own": "Il tuo colore",
 

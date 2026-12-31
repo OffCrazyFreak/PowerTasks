@@ -20,7 +20,7 @@ TAREAS REPETIDAS
 La copia atrasada se mueve y la repetición conserva sus días. También puedes reiniciar una repetición desde hoy (Google elimina entonces sus copias anteriores para siempre) o dejar las tareas repetidas como están.
 
 AVISOS DE FECHA LÍMITE
-La etiqueta roja cuenta los días entre la fecha límite y el día programado. Si devuelves una tarea a su fecha límite o antes, la etiqueta desaparece.
+La etiqueta roja cuenta los días entre la fecha límite y el día programado. Si devuelves una tarea a su fecha límite o antes, la etiqueta desaparece. Arrastra una fecha límite a otro día para cambiarla.
 
 NOMBRES LARGOS
 Los nombres que no caben se desplazan al pasar el puntero y se muestran completos en un rótulo.

@@ -20,7 +20,7 @@ TÂCHES RÉCURRENTES
 La copie en retard est reportée et la récurrence garde ses jours. Tu peux aussi relancer une série à partir d’aujourd’hui (Google supprime alors définitivement ses copies précédentes), ou laisser les tâches récurrentes telles quelles.
 
 SIGNALEMENT DES DATES LIMITES
-Le badge rouge compte les jours entre la date limite et le jour prévu. Replacer une tâche à sa date limite ou avant efface le badge.
+Le badge rouge compte les jours entre la date limite et le jour prévu. Replacer une tâche à sa date limite ou avant efface le badge. Fais glisser une date limite vers un autre jour pour la changer.
 
 NOMS LONGS
 Les noms trop longs défilent sous le pointeur et s’affichent en entier dans une étiquette.

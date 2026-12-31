@@ -333,6 +333,7 @@ export default {
 
   "details.colour": "Couleur de la tâche",
   "details.deadline": "Date limite",
+  "drag.deadlineMoved": "Échéance mise à jour",
   "picker.hex": "Couleur hexa",
   "picker.own": "Ta couleur",
 

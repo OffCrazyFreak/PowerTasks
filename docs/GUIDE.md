@@ -19,6 +19,8 @@ Unfinished tasks move to today from the toolbar menu, with a preview and Undo, o
 
 An unfinished task scheduled after its deadline shows the number of days between the two dates, and Calendar's "Due:" entry takes the list colour.
 
+Drag the "Due:" entry to another day to change the deadline, in week, 4-day, month and schedule views. The task stays on its own day, Undo takes the change back, and Escape cancels a drag.
+
 ## Today, search and several at once
 
 The toolbar menu opens on **Today**: late and due tasks from every list, search, and a button to add one. **Select** marks several tasks done, gives them another day or list, or deletes them, with Undo for all but deleting. **Side panel** keeps the same view beside any website.

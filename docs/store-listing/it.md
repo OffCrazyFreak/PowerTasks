@@ -20,7 +20,7 @@ ATTIVITÀ RIPETUTE
 La copia in ritardo viene spostata e la ripetizione mantiene i suoi giorni. Puoi anche riavviare una ripetizione da oggi (Google in questo caso elimina per sempre le copie precedenti) oppure lasciare invariate le attività ripetute.
 
 SEGNALAZIONI DELLE SCADENZE
-L’etichetta rossa conta i giorni tra la scadenza e il giorno pianificato. Se riporti un’attività al giorno della scadenza o prima, l’etichetta scompare.
+L’etichetta rossa conta i giorni tra la scadenza e il giorno pianificato. Se riporti un’attività al giorno della scadenza o prima, l’etichetta scompare. Trascina una scadenza su un altro giorno per cambiarla.
 
 NOMI LUNGHI
 I nomi che non ci stanno scorrono sotto il puntatore e vengono mostrati per intero in un riquadro.

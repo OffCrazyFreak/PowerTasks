@@ -333,6 +333,7 @@ export default {
 
   "details.colour": "할 일 색상",
   "details.deadline": "기한",
+  "drag.deadlineMoved": "기한이 업데이트됨",
   "picker.hex": "16진수 색상",
   "picker.own": "직접 고른 색상",
 

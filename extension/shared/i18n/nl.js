@@ -333,6 +333,7 @@ export default {
 
   "details.colour": "Taakkleur",
   "details.deadline": "Deadline",
+  "drag.deadlineMoved": "Deadline bijgewerkt",
   "picker.hex": "Hex-kleur",
   "picker.own": "Je eigen kleur",
 

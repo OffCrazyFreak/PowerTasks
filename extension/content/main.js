@@ -6,6 +6,7 @@ import { ask } from "../shared/messages.js";
 import { retry } from "../shared/retry.js";
 import { indexTasks, resolveChips, taskForChip } from "../shared/task-index.js";
 import { warningFor } from "../shared/warning.js";
+import { watchDeadlineDrag } from "./deadline-drag.js";
 import { createDetailsPopup } from "./details-popup.js";
 import { withDraft } from "./task-draft.js";
 import { createMoveButton } from "./move-button.js";
@@ -102,14 +103,21 @@ async function saveDeadline(id, day, isMoved) {
 
 let deadlineSaves = Promise.resolve();
 
+// Rejects after saying why, so a drag knows to put the entry back.
+function queueDeadline(id, day, isMoved) {
+  const saved = deadlineSaves.then(() => saveDeadline(id, day, isMoved));
+
+  deadlineSaves = saved.catch((error) => showError(error.message));
+
+  return saved;
+}
+
 // The list is left to Google, which has just saved it.
 function saveDraft(id, { colour, priority, deadline, list }) {
   if (colour !== undefined) ask("setTaskColour", { taskId: id, colour }).catch(() => {});
   if (priority !== undefined) ask("setPriority", { id, priority }).catch(() => {});
   // One after another, so a date saved later is never overtaken by one still waiting.
-  if (deadline !== undefined) {
-    deadlineSaves = deadlineSaves.then(() => saveDeadline(id, deadline, list !== undefined)).catch((error) => showError(error.message));
-  }
+  if (deadline !== undefined) queueDeadline(id, deadline, list !== undefined).catch(() => {});
 }
 
 let isDrawQueued = false;
@@ -264,6 +272,7 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
 
 async function start() {
   addPageStyles();
+  watchDeadlineDrag({ signal, findTask: (key) => taskForChip(key, byForm), save: queueDeadline });
   keepEventEnd({ signal, isWanted: () => Boolean(chrome.runtime?.id && data?.settings.keepEventEnd) });
 
   let frame = 0;

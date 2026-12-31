@@ -1,4 +1,4 @@
-import { canPaint, CHIP, CHIP_KEY_ATTRIBUTE, EVENT_CHIP, EVERY_EVENT, parseChipKey, SCHEDULE_ROW } from "../shared/calendar-format.js";
+import { canPaint, CHIP, CHIP_KEY_ATTRIBUTE, EVENT_CHIP, EVERY_EVENT, GHOST_CLASS, parseChipKey, SCHEDULE_ROW } from "../shared/calendar-format.js";
 
 export function readChips() {
   const chips = new Map();
@@ -7,7 +7,7 @@ export function readChips() {
     const key = element.getAttribute(CHIP_KEY_ATTRIBUTE);
     const parsed = parseChipKey(key);
 
-    if (parsed && element.matches(CHIP)) chips.set(key, { key, kind: parsed.kind, element });
+    if (parsed && element.matches(CHIP) && !element.closest(`.${GHOST_CLASS}`)) chips.set(key, { key, kind: parsed.kind, element });
   }
 
   return [...chips.values()];

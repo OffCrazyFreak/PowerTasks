@@ -20,7 +20,7 @@ POWTARZANE ZADANIA
 Przenoszona jest zaległa kopia, a powtarzanie zachowuje swoje dni. Możesz też zacząć powtarzanie od nowa od dzisiaj (Google usunie wtedy jego wcześniejsze kopie na zawsze) albo zostawić powtarzane zadania bez zmian.
 
 OZNACZENIA TERMINÓW
-Czerwona plakietka liczy dni między terminem a zaplanowanym dniem. Przeniesienie zadania z powrotem na dzień terminu lub wcześniej usuwa plakietkę.
+Czerwona plakietka liczy dni między terminem a zaplanowanym dniem. Przeniesienie zadania z powrotem na dzień terminu lub wcześniej usuwa plakietkę. Przeciągnij termin na inny dzień, aby go zmienić.
 
 DŁUGIE NAZWY
 Nazwy, które się nie mieszczą, przewijają się pod wskaźnikiem i są w całości pokazywane w etykiecie.
